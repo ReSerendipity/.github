@@ -17,7 +17,7 @@
         ┌───────────────────────┼────────────────────────┐
         ▼                       ▼                        ▼
  governance/REPOSITORY_    governance/              governance/
- GUIDELINES.md（§1–§21）    GOVERNANCE-EXCLUSIONS.md  decisions/（19 份 ADR）
+ GUIDELINES.md（§1–§21）    GOVERNANCE-EXCLUSIONS.md  decisions/（24 份 ADR）
  （人读权威正文）            （例外登记）              （规则变更依据）
         │                       │                        │
         └───────────┬───────────┴────────────┬───────────┘

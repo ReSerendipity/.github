@@ -27,7 +27,7 @@
 ### 核心特性
 
 - **单一事实来源**：治理正文只在 `governance/`，各仓不复制、只引用；适用条款由 `desired-state.json` 的 `lifecycle × delivery` 派生（§15，两轴模型，ADR-0006）。
-- **63 仓声明式分档**：53 个台账登记仓（命名例外 10 + Train Case 43，§4）+ 10 个密钥/资产备份仓（仅 §3）；`audit-drift.py` 按周检 schedule、手动触发与命中期望状态的 PR 对账期望状态与 GitHub 平台状态（Actions 默认令牌对 35 个私有仓记 `UNVERIFIABLE`，完整核对可用 owner 凭据本地跑，或配置 `GOVERNANCE_READ_PAT` 只读 Secret 后周检远程全覆盖，见 §20.4）。
+- **63 仓声明式分档**：53 个台账登记仓（命名例外 10 + Train Case 43，§4）+ 10 个密钥/资产备份仓（仅 §3）；`audit-drift.py` 按周检 schedule、手动触发与命中期望状态的 PR 对账期望状态与 GitHub 平台状态（Actions 默认令牌对 34 个私有仓记 `UNVERIFIABLE`，完整核对可用 owner 凭据本地跑，或配置 `GOVERNANCE_READ_PAT` 只读 Secret 后周检远程全覆盖，见 §20.4）。
 - **CI 门禁 + 周检**：本仓 `ci.yml` 六个常驻作业 + 一个手动冒烟作业（Workflow lint / DCO sign-off / self-purify 冒烟 / §4 台账 + 期望状态一致性（公开子集）/ 门禁反例测试（含台账门禁）/ §10 发布标准审计 + python-quality 底线冒烟（仅派发））；另有治理漂移审计与 OSSF Scorecard 周检——2026-10-30 定稿「远程优先、本地最少化」并成文为 §20（ADR-0010）：公开仓 Actions 走免费额度，`schedule` 与 `workflow_dispatch` 并存，本地不承载定期任务。
 - **家族复用工作流**：`self-purify.yml` 自 2026-10-24 起把「本地治理文档不得被 git 跟踪」设为默认阻断；`python-quality-baseline.yml` 统一覆盖率与 mypy ratchet 质量底线（Image-DuoModel、TTS-MultiModel、SeedVR2-Lite、MiniMax-H3-Lite 试点接入；2026-10-30 起本仓 `ci.yml` 以 `fixtures/py_smoke` 样例包挂 `workflow_dispatch` 冒烟载体）。
 - **README 双版本与本地 AGENTS.md 制度**：根 `README.md` 对外（§8），`local/README.internal.md` 对内且不入库；根 `AGENTS.md` 单一本地文件（不入库、≤300 行，§7），公开契约入口是 `docs/agent-contract.md`。与账号同名的 profile 仓另按 §8.2 的简历式精简模板执行（一屏、代表项目恰好 2 个 pinned 仓库、不强制展示图与完整双语镜像）。
@@ -71,9 +71,10 @@ lifecycle（active 29 / maintenance 21 / archived 13）决定变更许可与审�
    cd .github
    bash .github/scripts/check-repo-registry.sh        # §4 台账 vs GitHub 现网
    bash .github/scripts/check-governance-consistency.sh  # 期望状态内部一致
+   python -B .github/scripts/check-desired-state.py    # 离线 wiring 自检，不联网
    ```
 
-4. **最小验证**：两个脚本均以退出码 `0` 结束（`echo $?` 输出 0）即通过；`1` = 存在差集/不一致，`2` = 取数无法判定（网络/凭据/限流）。
+4. **最小验证**：前两个远端脚本以退出码 `0` 结束即通过；离线自检 `0` = clean、`1` = 本地 wiring 有 gap、`2` = 输入无法判定。完整治理地图与维护者索引见 [`docs/GOVERNANCE_MAP.md`](docs/GOVERNANCE_MAP.md)。
 
 ### 系统要求与兼容性
 
@@ -115,8 +116,8 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 | `governance/REPOSITORY_GUIDELINES.md` | 仓库治理规范 §1–§21（命名/分支/密钥备份/两轴分档/发布分发/路径/归档/文档健康/依赖升级/CI 远程化/仓库描述等） |
 | `governance/GOVERNANCE-EXCLUSIONS.md` | 治理分档与例外登记（10 备份仓豁免、命名例外等） |
 | `governance/desired-state.json` | 63 仓声明式期望状态；漂移审计与一致性检查的数据源 |
-| `governance/decisions/` | ADR-0001~0023 决策记录 |
-| `governance/templates/` | 13 个模板件（含 `agent-contract.md`、`AGENTS_TEMPLATE.md` 等） |
+| `governance/decisions/` | ADR-0001~0024 决策记录 |
+| `governance/templates/` | 14 个模板件（含 `agent-contract.md`、`AGENTS_TEMPLATE.md` 等） |
 | `.github/ISSUE_TEMPLATE/` | 通用 Issue 表单（Bug / 功能 / 提问；各仓自带表单优先） |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | 通用 PR 检查清单 |
 
@@ -145,7 +146,7 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 - 治理正文：[`governance/REPOSITORY_GUIDELINES.md`](governance/REPOSITORY_GUIDELINES.md)（§1–§21）
 - 分档与例外：[`governance/GOVERNANCE-EXCLUSIONS.md`](governance/GOVERNANCE-EXCLUSIONS.md)
 - 期望状态：[`governance/desired-state.json`](governance/desired-state.json)（63 仓逐仓定位）
-- 决策记录：[`governance/decisions/`](governance/decisions/)（ADR-0001~0023）
+- 决策记录：[`governance/decisions/`](governance/decisions/)（ADR-0001~0024）
 - 治理手册索引：[`governance/README.md`](governance/README.md)
 - Agent 契约：[`docs/agent-contract.md`](docs/agent-contract.md)
 - 发布文档模板：[`governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md`](governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md)
@@ -178,7 +179,7 @@ This repository hosts no project code. The account is a personal account, so `pr
 ### Key Features
 
 - **Single source of truth**: policy text lives only in `governance/`; other repos reference, never copy. Applicable clauses are derived from the `lifecycle × delivery` model in `desired-state.json` (§15, two-axis profiling, ADR-0006).
-- **Declarative tiering of 63 repos**: 53 ledger-registered repos (10 exception names + 43 Train Case, §4) plus 10 key/asset backup repos (§3 only); `audit-drift.py` reconciles desired state against the live GitHub platform weekly (plus manual dispatch and PRs touching the manifest) — Actions' default token marks the 35 private repos `UNVERIFIABLE`; run locally with owner credentials for full coverage, or configure the read-only `GOVERNANCE_READ_PAT` secret so the weekly audit covers all 63 repos remotely (§20.4).
+- **Declarative tiering of 63 repos**: 53 ledger-registered repos (10 exception names + 43 Train Case, §4) plus 10 key/asset backup repos (§3 only); `audit-drift.py` reconciles desired state against the live GitHub platform weekly (plus manual dispatch and PRs touching the manifest) — Actions' default token marks the 34 private repos `UNVERIFIABLE`; run locally with owner credentials for full coverage, or configure the read-only `GOVERNANCE_READ_PAT` secret so the weekly audit covers all 63 repos remotely (§20.4).
 - **CI gates + weekly audits**: this repo's `ci.yml` runs six standing jobs (workflow lint / DCO sign-off / self-purify smoke / §4 registry + desired-state consistency (public subset) / gate + ledger negative tests / §10 release-standard audit) plus one manual-dispatch smoke job (python-quality baseline on a fixture package), with a separate drift audit and an OSSF Scorecard weekly scan. Per the 2026-10-30 decision codified as §20 / ADR-0010 (remote-first, minimal-local): this public repo runs on free Actions minutes, so `schedule` and `workflow_dispatch` coexist and no recurring work is placed on the local machine.
 - **Family reusable workflows**: `self-purify.yml` has, since 2026-10-24, made "local governance documents must not be git-tracked" a default blocking rule; `python-quality-baseline.yml` unifies coverage and mypy ratchet baselines (piloted in Image-DuoModel, TTS-MultiModel, SeedVR2-Lite, MiniMax-H3-Lite).
 - **Dual README + local-only `AGENTS.md`**: root `README.md` is the public-facing version (§8); `local/README.internal.md` is maintainer-only and never committed. A single root `AGENTS.md` stays local (≤300 lines, §7); the public entry point is `docs/agent-contract.md`. The account's profile repo follows the one-screen resume template in §8.2 instead (exactly the two pinned repos as featured projects; no mandatory screenshots or full bilingual mirror).
@@ -266,8 +267,8 @@ When a downstream repository does not ship its own file of the same name, GitHub
 | `governance/REPOSITORY_GUIDELINES.md` | Repository governance §1–§21 (naming/branching/secret backup/tiering/release-layout/archive/docs-health/dependency-upgrades/CI-remote-first/repo-description) |
 | `governance/GOVERNANCE-EXCLUSIONS.md` | Tiering & exception registry (10 backup-repo exemptions, naming exceptions, etc.) |
 | `governance/desired-state.json` | Declarative desired state for 63 repos; data source for drift audit and consistency checks |
-| `governance/decisions/` | ADR-0001~0023 decision records |
-| `governance/templates/` | 13 templates including `agent-contract.md` and `AGENTS_TEMPLATE.md` |
+| `governance/decisions/` | ADR-0001~0024 decision records |
+| `governance/templates/` | 14 templates including `agent-contract.md` and `AGENTS_TEMPLATE.md` |
 | `.github/ISSUE_TEMPLATE/` | Generic issue forms (Bug / feature / question; repo-local forms win) |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | Generic pull request checklist |
 
@@ -296,7 +297,7 @@ When a downstream repository does not ship its own file of the same name, GitHub
 - Policy text: [`governance/REPOSITORY_GUIDELINES.md`](governance/REPOSITORY_GUIDELINES.md) (§1–§21)
 - Tiering & exceptions: [`governance/GOVERNANCE-EXCLUSIONS.md`](governance/GOVERNANCE-EXCLUSIONS.md)
 - Desired state: [`governance/desired-state.json`](governance/desired-state.json) (per-repo positioning of all 63 repos)
-- Decision records: [`governance/decisions/`](governance/decisions/) (ADR-0001~0023)
+- Decision records: [`governance/decisions/`](governance/decisions/) (ADR-0001~0024)
 - Governance handbook index: [`governance/README.md`](governance/README.md)
 - Agent contract: [`docs/agent-contract.md`](docs/agent-contract.md)
 - Release document template: [`governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md`](governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md)

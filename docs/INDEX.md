@@ -1,7 +1,7 @@
 # 文档索引（docs/INDEX）
 
-> 最后核对：2026-11-17　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 `.github` 仓 Markdown 的机器可读总索引：仓根 6 篇（另有本地 `AGENTS.md` 不入库）+ `docs/` 2 篇 + `governance/` 33 篇 + `.github/` 3 篇 + `local/` 3 篇 = 48 篇；其中 `local/` 台账 2 篇自 2026-11-12 起 ADR-0019 入库（`local/README.internal.md` 仍仅本地），`git ls-files '*.md'` 计 46 篇。
+> 最后核对：2026-11-29　｜　维护：文档整理工单 WO-DOC-B01
+> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 2 篇 + `governance/` 38 篇 + `.github/` 3 篇 + `local/` 2 篇 = 51 篇；另有 `_archive/` 6 篇，`git ls-files '*.md'` 总计 57 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
 > **权威顺序**（照 [`governance/README.md`](../governance/README.md) 第 17–23 行）：本仓 `governance/` 政策文档 > 各仓 `docs/` > 各仓 `README.md`；本文件只是索引，不承载政策正文。
 
 ## 状态口径
@@ -31,6 +31,7 @@
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
 | [`agent-contract.md`](agent-contract.md) | Agent 契约 v2 的仓内副本，**须与 `governance/templates/agent-contract.md` 逐字节一致**（漂移审计校验） | 现行（模板副本） | 2026-11-10 |
+| [`GOVERNANCE_MAP.md`](GOVERNANCE_MAP.md) | 治理地图、维护者索引、目录职责与构建/运行/测试命令 | 现行 | 2026-11-28 |
 
 ## 三、governance/（政策单一事实来源）
 
@@ -42,7 +43,7 @@
 | [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§21（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述） | 现行 | 2026-11-12 |
 | [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-11-19 |
 
-### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0020，编号不重用）
+### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0024，编号不重用）
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
@@ -67,6 +68,10 @@
 | [`ADR-0018-new-repo-registration-and-archive-name.md`](../governance/decisions/ADR-0018-new-repo-registration-and-archive-name.md) | `dsh-superagent-archive` 例外名继承、`BookSpine-Wall` / `MirrorDuo` / `OrbitCube` 入账、遗留计数修正 | 现行 | 2026-11-10 |
 | [`ADR-0019-ledger-versioning.md`](../governance/decisions/ADR-0019-ledger-versioning.md) | 自进化台账纳入版本控制：取代 ADR-0013 第 5 条，修订 §13.1 `local/` 容器模板为四段式 | 现行 | 2026-11-12 |
 | [`ADR-0020-ledger-inventory-and-draftpeek-dual-track.md`](../governance/decisions/ADR-0020-ledger-inventory-and-draftpeek-dual-track.md) | 修正 ADR-0019 第 6 条脱敏盘点（补计 TTS-MultiModel）并追认 DraftPeek「公开续写台账 + 本地历史分片」双轨 | 现行 | 2026-11-17 |
+| [`ADR-0021-mirrordou-archive-agents-md.md`](../governance/decisions/ADR-0021-mirrordou-archive-agents-md.md) | MirrorDuo 归档时入库根 `AGENTS.md` 的单仓例外 | 现行 | 2026-11-20 |
+| [`ADR-0022-verification-trust-and-gate-coverage.md`](../governance/decisions/ADR-0022-verification-trust-and-gate-coverage.md) | 验证可信度入规与门禁覆盖；复用 `reusable_workflows.callers` 作接入期望 | 现行 | 2026-11-20 |
+| [`ADR-0023-doc-health-criteria-refinement.md`](../governance/decisions/ADR-0023-doc-health-criteria-refinement.md) | §18.1 文档健康判据细化与首审结果归档 | 现行 | 2026-11-20 |
+| [`ADR-0024-pending-delete-repos.md`](../governance/decisions/ADR-0024-pending-delete-repos.md) | 待删除仓不登记、不计未登记漂移与发布审计 | 现行 | 2026-11-21 |
 
 ### 3.3 模板 `templates/`
 
@@ -82,6 +87,10 @@
 | [`REVISION_LOG_TEMPLATE.md`](../governance/templates/REVISION_LOG_TEMPLATE.md) | 自进化修订记录模板（§7.4.2） | 模板 | 2026-11-10 |
 | [`SECURITY_TEMPLATE.md`](../governance/templates/SECURITY_TEMPLATE.md) | 安全策略模板 | 模板 | 2026-11-10 |
 | [`SKILL_TEMPLATE.md`](../governance/templates/SKILL_TEMPLATE.md) | Skill 编写模板 | 模板 | 2026-11-10 |
+| [`CODEOWNERS.template`](../governance/templates/CODEOWNERS.template) | 通用 `CODEOWNERS` 模板（`* @ReSerendipity` 单一 owner，可追加例外） | 模板 | 2026-11-29 |
+| [`dependabot.template.yml`](../governance/templates/dependabot.template.yml) | 通用 Dependabot 配置模板（仅 npm 与 github-actions，窗口 weekly） | 模板 | 2026-11-29 |
+| [`editorconfig.template`](../governance/templates/editorconfig.template) | 通用 `.editorconfig` 模板（LF/CRLF 按扩展名与仓库特例） | 模板 | 2026-11-29 |
+| [`gitignore.template`](../governance/templates/gitignore.template) | 通用 `.gitignore` 模板（Python/Node + 本账号特有排除） | 模板 | 2026-11-29 |
 
 > `governance/desired-state.json` 为**声明式期望状态**（63 仓两轴定位 + 复用工作流调用点，漂移审计数据源），非 Markdown，不在本索引正文；口径说明见 [`governance/README.md`](../governance/README.md)。
 
@@ -93,7 +102,7 @@
 | `.github/scripts/tests/fixtures/release-ok/`（2 篇：`CHANGELOG.md`、`docs/release-governance.md`） | 发布校验脚本的**测试夹具**，非文档 | 夹具 | 2026-11-10 |
 | `.github/workflows/`（7 个 yml：`ci` / `dco-signoff` / `drift-audit` / `python-quality-baseline` / `readme-image-provenance` / `scorecard` / `self-purify`） | 复用工作流与门禁，**本轮工单明确不改 `workflows/*`**，仅登记 | 现行 | 2026-11-10 |
 
-## 五、local/（本地维护层，不入库）
+## 五、local/（本机维护层；仅台账例外入库）
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|

@@ -126,12 +126,12 @@
 | Prompt-Provenance | private | tool |
 | RTX-VSR-Lite | public | library |
 | Scan-Memories | private | tool |
-| SeedVR2-Lite | public | release |
+| SeedVR2-Turbo | public | release |
 | Subject-Courseware-Studio | private | content |
 | Superagent-Demo | private | tool |
 | TTS-MultiModel | public | release |
 | Unfading-Wall | public | service |
-| VOSR2-Lite | public | release |
+| VOSR2-Flash | public | release |
 | Website-Genshin-Impact | private | service |
 | Website-Honkai-Star-Rail | private | service |
 | Website-Site-Toolchain | public | tool |
@@ -386,7 +386,7 @@ owner: <repo/role>
 updated: YYYY-MM-DD
 -->
 > 来源：根 `AGENTS.md` §X「章节名」｜范围：<module|task>｜最后更新：YYYY-MM-DD
-> 上游入口：[根 AGENTS.md](../../AGENTS.md)
+> 上游入口：[根 AGENTS.md](../AGENTS.md)
 ```
 
 根索引必须同步增加一行；如果拆分文件被跟踪（私有仓上传），提交信息写 `拆分：AGENTS.md#<section> → local/agents/<file>.md`。
