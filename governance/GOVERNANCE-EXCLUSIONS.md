@@ -2,7 +2,7 @@
 
 > **本文件定位**：治理分档与例外记录的**正式载体**，承载于规范仓（2026-10-19 由本地根目录移入，随仓版本管理）。
 > **权威条款**：`REPOSITORY_GUIDELINES.md` §15（治理分档）与 §4（命名台账）。
-> **最后更新**：2026-12-02（2026-10-29 起的登账 / 改名 / 移出台账明细见 `_archive/change-notes/2026-11-exclusions-updates.md`；口径真值见 §四 与 `desired-state.json`）
+> **最后更新**：2026-12-03（2026-10-29 起的登账 / 改名 / 移出台账明细见 `_archive/change-notes/2026-11-exclusions-updates.md`；口径真值见 §四 与 `desired-state.json`）
 >
 > **同步规则（改一处即改五处）**：
 > 1. 规范仓 `REPOSITORY_GUIDELINES.md` 的 §15 与 §4
@@ -122,6 +122,14 @@
 - `docs/reports/执行对照表-桌面分发与安全加固-20260910.md`、`docs/reports/落地执行总结-桌面分发与安全加固-20260910.md`（当前不在受限目录正则内，保留以防正则扩展）
 
 > 本清单与 `self-purify.yml` 的白名单正则必须同步修改；改一处即视为改全家族门禁。
+
+### 7.2 已确认无需登记（2026-12-03）
+
+| 仓库 | 路径 | 复核结论 | 证据 |
+|---|---|---|---|
+| `AI-Girls-Assets` | 根 `AGENTS.md` | **不构成例外**：文件未被 Git 跟踪，`git check-ignore` 命中 `.gitignore:13:AGENTS.md`，工作区 clean | `git ls-files` 无 `AGENTS.md`；`git status --porcelain` 为空 |
+
+> 该仓无需 `tracked_agents_allow`，也无需 `git rm --cached`；若日后要公开根 `AGENTS.md`，须先移出 `.gitignore` 并按 §7.1 登记。
 
 ---
 
