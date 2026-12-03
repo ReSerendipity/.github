@@ -27,7 +27,7 @@
 
 ### 1.4 命名台账与本地一致性（原 §4、§6）
 
-- 现网命名台账以 **§4 表**为唯一数据源（53 行：10 个例外名 + 43 个 Train Case）；新增 / 改名先改 §4，再改远程。
+- 现网命名台账以 **§4 表**为唯一数据源（62 行：12 个例外名 + 50 个 Train Case）；新增 / 改名先改 §4，再改远程。
 - 本地克隆目录名必须与远程逐字符一致；远程重命名三步见 **§6**。
 - 命名例外须先落 ADR，再改 §4；§4 表由 `check-repo-registry.sh` 对账。
 - 本节是 §4 与 §6 的归口；两节保留原编号，分别作为数据附表与执行细则。
@@ -69,9 +69,9 @@
 - 双保险：远程私有仓 + 本地加密副本。
 - 参考实现：`DraftPeek-KeyBackup`（该模式的原型）。
 
-## 4. 现网仓库命名对照（§1.4 数据附表，2026-11-21 更新，53 行）
+## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-02 更新，62 行）
 
-### 例外名（品牌 / 系统保留名 / 已登记命名债务，10 个）
+### 例外名（品牌 / 系统保留名 / 已登记命名债务，12 个）
 
 > **何为例外名**：已对外使用、改名代价高于规范收益的名字（外链、徽章、搜索结果、用户记忆都会断）。
 > `.github` 属 GitHub **系统保留名**；`Code-Time-Machine-1024` 是**已登记债务**，
@@ -89,12 +89,15 @@
 | rewq | private | service | 历史品牌名；按 §15.5 `credentials` 管理 |
 | .github | public | policy | 系统保留名（§1） |
 | Code-Time-Machine-1024 | public | service | `1024` 为活动品牌，长期登记 |
+| demo2 | private | content | 全小写占位名（§1）；2026-12-02 补登记 |
+| whalemate | private | tool | 全小写产品名（§1）；2026-12-02 保留并补登记 |
 
-### Train Case（43 个）
+### Train Case（50 个）
 
 | 仓库 | 可见性 | delivery |
 |---|---|---|
 | Agent-Knowledge | private | content |
+| AI-Girls-Assets | private | content |
 | AI-Girls-Comic | private | content |
 | Android-IconAutoArrange | public | release |
 | Bilibili-Follow-Manager | private | tool |
@@ -103,16 +106,20 @@
 | ChatGPT-Timezone-Fix | public | tool |
 | ComfyUI-BatchPromptLoader | public | tool |
 | ComfyUI-Experiment-Toolbox | public | tool |
+| DocScan-Swift | public | tool |
 | DormitoryNotes | private | service |
 | Free-Model-Probe | public | service |
 | Github-Repo-Scan | public | tool |
 | Health-Info-Card | public | release |
 | Hugging-Face | private | tool |
+| IDPhoto-Mini | public | tool |
 | Image-DuoModel | public | release |
 | Image-DuoModel-Local | private | tool |
 | Image-Scrapers | private | tool |
 | Junction-Scanner | public | tool |
+| Layered-Compact | public | tool |
 | Lineart-Painter | public | release |
+| Matting-Flash | public | tool |
 | MiniMax-H3-Lite | public | release |
 | MiniMax-H3-Lite-Local | private | tool |
 | MirrorDuo | private | tool |
@@ -128,8 +135,10 @@
 | Scan-Memories | private | tool |
 | SeedVR2-Turbo | public | release |
 | Subject-Courseware-Studio | private | content |
+| Subtitle-Flash | public | tool |
 | Superagent-Demo | private | tool |
-| TTS-MultiModel | public | release |
+| TripoSR-Lite | public | tool |
+| TTS-Turbo | public | release |
 | Unfading-Wall | public | service |
 | VOSR2-Flash | public | release |
 | Website-Genshin-Impact | private | service |
@@ -138,7 +147,11 @@
 | Website-Wuthering-Waves | private | service |
 | Website-Zenless-Zone-Zero | private | service |
 
-> 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app
+> 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、demo2、whalemate
+>
+> 2026-12-03 事实修订：`TTS-MultiModel` 已更名 `TTS-Turbo`，§4、`desired-state.json`、README 与当前登记清单同步；`VIctory-NVIDIA` 为 DMCA 451 的不可核验 fork，按 `GOVERNANCE-EXCLUSIONS.md` §十三 豁免，不登记、不参与差集 B/C。
+>
+> 2026-12-02 变更（**补登记 + 撤回待删**，owner 指令「继续」）：将远端已存在但未入账的 9 个自有非 fork 仓补登记——`AI-Girls-Assets`（private / content）、`demo2`（private / content）、`whalemate`（private / tool，撤回 2026-11-21 的 `pending_delete`）、`DocScan-Swift`、`IDPhoto-Mini`、`Layered-Compact`、`Matting-Flash`、`Subtitle-Flash`、`TripoSR-Lite`（均 public / tool）。本表 53 → 62 行（例外名 10 → 12，Train Case 43 → 50），合计 63 → 72 仓（62 + 10 备份仓）；lifecycle active 30 → 39，maintenance 20 / archived 13 不变；delivery tool 23 → 30、content 5 → 7，release 11 不变。`check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD` 52 → 61 项；`pending_delete` 清空。决策记录见 ADR-0025。
 >
 > 2026-11-21 变更（**lifecycle 定位校准**，owner 裁决「Image-DuoModel 不需要升，其余按审计建议执行」）：基于当日全账号 90 天窗口审计（§15.2 判据「active = 近 90 天有新功能提交或新 Release」，窗口 2026-08-23 起），**升 `active` 7 仓**——`DraftPeek`（8 feat，最近 11-15 真 PTY / 插件信任闸门；4 Release，v1.1.2 于 11-16；公开仓 governance-baseline + tag-protection-v 已具备）、`Github-Repo-Scan`（6 feat，最近 11-21 健康分功能；公开仓 rulesets 已具备）、`P0-Murder-Mystery`（9 feat 至 11-19）、`Nekogal-DL`（6 feat 至 11-08，发布链 + OpenAPI 契约）、`Website-Genshin-Impact`（12 feat 至 11-12）、`Website-Honkai-Star-Rail`（7 feat 至 11-13 版本追平 + i18n）、`Website-Zenless-Zone-Zero`（9 feat 至 11-05 多语种题库）；**降 `maintenance` 3 仓**——`AI-Girls-Comic`（11-17 建仓即 freeze Phase 0，4 commits 全 docs/chore）、`Superagent-Demo`（3 commits 全 README / 工程件）、`Image-DuoModel-Local`（3 commits 全文档回填；其「随父仓升档」的伴随理由随 `Image-DuoModel` 维持 maintenance 而消失，按自身活动口径降档）。审计候选中的 `Image-DuoModel`（9 Release 但 owner 裁决维持）、`MiniMax-H3-Lite`（Release 停在 46 天前，已稳态）、`Website-Wuthering-Waves` / `Card-Studio` / `Lineart-Painter` / `Health-Info-Card` / `Code-Time-Machine-1024`（中等证据，本轮不动）均维持原档。矩阵展示图换版 `readme-govgithub-3-20261121-r3.svg`（周检 29 / 月检 21），根 README 中英计数同步。本表行数不变，合计仍 63 仓；lifecycle active 25 → 29、maintenance 25 → 21、archived 13 不变；delivery 计数不变。
 >
@@ -312,7 +325,7 @@
 
 #### 7.4.3 适用范围与存量处置
 
-- **16 个非归档本地治理仓全部适用**：`.github`、Agent-Knowledge、ComfyUI-Experiment-Toolbox、DraftPeek、GameShell、Github-Repo-Scan、Image-DuoModel、Image-Scrapers、Nekogal-DL、Prompt-Library、ReSerendipity、rewq、SeedVR2-Lite、SpiritPal、TTS-MultiModel、VOSR2-Lite。
+- **16 个非归档本地治理仓全部适用**：`.github`、Agent-Knowledge、ComfyUI-Experiment-Toolbox、DraftPeek、GameShell、Github-Repo-Scan、Image-DuoModel、Image-Scrapers、Nekogal-DL、Prompt-Library、ReSerendipity、rewq、SeedVR2-Turbo、SpiritPal、TTS-Turbo、VOSR2-Flash。
 - 已有 `local/agents/` 台账的继续使用；只有 `docs/agents/` 的保留为历史分片并继续追加；两者都没有的新建 `local/agents/` 版本。
 - 同一仓不得同时维护两份活跃台账；迁移只移动 / 追加，不删除历史；归档仓不追溯。
 
@@ -555,7 +568,7 @@ updated: YYYY-MM-DD
 
 - 版本号遵循 **SemVer** `MAJOR.MINOR.PATCH`，预发布用 `-alpha.N` / `-beta.N` / `-rc.N`。
 - CHANGELOG 遵循 **Keep a Changelog**：每次合并 `main` 在 `[Unreleased]` 追加，`feat→Added`、`fix→Fixed`、`refactor→Changed`；发版时 `[Unreleased]` → `[VERSION] - YYYY-MM-DD`。
-- **版本位须多点一致，漂一处即判红**。可参照的实现：TTS-MultiModel `tests/test_version_consistency.py::test_all_version_sites_agree` 逐条比对仓内跟踪的版本位；Image-DuoModel 已恢复 release-please 自动（`version.txt` 自动改写、`config.yaml` 顶层 `version` 由人补齐），另需 `CHANGELOG.md` 跟随。
+- **版本位须多点一致，漂一处即判红**。可参照的实现：TTS-Turbo `tests/test_version_consistency.py::test_all_version_sites_agree` 逐条比对仓内跟踪的版本位；Image-DuoModel 已恢复 release-please 自动（`version.txt` 自动改写、`config.yaml` 顶层 `version` 由人补齐），另需 `CHANGELOG.md` 跟随。
 - 发布链固定为：本地 `git tag v<X.Y.Z>` → `git push origin v<X.Y.Z>` → **远端**建 draft Release 并挂资产 → 人工审核后 `published`（DraftPeek 口径）。
 - **回滚**以 `git revert` 为主（保历史、可再 forward）。**重指向或删除 tag、移动任何远端 ref 属破坏性远端动作，须仓库所有者单独授权**——`release.yml` 由 `push: tags` 触发，移动已发布 tag 会当场重跑发布链，DraftPeek 历史上因此产出过混年代 Release 资产。
 
@@ -591,7 +604,7 @@ updated: YYYY-MM-DD
 
 **部署前扫描与供应链元数据（2026-10-18 收敛）**：
 - 部署前扫描：镜像发布前须经 **Trivy**（`CRITICAL,HIGH`、`ignore-unfixed`），**默认阻断**；豁免须在 `.trivyignore.yaml` 逐条登记理由与 expiration。**2026-10-18 收敛结果**：TTS 与 SeedVR2 的 `docker-publish.yml` 均为阻断（`exit-code: '1'`）；SeedVR2 转阻断前实测该镜像在门禁口径下**零发现**（日志中无 CVE 行、无 `Total:` 行），故不需要任何存量豁免条目。**2026-10-18 批 4 收敛**：MiniMax-H3-Lite 的 `docker-scan.yml` 亦已转阻断（PR #98），账号内镜像扫描已统一为阻断口径。
-- SBOM / provenance：**推荐开启**。SeedVR2-Lite 与 MiniMax-H3-Lite 用 buildx 内联字段（`provenance: true` + `sbom: true`）；TTS 因发布链是「build（`push: false`）→ Trivy 扫 → 手动 `docker push`」，buildx 内联 attestation 不可用，已改用 `actions/attest-sbom` + `attest-build-provenance` 绑定**已推送 digest**（机制等价替代，实证见 `_archive/execution-records/2026-10/release-convergence-2026-10-18.md`）。
+- SBOM / provenance：**推荐开启**。SeedVR2-Turbo 与 MiniMax-H3-Lite 用 buildx 内联字段（`provenance: true` + `sbom: true`）；TTS 因发布链是「build（`push: false`）→ Trivy 扫 → 手动 `docker push`」，buildx 内联 attestation 不可用，已改用 `actions/attest-sbom` + `attest-build-provenance` 绑定**已推送 digest**（机制等价替代，实证见 `_archive/execution-records/2026-10/release-convergence-2026-10-18.md`）。
 
 ### 10.5 发布验证产物
 
@@ -697,7 +710,7 @@ updated: YYYY-MM-DD
 **条款**：
 
 1. **不覆盖纪律**：四件中任何已存在的文件一律保持原状。补齐只针对缺失项，避免格式化型回归。
-   - `.editorconfig` 的既有差异是真实需求（`DraftPeek` 的 Kotlin 段、`VOSR2-Lite` 的 `bat/cmd` CRLF 段），不得用统一模板抹平。
+   - `.editorconfig` 的既有差异是真实需求（`DraftPeek` 的 Kotlin 段、`VOSR2-Flash` 的 `bat/cmd` CRLF 段），不得用统一模板抹平。
 2. **模板为唯一来源**：新增内容一律从 `governance/templates/` 派生；`scaffold-repo.sh` 建新仓时按 `--visibility` 与 `--delivery` 生成对应件。
 3. **dependabot 冷却期**：`cooldown.default-days` 不得低于 **7**。语义：新版本发布后先等若干天再生成 PR，避开「上游刚发布即升级」的投毒窗口；安全补丁类更新不受冷却影响。
    - **实测口径（2026-11-03）**：`github-actions` 生态的 `cooldown` **只支持 `default-days`**；写 `semver-major-days` / `semver-minor-days` / `semver-patch-days` 会让 Dependabot 判配置非法（`The property '#/updates/0/cooldown/semver-major-days' is not supported for the package ecosystem 'github-actions'`）。`pip` / `npm` / `cargo` / `gradle` 四种生态支持全部四个字段。
@@ -859,17 +872,18 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 
 ### 15.5 风险标签与例外
 
-- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Lite`、`TTS-MultiModel`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`；`VOSR2-Lite`（2026-11-18 审查批次补登记：`desktop/tauri.key` rsign 加密私钥 + `desktop/tauri.key.pub` 随库 + updater 插件 pubkey 在位，`VOSR2-Lite-KeyBackup` 已按 §3 备份；此前 `risk=[]` 属定位漂移）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
+- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-Turbo`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`；`VOSR2-Flash`（2026-11-18 审查批次补登记：`desktop/tauri.key` rsign 加密私钥 + `desktop/tauri.key.pub` 随库 + updater 插件 pubkey 在位，`VOSR2-Lite-KeyBackup` 已按 §3 备份；此前 `risk=[]` 属定位漂移）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
 - `credentials`：仓库内含服务器/账号凭据相关内容（当前仅 `rewq`）；硬约束是 `.gitignore`
   排除 `ssh-backup/` 与私钥，不限制正常提交。
 - 命名例外（品牌 / 系统保留名 / 已登记债务）见 §4；任何新增例外须先落 ADR，再改 §4。
 
-### 15.6 63 仓定位
+### 15.6 72 仓定位
 
 完整定位（含 visibility、distribution、risk、backup）以 `governance/desired-state.json`
-为唯一事实来源；§4 的 53 行是其中**非备份仓**的命名台账，10 个 `backup` 仓不登记。
-已裁决**不登记、待删除**的远端仓（当前仅 `whalemate`）以 JSON 顶层 `pending_delete` 声明：不计入 63 仓、
+为唯一事实来源；§4 的 62 行是其中**非备份仓**的命名台账，10 个 `backup` 仓不登记。
+已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 72 仓、
 不计未登记漂移、不参与 §1 命名校验与发布审计，台账口径见 `GOVERNANCE-EXCLUSIONS.md` §十二，机制见 ADR-0024。
+当前 `pending_delete` 为空；原 `whalemate` 已于 2026-12-02 保留并补登记（ADR-0025）。
 修改定位须同时改文档与 JSON，`check-governance-consistency.sh` 会校验计数一致。
 
 ### 15.7 归档操作规范（暂时归档，2026-10-23 新增）
@@ -1112,7 +1126,7 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 1. **远端载体优先**：每条可执行检查必须有远端载体——PR / 推送门禁、`schedule`（公开仓走免费分钟数）、或 `workflow_dispatch` 手动，三者按 §15.2 频度择一或并存。**本地机器不得承载任何定时任务**。
 2. **天然本地载体**（允许、且只能留在本地）：`.githooks/pre-push`（私有仓无服务器侧保护的替代控制，ADR-0004）、`check-agents-md-size.sh`（AGENTS.md 不入库，CI 不可见）、`scaffold-repo.sh`（建仓动作），以及第 4 条补齐前的私有仓完整核对。
 3. **口径一致**：远端与本地跑同一脚本、同一退出码纪律（0=clean；1=gap/drift/FAIL；2=无法判定时失败关闭），不得出现「同一承诺两种判定」。
-4. **私有仓远端盲区（可选补齐）**：Actions 默认令牌对 31 个私有仓记 `UNVERIFIABLE`（§15.2）；可配置只读 fine-grained PAT 到本仓 Secret `GOVERNANCE_READ_PAT`（权限取最小：Contents / Metadata / Administration 只读，设到期日）。`drift-audit.yml` 在 **schedule / workflow_dispatch** 使用它，**PR 触发表达式层固定回退默认令牌**——Secret 不进任何 PR 运行上下文。配置后周检即远程覆盖 63 仓，无需 owner 本机凭据；同时按「远程可见而 desired-state 无」判 DRIFT，自动发现未登记仓（公开仓无需 PAT，私有仓需 PAT）。
+4. **私有仓远端盲区（可选补齐）**：Actions 默认令牌对 37 个私有仓记 `UNVERIFIABLE`（§15.2）；可配置只读 fine-grained PAT 到本仓 Secret `GOVERNANCE_READ_PAT`（权限取最小：Contents / Metadata / Administration 只读，设到期日）。`drift-audit.yml` 在 **schedule / workflow_dispatch** 使用它，**PR 触发表达式层固定回退默认令牌**——Secret 不进任何 PR 运行上下文。配置后周检即远程覆盖 72 仓，无需 owner 本机凭据；同时按「远程可见而 desired-state 无」判 DRIFT，自动发现未登记仓（公开仓无需 PAT，私有仓需 PAT）。
 5. **私有仓不加定时作业**：私有仓 Actions 分钟数受账号账单限制（§10.6 实测欠账），不得为其新增 `schedule`。
 
 **代价（如实写明）**：远端载体受 GitHub 可用性影响；`UNVERIFIABLE`/`PARTIAL` 不是通过——未配置 `GOVERNANCE_READ_PAT` 时，私有仓完整核对仍依赖 owner 本地凭据（第 2 条）。

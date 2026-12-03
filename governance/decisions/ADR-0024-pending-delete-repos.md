@@ -1,6 +1,6 @@
 # ADR-0024：待删除仓不登记（`pending_delete`）与 whalemate 撤登记
 
-- 状态：Accepted
+- 状态：Accepted（`pending_delete` 机制继续有效；`whalemate` 单仓案例由 ADR-0025 取代）
 - 日期：2026-11-21
 - 决策者：ReSerendipity（账号所有者，本会话指令「`whalemate` 这个不需要登记，它里面几乎没有什么内容，后续是直接删除的」）
 - 关联：修订 **§4 台账** 的登记范围；新增 `governance/desired-state.json` 的 `pending_delete`；落地于 `check-governance-consistency.sh` / `check-repo-registry.sh` / `check-release-standard.sh` / `audit-drift.py`；口径说明见 `governance/GOVERNANCE-EXCLUSIONS.md` §十二

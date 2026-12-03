@@ -1,7 +1,7 @@
 # 文档索引（docs/INDEX）
 
 > 最后核对：2026-11-29　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 2 篇 + `governance/` 38 篇 + `.github/` 3 篇 + `local/` 2 篇 = 51 篇；另有 `_archive/` 6 篇，`git ls-files '*.md'` 总计 57 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
+> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 38 篇 + `.github/` 3 篇 + `local/` 2 篇 = 52 篇；另有 `_archive/` 6 篇，`git ls-files '*.md'` 总计 58 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
 > **权威顺序**（照 [`governance/README.md`](../governance/README.md) 第 17–23 行）：本仓 `governance/` 政策文档 > 各仓 `docs/` > 各仓 `README.md`；本文件只是索引，不承载政策正文。
 
 ## 状态口径
@@ -39,11 +39,11 @@
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
-| [`README.md`](../governance/README.md) | 治理手册入口：文件分工表、权威顺序、引用方式（含 2026-10-27 允许形态）、新建仓脚手架、变更流程 | 现行 | 2026-11-10 |
-| [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§21（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述） | 现行 | 2026-11-12 |
-| [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-11-19 |
+| [`README.md`](../governance/README.md) | 治理手册入口：文件分工表、权威顺序、引用方式（含 2026-10-27 允许形态）、新建仓脚手架、变更流程 | 现行 | 2026-12-02 |
+| [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§21（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述） | 现行 | 2026-12-02 |
+| [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-12-02 |
 
-### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0024，编号不重用）
+### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0025，编号不重用）
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
@@ -71,7 +71,8 @@
 | [`ADR-0021-mirrordou-archive-agents-md.md`](../governance/decisions/ADR-0021-mirrordou-archive-agents-md.md) | MirrorDuo 归档时入库根 `AGENTS.md` 的单仓例外 | 现行 | 2026-11-20 |
 | [`ADR-0022-verification-trust-and-gate-coverage.md`](../governance/decisions/ADR-0022-verification-trust-and-gate-coverage.md) | 验证可信度入规与门禁覆盖；复用 `reusable_workflows.callers` 作接入期望 | 现行 | 2026-11-20 |
 | [`ADR-0023-doc-health-criteria-refinement.md`](../governance/decisions/ADR-0023-doc-health-criteria-refinement.md) | §18.1 文档健康判据细化与首审结果归档 | 现行 | 2026-11-20 |
-| [`ADR-0024-pending-delete-repos.md`](../governance/decisions/ADR-0024-pending-delete-repos.md) | 待删除仓不登记、不计未登记漂移与发布审计 | 现行 | 2026-11-21 |
+| [`ADR-0024-pending-delete-repos.md`](../governance/decisions/ADR-0024-pending-delete-repos.md) | 待删除仓 `pending_delete` 机制（`whalemate` 单仓案例由 ADR-0025 取代） | 现行（机制） | 2026-12-02 |
+| [`ADR-0025-whalemate-retain-and-register-nine.md`](../governance/decisions/ADR-0025-whalemate-retain-and-register-nine.md) | `whalemate` 保留并补登记 9 个自有非 fork 仓；清空 `pending_delete` | 现行 | 2026-12-02 |
 
 ### 3.3 模板 `templates/`
 
@@ -92,7 +93,7 @@
 | [`editorconfig.template`](../governance/templates/editorconfig.template) | 通用 `.editorconfig` 模板（LF/CRLF 按扩展名与仓库特例） | 模板 | 2026-11-29 |
 | [`gitignore.template`](../governance/templates/gitignore.template) | 通用 `.gitignore` 模板（Python/Node + 本账号特有排除） | 模板 | 2026-11-29 |
 
-> `governance/desired-state.json` 为**声明式期望状态**（63 仓两轴定位 + 复用工作流调用点，漂移审计数据源），非 Markdown，不在本索引正文；口径说明见 [`governance/README.md`](../governance/README.md)。
+> `governance/desired-state.json` 为**声明式期望状态**（72 仓两轴定位 + 复用工作流调用点，漂移审计数据源），非 Markdown，不在本索引正文；口径说明见 [`governance/README.md`](../governance/README.md)。
 
 ## 四、.github/（平台配置文件）
 
