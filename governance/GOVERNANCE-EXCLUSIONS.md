@@ -169,7 +169,7 @@
 
 [§12.5](REPOSITORY_GUIDELINES.md#125-通用工程件覆盖2026-11-03-新增) 要求非归档、非 `backup` 仓补齐四类厂商中立工程件。下列仓按分档豁免，登记以免被误判为漏项。
 
-### 11.1 私有仓 `dependabot.yml` 豁免（15 仓）
+### 11.1 私有仓 `dependabot.yml` 豁免（18 仓）
 
 | 仓库 | 理由 | 风险（显式声明） | 解除条件 |
 |---|---|---|---|
@@ -185,6 +185,9 @@
 | `Prompt-Library` | 同上 | 同上 | 同上 |
 | `rewq` | 同上 | 同上 | 同上 |
 | `Subject-Courseware-Studio` | 同上 | 同上 | 同上 |
+| `AI-Girls-Comic` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
+| `AI-Girls-Assets` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 同上 |
+| `Prompt-Provenance` | 私有仓；当前无已声明的包/依赖清单，核心脚本使用 Node/Python 标准库，媒体校验依赖外部工具 | **无自动依赖发现** | 人工季度复核，或引入清单后直接配置 dependabot |
 | `Website-Genshin-Impact` | 同上；且每个角色目录一个 `package.json`，逐个配置会产生海量 PR | 同上 | 同上 |
 | `Website-Honkai-Star-Rail` | 同上 | 同上 | 同上 |
 | `Website-Zenless-Zone-Zero` | 同上 | 同上 | 同上 |
@@ -199,6 +202,8 @@
 > **2026-11-08 修订（公开基线切换，同上日稍后）**：`dsh-superagent` 旧仓已远程改名为 `dsh-superagent-archive` 并设为 **private**（只读存档，保留原 Issue/PR/Release/tag）；该私有仓 `allow_auto_merge=false`（§19.2 平台缺口），登记入本表，12 → 13 仓。`dsh-superagent` 同名新仓仍为 **public**（`desired-state.json` 与 §4 表不变），不适用本条。
 >
 > **2026-11-17 修订（对账修复批次）**：① 移除 `dsh-superagent-archive` 幽灵行——该仓已于 2026-11-11 远程删除（§四 删除留痕与 §4 2026-11-11 集合差收敛条），本表未同步属遗留；② `DormitoryNotes-Godot` 行随远程改名（2026-11-16）同步为 `DormitoryNotes`。本表 16 → 15 仓。`P0-Murder-Mystery` 同日转私但自带 `.github/dependabot.yml`，不入本表。
+>
+> **2026-12-05 修订**：补登记 `AI-Girls-Comic`、`AI-Girls-Assets` 两个私有 content 仓；两仓当前均无包/依赖清单，风险为无自动依赖发现，引入清单后须直接配置 dependabot。本表 15 → 18 仓。`Scan-Memories` 本轮已补 npm + github-actions 配置，故不入本表；`Prompt-Provenance` 因无已声明包清单一并补登。
 
 ### 11.2 `ARCHITECTURE.md` 豁免（10 仓）
 
