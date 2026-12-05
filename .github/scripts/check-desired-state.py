@@ -138,7 +138,12 @@ def check_root(root: Path) -> int:
                 invalid_fields.append(f"{name}: distribution={item!r}")
             else:
                 used_distributions.add(item)
-        if (deliveries.get(delivery) or {}).get("requires_distribution") and set(dist) <= {"none"}:
+        # archived 仓保留历史 distribution 事实，但不要求仍有在线部署/分发能力（§15.2/§15.7）。
+        if (
+            lifecycle != "archived"
+            and (deliveries.get(delivery) or {}).get("requires_distribution")
+            and set(dist) <= {"none"}
+        ):
             missing_distribution.append(str(name))
     expect(not invalid_fields, "字段引用无规则：" + "；".join(invalid_fields))
     expect(not missing_distribution, "requires_distribution 但仅 distribution=none：" + "；".join(missing_distribution))

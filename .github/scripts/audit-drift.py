@@ -437,6 +437,7 @@ def main(argv):
     parser.add_argument("--only", default="", help="只审计指定仓库，逗号分隔")
     parser.add_argument("--delivery", default="", help="只审计指定 delivery，逗号分隔")
     parser.add_argument("--lifecycle", default="", help="只审计指定 lifecycle，逗号分隔")
+    parser.add_argument("--exclude-archived", action="store_true", help="按 §15.2 跳过 lifecycle=archived 的仓")
     args = parser.parse_args(argv)
 
     desired, err = load_desired(DESIRED_PATH)
@@ -471,6 +472,7 @@ def main(argv):
         if (not only or spec["name"] in only)
         and (not deliveries or spec["delivery"] in deliveries)
         and (not lifecycles or spec["lifecycle"] in lifecycles)
+        and (not args.exclude_archived or spec["lifecycle"] != "archived")
     ]
     if not selected:
         print("ERROR: 过滤后没有可审计的仓库", file=sys.stderr)

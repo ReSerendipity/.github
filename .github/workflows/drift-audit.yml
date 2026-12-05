@@ -11,6 +11,8 @@ on:
     # 周检（周一 04:00 UTC = 12:00 Asia/Shanghai）。漂移由本仓之外的动作引起
     # （新建 / 改名 / 删除仓库、分支默认值被改），只在"本仓有改动"时触发会漏。
     - cron: '0 4 * * 1'
+    # 月检（每月 1 日 04:00 UTC）：maintenance 仓；archived 由 --exclude-archived 跳过。
+    - cron: '0 4 1 * *'
   workflow_dispatch:
     inputs:
       only:
@@ -20,6 +22,9 @@ on:
   pull_request:
     paths:
       - 'governance/desired-state.json'
+      - 'governance/templates/**'
+      - 'docs/agent-contract.md'
+      - 'docs/INDEX.md'
       - '.github/scripts/audit-drift.py'
       - '.github/workflows/drift-audit.yml'
 
@@ -61,7 +66,7 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
         run: |
           set -o pipefail
-          args=()
+          args=(--exclude-archived)
           if [ -n "$ONLY" ]; then
             args+=(--only "$ONLY")
           fi

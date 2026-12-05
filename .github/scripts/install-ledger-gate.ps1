@@ -1,11 +1,16 @@
 param(
   [string]$Repos = '',
-  [string]$GovernanceRoot = 'C:/Users/Doro/APP/repository/.github'
+  [string]$GovernanceRoot = ''
 )
 
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$repoRoot = 'C:/Users/Doro/APP/repository'
+if (-not $GovernanceRoot) {
+  $GovernanceRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+} elseif (-not [IO.Path]::IsPathRooted($GovernanceRoot)) {
+  $GovernanceRoot = (Resolve-Path -LiteralPath $GovernanceRoot).Path
+}
+$repoRoot = Split-Path -Parent $GovernanceRoot
 $gateScript = Join-Path $GovernanceRoot '.github/scripts/check-ledger-append.ps1'
 $repoList = if ($Repos) { $Repos -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } } else { @() }
 

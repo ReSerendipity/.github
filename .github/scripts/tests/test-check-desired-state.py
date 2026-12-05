@@ -100,6 +100,18 @@ class DesiredStateSelfCheckTests(unittest.TestCase):
         self.write("governance/desired-state.json", json.dumps(self.data))
         self.assertEqual(self.run_check(), 1)
 
+    def test_archived_requires_distribution_does_not_require_live_channel(self) -> None:
+        self.data["rules"]["lifecycle"]["archived"] = {"audit": "skip", "allow_push": False}
+        self.data["rules"]["delivery"]["service"] = {
+            "sections": ["1"],
+            "requires_distribution": True,
+        }
+        repo = copy.deepcopy(self.data["repos"][0])
+        repo.update(name="Demo-Archived-Service", delivery="service", lifecycle="archived")
+        self.data["repos"].append(repo)
+        self.write("governance/desired-state.json", json.dumps(self.data))
+        self.assertEqual(self.run_check(), 0)
+
     def test_unpinned_reusable_ref(self) -> None:
         self.data["reusable_workflows"]["pinned_ref"] = "main"
         self.write("governance/desired-state.json", json.dumps(self.data))

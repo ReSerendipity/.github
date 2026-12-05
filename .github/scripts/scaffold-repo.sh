@@ -165,7 +165,17 @@ if [ "$ARCHITECTURE" -eq 1 ]; then
 fi
 
 if [ "$CREATE_REMOTE" -eq 1 ]; then
-  git add -A
+  # 只暂存本脚手架明确生成的路径，避免全量暂存裹挟调用目录中的其他内容。
+  generated_paths=(
+    README.md CHANGELOG.md .gitignore
+    docs/release-governance.md docs/agent-contract.md
+    .githooks/pre-push .editorconfig .github/CODEOWNERS
+    skills/README.md local/agents/GOTCHAS.md local/agents/REVISION_LOG.md
+  )
+  [ "$VISIBILITY" = "public" ] && generated_paths+=(.github/dependabot.yml SECURITY.md CODE_OF_CONDUCT.md)
+  case "$DELIVERY" in release|service|policy) [ "$VISIBILITY" = "public" ] && generated_paths+=(CONTRIBUTING.md) ;; esac
+  [ "$ARCHITECTURE" -eq 1 ] && generated_paths+=(ARCHITECTURE.md)
+  git add -- "${generated_paths[@]}"
   git update-index --chmod=+x .githooks/pre-push 2>/dev/null || true
   git commit -s -m "chore: scaffold $NAME" || { err "初始提交失败（检查 git 身份配置）"; exit 2; }
   gh repo create "$OWNER/$NAME" "--$VISIBILITY" --source . --push --remote origin \
