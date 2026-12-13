@@ -47,6 +47,7 @@
 | 工作流质量 | `.github/workflows/*.yml` | `ci.yml` 的 actionlint/YAML、反例测试 | 改 workflow 必须跑静态与语义检查 |
 | README 图真实性 | `REPOSITORY_GUIDELINES.md` §8.1 | `readme-image-provenance.yml` | 新图换名、记录来源、不得伪造 UI |
 | 期望状态本地 wiring | `desired-state.json` + 本地 workflow/文件 | `check-desired-state.py` | 离线自检；不替代远端漂移审计 |
+| workflow 供应链 | 各仓 `.github/workflows/**`、规范 §19.4 | `check-action-pins.py`、`drift-audit.yml` | 只读报告；`uses:` 钉 40 位 SHA，缺口数字进 step summary |
 
 ## 3. 维护者索引
 
