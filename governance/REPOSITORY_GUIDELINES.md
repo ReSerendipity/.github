@@ -1118,8 +1118,15 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 - 钉版抬升时 **grep workflows 里的旧同图约束**：CI 安装步骤的 `pip install "huggingface-hub<1.0" ...` 这类时代产物会与主锁冲突，pip check 红在安装步（先例 TTS ci.yml 随 5.20.2 迁移改 `<2.0`）。
 
 ### 19.3 运行时引擎大版的冒烟门禁
-
 跨大版升级运行时引擎依赖（transformers / torch / onnx 等推理路径核心）合并后，**发版前必须完成真机冒烟**：CI 单测不覆盖 GPU 真推理，导入级测试通过不等于推理可用。PR 正文标注硬性 TODO，冒烟记录按 §10 证据口径回填（先例：TTS transformers 5.20.2 迁移 #234）。
+
+### 19.4 GitHub Actions 引用钉版（2026-12-13 新增）
+
+- **要求**：`uses:` 一律钉 **40 位 commit SHA**（可带 `# v4` 注释）；`./` 本地复用除外。tag（`@v4`）可被上游移动，等于把执行权限交给上游账号。
+- **dependabot 的 actions bump 不豁免**：它提的 PR 若只把 tag 从 v4 换到 v7，合并不满足本条；正确做法是合入后同批把 SHA 钉上，或在 PR 里直接改成 SHA（dependabot 会跟随）。
+- **现状（2026-12-13 实测）**：24 个仓共 **314 处**仍是 tag——`actions/checkout` 118、`actions/setup-python` 54、`actions/setup-node` 30、`actions/upload-artifact` 22；缺口最集中 `Image-DuoModel` 85、`MiniMax-H3-Lite` 60。`.github` 与 `Layered-Compact` 已全钉。
+- **口径**：314 是 `GOVERNANCE_READ_PAT` 全量口径（73 仓里 25 个私有仓本地不可读，记为跳过）。用默认令牌只读公开仓时会得到「228 处 / 17 仓」，那是偏小值，不能当作缺口缩小。
+- **检测**：`.github/scripts/check-action-pins.py` 只读扫描全账号，默认 rc=0 只报数字（drift-audit 在 schedule / dispatch 跑并写 summary，PR 事件跳过以免输出偏小口径）；`--fail-on-tag` 留给收口后接门禁。改造要逐仓改 workflow 并等各自 CI，按独立批次推进，不并入台账批次。
 
 ---
 

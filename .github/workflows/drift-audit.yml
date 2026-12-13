@@ -77,3 +77,13 @@ jobs:
           # 报告写入 step summary 由 audit-drift.py 自身完成（GITHUB_STEP_SUMMARY 已存在时），
           # 此处不再 tee，避免同一份报告在 summary 中双写。
           python3 .github/scripts/audit-drift.py "${args[@]}"
+      # §19 钉版现状：2026-12-13 实测 24 仓 314 处仍用 tag。改造要逐仓改 workflow +
+      # 等各自 CI，单独立项；这里只把缺口变成可见数字，不阻断（脚本默认 rc=0）。
+      # 只在 schedule / dispatch 跑：PR 事件用的是默认令牌，读不到私有仓，
+      # 会得出「228 处 / 17 仓」这种偏小口径，容易被误读成缺口缩小。
+      - name: Action pin inventory (§19, report-only)
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 .github/scripts/check-action-pins.py --quiet | tee -a "$GITHUB_STEP_SUMMARY"
