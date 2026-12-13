@@ -59,17 +59,19 @@ COC_FILES = ("CODE_OF_CONDUCT.md", ".github/CODE_OF_CONDUCT.md", "docs/CODE_OF_C
 CONTRIBUTING_FILES = ("CONTRIBUTING.md", ".github/CONTRIBUTING.md", "docs/CONTRIBUTING.md")
 CONTRIBUTING_DELIVERIES = ("release", "service", "policy")
 ARCH_COMPLEX_TOOLS = (
-    "ComfyUI-Experiment-Toolbox",
+    "ComfyUI-Exp",
     "GameShell",
     "Image-Scrapers",
     "OrbitCube",
     "Website-Site-Toolchain",
 )
 RULESET_RULES = {
-    "governance-baseline": ("deletion", "non_fast_forward", "pull_request", "required_status_checks"),
-    "tag-protection-v": ("deletion", "non_fast_forward", "update"),
+    "governance-baseline": ("branch", ("deletion", "non_fast_forward", "pull_request", "required_status_checks")),
+    "tag-protection-v": ("tag", ("deletion", "non_fast_forward", "update")),
 }
 RULESET_REQUIRED = tuple(RULESET_RULES)
+# 新仓暂无近 60 天成功检查时按 §2 暂不绑定 required check，欠账已在 ADR-0026 登记。
+RULESET_EMPTY_CHECKS_ALLOWED = {"Layered-Compact"}
 CONTRACT_PATH = "docs/agent-contract.md"
 CONTRACT_TEMPLATE = os.path.join(ROOT, "governance", "templates", "agent-contract.md")
 ARCHIVE_MARKER = "状态：暂时归档"
@@ -154,6 +156,12 @@ def check_repo(owner, spec, template_text):
     actual_vis = "private" if facts.get("private") else "public"
     if actual_vis != spec["visibility"]:
         out["drift"].append(f"可见性 {actual_vis} ≠ 期望 {spec['visibility']}")
+    out["remote_id"] = facts.get("id")
+    out["remote_name"] = facts.get("name")
+    if facts.get("name") and facts.get("name") != name:
+        out["drift"].append(
+            f"仓库已改名为 {facts.get('name')}（id {facts.get('id')}），台账仍用旧名"
+        )
 
     want_archived = spec["lifecycle"] == "archived"
     if bool(facts.get("archived")) != want_archived:
@@ -168,11 +176,16 @@ def check_repo(owner, spec, template_text):
     if not want_archived:
         if not is_admin:
             out["limited"].append("delete_branch_on_merge")
-        elif not facts.get("delete_branch_on_merge"):
-            out["drift"].append("delete_branch_on_merge=false")
+            out["limited"].append("allow_auto_merge")
+        else:
+            if not facts.get("delete_branch_on_merge"):
+                out["drift"].append("delete_branch_on_merge=false")
+            # §19.2：公开仓必须开 auto-merge；私有仓受 Free 计划限制，不判欠账。
+            if actual_vis == "public" and not facts.get("allow_auto_merge"):
+                out["drift"].append("allow_auto_merge=false（公开仓应开启）")
 
     required_protection = (
-        spec["visibility"] == "public"
+        actual_vis == "public"
         and spec["lifecycle"] == "active"
         and spec["delivery"] != "policy"
     )
@@ -189,40 +202,74 @@ def check_repo(owner, spec, template_text):
         if rulesets is None:
             out["unverified"].append(f"ruleset 读取失败：{rerr}")
         else:
-            by_name = {
-                item.get("name"): item.get("id")
-                for item in rulesets
-                if isinstance(item, dict) and item.get("name")
-            }
-            missing = [item for item in RULESET_REQUIRED if item not in by_name]
-            if missing:
-                out["drift"].append("缺少 ruleset：" + "、".join(missing))
-            for rs_name, expected_rules in RULESET_RULES.items():
-                ruleset_id = by_name.get(rs_name)
-                if not ruleset_id:
+            # 按「规则集合」而不是名字判定：等价的 ruleset 可以叫别的名字
+            # （如 .github 自身的 `main: CI 必需检查 + 禁止直推/强推/删除`）。
+            details = {}
+            for item in rulesets:
+                if not isinstance(item, dict) or not item.get("id"):
                     continue
-                detail, derr = gh_api(f"repos/{owner}/{name}/rulesets/{ruleset_id}")
+                detail, derr = gh_api(
+                    f"repos/{owner}/{name}/rulesets/{item.get('id')}"
+                )
                 if detail is None:
-                    out["unverified"].append(f"ruleset {rs_name} 规则读取失败：{derr}")
-                    continue
-                rules = [item for item in (detail.get("rules") or []) if isinstance(item, dict)]
-                actual_rules = {item.get("type") for item in rules}
-                lacking = [item for item in expected_rules if item not in actual_rules]
-                if lacking:
-                    out["drift"].append(
-                        f"ruleset {rs_name} 缺少规则：" + "、".join(lacking)
+                    out["unverified"].append(
+                        f"ruleset {item.get('name')} 规则读取失败：{derr}"
                     )
+                    continue
+                details[item.get("id")] = detail
+            missing = []
+            for rs_name, (target, expected_rules) in RULESET_RULES.items():
+                candidates = []
+                # 新仓暂无成功检查时允许先缺 required_status_checks，但其余三项
+                # （删分支 / 禁强推 / PR）必须在位；缺检查单独判欠账。
+                match_rules = tuple(
+                    rule for rule in expected_rules
+                    if not (rs_name == "governance-baseline" and rule == "required_status_checks")
+                )
+                for item in rulesets:
+                    detail = details.get(item.get("id")) if isinstance(item, dict) else None
+                    if not detail or detail.get("target") != target:
+                        continue
+                    rules = [
+                        rule for rule in (detail.get("rules") or [])
+                        if isinstance(rule, dict)
+                    ]
+                    actual_rules = {rule.get("type") for rule in rules}
+                    if set(match_rules) <= actual_rules:
+                        candidates.append((item, rules, actual_rules))
+                if not candidates:
+                    missing.append(rs_name)
+                    continue
+                chosen = next(
+                    (cand for cand in candidates if cand[0].get("name") == rs_name),
+                    candidates[0],
+                )
+                _item, rules, actual_rules = chosen
+                if rs_name == "governance-baseline":
+                    lacking = [
+                        rule for rule in expected_rules
+                        if rule not in actual_rules
+                    ]
+                    if lacking and not (
+                        lacking == ["required_status_checks"]
+                        and name in RULESET_EMPTY_CHECKS_ALLOWED
+                    ):
+                        out["drift"].append(
+                            "ruleset governance-baseline 缺少规则：" + "、".join(lacking)
+                        )
                 if rs_name == "governance-baseline" and "required_status_checks" in actual_rules:
                     rule = next(
-                        (item for item in rules if item.get("type") == "required_status_checks"),
+                        (rule for rule in rules if rule.get("type") == "required_status_checks"),
                         {},
                     )
                     checks = (rule.get("parameters") or {}).get("required_status_checks")
-                    if not checks:
+                    if not checks and name not in RULESET_EMPTY_CHECKS_ALLOWED:
                         out["drift"].append(
                             "ruleset governance-baseline 的 required_status_checks 为空"
                         )
-    elif spec["visibility"] == "private" and spec["lifecycle"] == "active":
+            if missing:
+                out["drift"].append("缺少 ruleset：" + "、".join(missing))
+    elif actual_vis == "private" and spec["lifecycle"] == "active":
         out["skipped"].append("私有仓无服务器侧保护能力（Free 计划），跳过保护项")
 
     tree, terr = gh_api(f"repos/{owner}/{name}/git/trees/{branch or 'main'}?recursive=1")
@@ -398,22 +445,29 @@ def load_desired(path):
 
 
 def list_remote_repos(owner):
-    """列出当前凭据可见的账号仓；返回 (name 列表, 错误)。
+    """列出当前凭据可见的账号仓；返回 ([{name, id}], 错误)。
 
-    测试或离线核对可设 AUDIT_DRIFT_REMOTE_NAMES=<文件>，每行一个仓名，
-    用于验证「未登记仓」判据而不触碰远端。
+    测试或离线核对可设 AUDIT_DRIFT_REMOTE_NAMES=<文件>，每行一个仓名；
+    可写 `name<TAB>id` 以覆盖改名归并判据，不触碰远端。
     """
     override = os.environ.get("AUDIT_DRIFT_REMOTE_NAMES")
     if override:
         try:
             with open(override, encoding="utf-8") as handle:
-                names = [line.strip() for line in handle if line.strip()]
+                rows = []
+                for line in handle:
+                    if not line.strip():
+                        continue
+                    parts = line.rstrip("\n").split("\t")
+                    rows.append(
+                        {"name": parts[0].strip(), "id": parts[1].strip() if len(parts) > 1 else None}
+                    )
+                return rows, None
         except OSError as exc:
             return None, f"读取 AUDIT_DRIFT_REMOTE_NAMES 失败：{exc}"
-        return names, None
     try:
         proc = subprocess.run(
-            ["gh", "repo", "list", owner, "--limit", "500", "--json", "name"],
+            ["gh", "repo", "list", owner, "--limit", "500", "--json", "name,id"],
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -427,8 +481,11 @@ def list_remote_repos(owner):
         rows = json.loads(proc.stdout)
     except json.JSONDecodeError as exc:
         return None, f"gh repo list 输出不是 JSON：{exc}"
-    names = [row.get("name") for row in rows if isinstance(row, dict) and row.get("name")]
-    return names, None
+    return [
+        {"name": row.get("name"), "id": row.get("id")}
+        for row in rows
+        if isinstance(row, dict) and row.get("name")
+    ], None
 
 
 def main(argv):
@@ -481,22 +538,39 @@ def main(argv):
     unregistered = []
     pending_names = set(desired.get("pending_delete") or [])
     remote_counts = None
+    remote_rows = []
     filtered = bool(only or deliveries or lifecycles)
     if not filtered:
-        remote_names, rerr = list_remote_repos(owner)
+        remote_rows, rerr = list_remote_repos(owner)
         if rerr:
             print(f"ERROR: 远程仓清单取数失败：{rerr}", file=sys.stderr)
             return 2
-        known_all = {spec.get("name") for spec in repos}
-        unregistered = sorted(
-            name
-            for name in remote_names
-            if name not in known_all and name not in pending_names
-        )
-        remote_counts = (len(remote_names), len(known_all))
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(lambda spec: check_repo(owner, spec, template_text), selected))
+
+    if remote_rows:
+        known_all = {spec.get("name") for spec in repos}
+        # 改名归并：远程新名与某个期望仓的 repo id 相同，视为同一仓改名，
+        # 不报「未登记」，但在该仓结果上判改名漂移（旧名不得 PASS）。
+        id_to_result = {
+            result.get("remote_id"): result
+            for result in results
+            if result.get("remote_id")
+        }
+        for row in remote_rows:
+            remote_name = row.get("name")
+            if not remote_name or remote_name in known_all or remote_name in pending_names:
+                continue
+            same = id_to_result.get(row.get("id")) if row.get("id") else None
+            if same is not None:
+                note = f"远程已改名为 {remote_name}（id {row.get('id')}），台账仍用旧名"
+                if note not in same["drift"]:
+                    same["drift"].append(note)
+                continue
+            unregistered.append(remote_name)
+        unregistered.sort()
+        remote_counts = (len(remote_rows), len(known_all))
 
     for name, spec in (desired.get("exceptions") or {}).items():
         target = next((item for item in results if item["name"] == name), None)

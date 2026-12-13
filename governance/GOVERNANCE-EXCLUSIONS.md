@@ -2,12 +2,12 @@
 
 > **本文件定位**：治理分档与例外记录的**正式载体**，承载于规范仓（2026-10-19 由本地根目录移入，随仓版本管理）。
 > **权威条款**：`REPOSITORY_GUIDELINES.md` §15（治理分档）与 §4（命名台账）。
-> **最后更新**：2026-12-03（2026-10-29 起的登账 / 改名 / 移出台账明细见 `_archive/change-notes/2026-11-exclusions-updates.md`；口径真值见 §四 与 `desired-state.json`）
+> **最后更新**：2026-12-13（2026-10-29 起的登账 / 改名 / 移出台账明细见 `_archive/change-notes/2026-11-exclusions-updates.md`；口径真值见 §四 与 `desired-state.json`）
 >
 > **同步规则（改一处即改五处）**：
 > 1. 规范仓 `REPOSITORY_GUIDELINES.md` 的 §15 与 §4
 > 2. 校验脚本 `check-repo-registry.sh` 的 `EXCLUDED_FROM_REGISTRY`（10 项备份仓）
-> 3. 校验脚本 `check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD`（61 项非 release 仓，72 − 11）
+> 3. 校验脚本 `check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD`（62 项非 release 仓，73 − 11）
 > 4. `governance/README.md` 与根 `README.md` 的索引
 > 5. 本文件
 
@@ -18,7 +18,7 @@
 **本文件自 2026-10-22 起是「治理分档与例外记录」，不再是「整部规范不适用」的白名单。** 现行规则：
 
 1. **`delivery=backup` 的 10 个仓**（密钥 / 资产备份仓）整部规范不适用，只按 §3 的 `<项目名>-KeyBackup` 结构、`SHA256SUMS.txt` 与轮换更新要求管理；不进 §4 台账，不参与 §1 命名与 §10 审计。**2026-11-03 补登记**：`KeyBackup-Passwords`（账号级口令保险库，名字不取 `<项目名>-KeyBackup` 形态，命名例外见 ADR-0016；内含明文口令台账，风险口径同下表「口令入库例外」）。现行 10 仓清单以 `desired-state.json` 为准。
-2. **其余 61 个仓**按 §15 的 `delivery × lifecycle` 派生适用条款；`lifecycle` 只决定变更许可与审计频率，不改变条款范围。
+2. **其余 62 个仓**按 §15 的 `delivery × lifecycle` 派生适用条款；`lifecycle` 只决定变更许可与审计频率，不改变条款范围。
 3. **命名例外**（品牌 / 系统保留名 / 上游生态名 / 已登记债务）见 §4「例外名」表；新增例外须先落 ADR。
 4. **`rewq` 的硬约束收窄**：`.gitignore` 必须排除 `ssh-backup/`、`.ssh/` 与 `*.pem` / `*.key` 等私钥；正常提交与推送不受限制（§15.5）。
 
@@ -42,34 +42,35 @@
 
 | 脚本 | 清单名 | 项数 | 覆盖维度 |
 |---|---|---|---|
-| `check-repo-registry.sh` | `EXCLUDED_FROM_REGISTRY` | **10** | 差集 B/C 只看备份仓；其余 62 仓全部参与 §1 命名校验 |
-| `check-release-standard.sh` | `EXCLUDED_FROM_RELEASE_STANDARD` | **61** | §10 收敛审计只覆盖 11 个 `release` 仓（72 − 11 = 61） |
+| `check-repo-registry.sh` | `EXCLUDED_FROM_REGISTRY` | **10** | 差集 B/C 只看备份仓；其余 63 仓全部参与 §1 命名校验 |
+| `check-release-standard.sh` | `EXCLUDED_FROM_RELEASE_STANDARD` | **62** | §10 收敛审计只覆盖 11 个 `release` 仓（73 − 11 = 62） |
 
 > 如某备份仓**转为公开**，仍需保留在 `EXCLUDED_FROM_REGISTRY`（否则差集 B/C 报红）——脚本注释已写明。
 
 ---
 
-## 四、账号仓总览（2026-12-02 复核，共 72 个）
+## 四、账号仓总览（2026-12-13 复核，共 73 个）
 
 | 分组 | 数量 | 说明 |
 |---|---|---|
-| **§4 登记（含规范仓）** | 62 | 按 §15 派生适用条款；命名例外见 §4 |
+| **§4 登记（含规范仓）** | 63 | 按 §15 派生适用条款；命名例外见 §4 |
 | **备份仓** | 10 | `delivery=backup`，只按 §3 管理，不进 §4 |
-| 合计 | 72 | 台账口径 72 个；2026-12-02 补登记 9 个自有非 fork 仓并撤回 whalemate 的 pending_delete（ADR-0025），**零差额** |
+| 合计 | 73 | 台账口径 73 个；2026-12-13 对账批次登记 `AI-Girls-Anime`、同步 `Eirlys` / `ComfyUI-Exp`、回滚 `TTS-MultiModel`，**零差额** |
 
 > **2026-11-07 删除留痕**：`Offer-Landing-Kit`（public / service / archived）与 `Unity`（private / tool / maintenance）在 owner 凭据下 `GET /repos/ReSerendipity/<name>` 均返回 404（无改名跳转），判定为远程已不存在，从 `desired-state.json` 与 §4 台账移除；若后续确认是改名或转移，按 §6 改名流程重新入账。
 
-### §4 台账现状（2026-12-02 复核）
+### §4 台账现状（2026-12-13 复核）
 
-- 台账登记 **62 条**（例外名 12 + Train Case 50），覆盖全部非 `backup` 仓。
+- 台账登记 **63 条**（例外名 12 + Train Case 51），覆盖全部非 `backup` 仓。
 - 台账之外的备份仓 **10 个**，全部在 `EXCLUDED_FROM_REGISTRY` 显式声明。
 - 合并前 `check-repo-registry.sh` 与 `check-governance-consistency.sh` 必须 `rc=0`。
 
 ### 分支保护实测（2026-10-19，41 仓全量，零无法判定）
 
-- `protected=true`（11）：`.github`、ComfyUI-Experiment-Toolbox、DraftPeek、GameShell（原 `GalgameShell`，2026-11-02 改名）、Github-Repo-Scan、Image-DuoModel、MiniMax-H3-Lite、ReSerendipity、SeedVR2-Turbo、SpiritPal、TTS-Turbo。
+- `protected=true`（11）：`.github`、ComfyUI-Exp、DraftPeek、GameShell（原 `GalgameShell`，2026-11-02 改名）、Github-Repo-Scan、Image-DuoModel、MiniMax-H3-Lite、ReSerendipity、SeedVR2-Turbo、SpiritPal、TTS-MultiModel。
 - `protected=false`（30）：其中 23 仓属本豁免清单（2026-10-19 实测口径；清单现为 29 项，无需考量）；**候选 7 仓**：Agent-Knowledge、Card-Studio、Health-Info-Card、Image-Scrapers、Lineart-Painter、Nekogal-DL、Prompt-Library。（2026-10-21 第四轮豁免后，Card-Studio / Health-Info-Card / Lineart-Painter 已豁免，**候选 4 仓**：Agent-Knowledge、Image-Scrapers、Nekogal-DL、Prompt-Library。**2026-10-29 复核：这 4 仓均为私有仓，按 ADR-0004 属平台能力缺口，待立项项关闭，不再作为保护欠账。**）
 - **2026-11-17 普查刷新（对账修复批次收尾）**：`protected=true` 11 → **13 仓**（+`Saltline-plus`、`winlator-app`，经 ruleset `governance-baseline` 接入）；公开 maintenance 仓（Card-Studio / Health-Info-Card / Lineart-Painter）按 §15.2 不要求。逐仓真值以 `audit-drift.py` 为准（同日全量 rc=0）。
+- **2026-12-13 补齐**：6 个新公开仓（TripoSR-Lite / Subtitle-Flash / Matting-Flash / Layered-Compact / IDPhoto-Mini / DocScan-Swift）与 `DormitoryNotes` 均已建 `governance-baseline` + `tag-protection-v`；`Layered-Compact` 的 `quality-gate` 近 8 次全失败、无近 60 天成功检查，按 §2 暂不绑 required check，欠账待其 CI 恢复后补绑（ADR-0026）。
 
 ---
 
@@ -79,7 +80,7 @@
 |---|---|---|
 | `ci.yml` 六个常驻 CI 作业（`Workflow lint` / `DCO sign-off` / `self-purify（阻断）` / `Repository registry`（含 `check-governance-consistency.sh --public-only`）/ `Governance gates negative tests` / `Release standard audit`）+ 一个手动冒烟作业（`python-quality-smoke`） | §1 / §2 / §4 / §7-§8 / 提交签名 / §15 期望状态一致性（公开子集）/ §10 周检审计 / 质量底线自测 | 硬门禁 + 周检（2026-10-30 定稿：远程优先、本地最少化，schedule 与手动并存） |
 | `.github/scripts/check-repo-registry.sh` | §4 台账 + §1 命名 + 台账豁免声明（10 项） | CI + 周检 |
-| `.github/scripts/check-release-standard.sh` | §10 收敛核验（豁免 61 项） | 周检审计（2026-10-19 挂入 `ci.yml` schedule，2026-10-30 起另可 `workflow_dispatch` 手动派发） |
+| `.github/scripts/check-release-standard.sh` | §10 收敛核验（豁免 62 项） | 周检审计（2026-10-19 挂入 `ci.yml` schedule，2026-10-30 起另可 `workflow_dispatch` 手动派发） |
 | `.github/workflows/python-quality-baseline.yml`（经 `ci.yml` 的 `python-quality-smoke` 作业） | 家族质量底线（覆盖率 + mypy ratchet）自测载体：fixtures/py_smoke 样例包 | 手动派发（2026-10-30 起，§20/ADR-0010；改动本基线合并前须跑绿） |
 | `.github/scripts/check-agents-md-size.sh` | §7 的 300 行上限（仅公开仓） | 本地命令 |
 | `governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md` | §10 下发模板 | 模板 |
@@ -177,7 +178,6 @@
 | `BookSpine-Wall` | 同上；本仓零运行时依赖（单页 HTML + 原生 JS），无依赖清单可扫 | 同上（无依赖清单，实际暴露面为零） | 同上；若引入依赖清单则改为直接配置 dependabot |
 | `MirrorDuo` | 同上；本仓零运行时依赖（单页 HTML + 原生 JS），无依赖清单可扫 | 同上（无依赖清单，实际暴露面为零） | 同上；若引入依赖清单则改为直接配置 dependabot |
 | `OrbitCube` | 同上；本仓零运行时依赖（单页 HTML + 原生 JS），无依赖清单可扫 | 同上（无依赖清单，实际暴露面为零） | 同上；若引入依赖清单则改为直接配置 dependabot |
-| `DormitoryNotes` | 同上 | 同上 | 同上 |
 | `Image-Scrapers` | 同上 | 同上（且该仓 `node_modules/` 已入库，见独立议题） | 同上 |
 | `MiniMax-H3-Lite-Local` | 同上；本仓为资产备份仓，无独立依赖清单 | 同上 | 同上 |
 | `Nekogal-DL` | 同上 | 同上 | 同上 |
@@ -187,6 +187,7 @@
 | `Subject-Courseware-Studio` | 同上 | 同上 | 同上 |
 | `AI-Girls-Comic` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
 | `AI-Girls-Assets` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 同上 |
+| `AI-Girls-Anime` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 同上 |
 | `Prompt-Provenance` | 私有仓；当前无已声明的包/依赖清单，核心脚本使用 Node/Python 标准库，媒体校验依赖外部工具 | **无自动依赖发现** | 人工季度复核，或引入清单后直接配置 dependabot |
 | `Website-Genshin-Impact` | 同上；且每个角色目录一个 `package.json`，逐个配置会产生海量 PR | 同上 | 同上 |
 | `Website-Honkai-Star-Rail` | 同上 | 同上 | 同上 |
@@ -204,6 +205,8 @@
 > **2026-11-17 修订（对账修复批次）**：① 移除 `dsh-superagent-archive` 幽灵行——该仓已于 2026-11-11 远程删除（§四 删除留痕与 §4 2026-11-11 集合差收敛条），本表未同步属遗留；② `DormitoryNotes-Godot` 行随远程改名（2026-11-16）同步为 `DormitoryNotes`。本表 16 → 15 仓。`P0-Murder-Mystery` 同日转私但自带 `.github/dependabot.yml`，不入本表。
 >
 > **2026-12-05 修订**：补登记 `AI-Girls-Comic`、`AI-Girls-Assets` 两个私有 content 仓；两仓当前均无包/依赖清单，风险为无自动依赖发现，引入清单后须直接配置 dependabot。本表 15 → 18 仓。`Scan-Memories` 本轮已补 npm + github-actions 配置，故不入本表；`Prompt-Provenance` 因无已声明包清单一并补登。
+>
+> **2026-12-13 修订（对账批次）**：`DormitoryNotes` 已转 **public**，移出本表（须自配 `.github/dependabot.yml`）；补登记新仓 `AI-Girls-Anime`（private / content，无依赖清单）。本表 18 → 18 仓。
 
 ### 11.2 `ARCHITECTURE.md` 豁免（10 仓）
 
@@ -220,7 +223,7 @@
 | `BookSpine-Wall` | tool | 单文件 HTML 交付（`index.html` 即项目本体），无分层组件；证据与文档随仓 | 拆出多组件或引入构建链时 |
 | `MirrorDuo` | tool | 单文件 HTML 交付 + 素材副本（`index.html` + `assets/`），无分层组件 | 同上 |
 
-> 其余 `tool` 仓（`GameShell`、`Image-Scrapers`、`ComfyUI-Experiment-Toolbox`、`Website-Site-Toolchain`、`OrbitCube`）跟踪文件均 >100 且多组件，须写 `ARCHITECTURE.md`；`OrbitCube` 已于 2026-11-08 落地该文件。（2026-11-07：原列出的 `Unity` 已随 §四 删除留痕移出台账——`GET /repos/ReSerendipity/Unity` 404，从本句移除；其余四仓不变。）
+> 其余 `tool` 仓（`GameShell`、`Image-Scrapers`、`ComfyUI-Exp`、`Website-Site-Toolchain`、`OrbitCube`）跟踪文件均 >100 且多组件，须写 `ARCHITECTURE.md`；`OrbitCube` 已于 2026-11-08 落地该文件。（2026-11-07：原列出的 `Unity` 已随 §四 删除留痕移出台账——`GET /repos/ReSerendipity/Unity` 404，从本句移除；其余四仓不变。）
 
 ### 11.3 不建、不迁（口径固化）
 
@@ -246,7 +249,7 @@
 
 有些仓在远端仍然存在，但已裁决**不纳入 §4 台账**（内容近乎为空、无发布链、不承担任何治理职责），计划直接删除。这类仓既不该占用命名例外，也不该被漂移审计长期报「未登记」，故单列本节。
 
-**当前清单：无。** 原 `whalemate`（private / tool）于 2026-11-21 曾被裁决待删除，2026-12-02 owner 决定保留并补登记，已按新仓登记流程进入 §4 与 `desired-state.json`（ADR-0025）。
+**当前清单：无。** 原 `whalemate`（private / tool）于 2026-11-21 曾被裁决待删除，2026-12-02 owner 决定保留并补登记，已按新仓登记流程进入 §4 与 `desired-state.json`（ADR-0025）；该仓 2026-12 远程改名为 `Eirlys`，仍按同一仓登记。
 
 **约束**：
 
@@ -265,5 +268,5 @@
 |---|---|---|
 | `VIctory-NVIDIA` | 上游 fork；`GET /repos/ReSerendipity/VIctory-NVIDIA` 返回 451 DMCA blocked；`gh repo list` 不显示 | 不登记；`EXCLUDED_UNVERIFIABLE_REMOTE` 显式豁免；平台恢复可访问后重新评估 |
 
-**约束**：本清单与 `EXCLUDED_FROM_REGISTRY` 的 10 个备份仓分离计数；不得把本类仓计入 §四 的 72 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
+**约束**：本清单与 `EXCLUDED_FROM_REGISTRY` 的 10 个备份仓分离计数；不得把本类仓计入 §四 的 73 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
 
