@@ -38,7 +38,7 @@
 | 规范/事实源 | 主要文件 | 执行载体 | 维护入口 |
 |---|---|---|---|
 | 治理正文 | `governance/REPOSITORY_GUIDELINES.md` | `audit-drift.py`、`check-release-standard.sh` | 改口径前先提 ADR，并同步索引 |
-| 仓库定位 | `governance/desired-state.json` | `check-governance-consistency.sh`、`check-repo-registry.sh`、`audit-drift.py` | 增删/改档须同步 §4、排除数组与派生文档 |
+| 仓库定位 | `governance/desired-state.json` | `check-governance-consistency.sh`、`check-repo-registry.sh`、`audit-drift.py` | 增删/改档须同步排除数组与派生文档；§4 两张表由 `governance/scripts/regen-inventory.py --write` 回填，不手改 |
 | 例外与豁免 | `governance/GOVERNANCE-EXCLUSIONS.md` | `audit-drift.py`、两份排除数组、`self-purify.yml` | 新例外先登记理由与解除条件 |
 | Agent 契约 | `governance/templates/agent-contract.md` | `docs/agent-contract.md`、`drift-audit.yml` | 两份副本必须逐字节一致 |
 | 新仓骨架 | `governance/templates/*` | `scaffold-repo.sh` | 生成后人工补定位、台账与平台设置 |
@@ -53,7 +53,7 @@
 
 | 要做什么 | 先读 | 必改/必查 | 验证 |
 |---|---|---|---|
-| 新增或下架仓库 | `desired-state.json`、规范 §4/§15 | §4 台账、两份排除数组、治理 README、例外表、派生计数 | `check-repo-registry.sh`、`check-governance-consistency.sh`、`audit-drift.py` |
+| 新增或下架仓库 | `desired-state.json`、规范 §4/§15 | 改 JSON → `regen-inventory.py --write` → §4 表与标题计数自动回填；再同步两份排除数组、治理 README、例外表与派生计数 | `check-repo-registry.sh`、`check-governance-consistency.sh`、`audit-drift.py`、`regen-inventory.py --check` |
 | 改变治理口径 | 规范相关章节、ADR 索引 | 新 ADR、规范正文、受影响脚本与文档 | 相关反例测试 + 远端 CI |
 | 修改门禁脚本 | 脚本与对应规范章节 | 正反例测试、退出码口径、调用 workflow | `run-negative-tests.sh` 或对应测试 |
 | 修改 reusable workflow | workflow 头部维护约定 | `desired-state.json` 的调用点与 pin、试点仓 | actionlint + 手动冒烟 |
@@ -70,8 +70,12 @@
 # 离线自检：desired-state 与本地工作流/文件 wiring
 python -B .github/scripts/check-desired-state.py
 
+# §4 台账生成面：--check 只比对不写盘（CI 门禁），--write 供改 JSON 后回填
+python -B governance/scripts/regen-inventory.py --check
+
 # 自检器正反例（标准库 unittest，不需要 gh/网络）
 python -B .github/scripts/tests/test-check-desired-state.py
+python -B governance/scripts/tests/test_regen_inventory.py
 
 # 现有门禁反例（Linux/CI；Windows 无 python3 时需临时 shim）
 bash .github/scripts/tests/run-negative-tests.sh
