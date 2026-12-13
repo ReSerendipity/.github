@@ -101,22 +101,25 @@ class AuditDriftTest(unittest.TestCase):
             out = audit.check_repo("o", spec_row, "# contract\n")
         self.assertFalse(any("缺少 ruleset" in item for item in out["drift"]))
 
-    def test_empty_checks_allowed_for_layered_compact(self):
+    def test_empty_checks_allowlist_is_empty(self):
+        """Layered-Compact 的 quality-gate 已复位，白名单不得再留任何仓名。"""
+        self.assertEqual(audit.RULESET_EMPTY_CHECKS_ALLOWED, set())
+
+    def test_empty_checks_reported_for_unlisted_repo(self):
+        """未登记「暂缓」的仓缺 required check，必须判 drift。"""
         spec_row = {
-            "name": "Layered-Compact", "visibility": "public", "delivery": "tool",
+            "name": "Repo", "visibility": "public", "delivery": "tool",
             "lifecycle": "active", "distribution": ["none"], "risk": [],
         }
         facts = {
-            "name": "Layered-Compact", "id": "R_lc", "private": False,
-            "archived": False, "default_branch": "main",
-            "delete_branch_on_merge": True, "allow_auto_merge": True,
-            "permissions": {"admin": True},
+            "name": "Repo", "id": "R_3", "private": False, "archived": False,
+            "default_branch": "main", "delete_branch_on_merge": True,
+            "allow_auto_merge": True, "permissions": {"admin": True},
         }
         baseline = rules("deletion", "non_fast_forward", "pull_request")
         with patch.object(audit, "gh_api", side_effect=fake_api(facts, baseline_rules=baseline)):
             out = audit.check_repo("o", spec_row, "# contract\n")
-        self.assertFalse(any("required_status_checks" in item for item in out["drift"]))
-        self.assertFalse(any("缺少 ruleset" in item for item in out["drift"]))
+        self.assertTrue(any("缺少规则" in item for item in out["drift"]))
 
     def test_public_repo_requires_auto_merge(self):
         spec_row = {

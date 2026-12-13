@@ -70,8 +70,10 @@ RULESET_RULES = {
     "tag-protection-v": ("tag", ("deletion", "non_fast_forward", "update")),
 }
 RULESET_REQUIRED = tuple(RULESET_RULES)
-# 新仓暂无近 60 天成功检查时按 §2 暂不绑定 required check，欠账已在 ADR-0026 登记。
-RULESET_EMPTY_CHECKS_ALLOWED = {"Layered-Compact"}
+# 新仓暂无近 60 天成功检查时按 §2 暂不绑定 required check，但必须显式登记。
+# 2026-12-13：Layered-Compact 的 quality-gate 已复位并绑上 required check（ADR-0027），
+# 名单清空。保留机制而不是删分支，是让后续「暂缓」必须留字；空集合由单测守护。
+RULESET_EMPTY_CHECKS_ALLOWED: set[str] = set()
 CONTRACT_PATH = "docs/agent-contract.md"
 CONTRACT_TEMPLATE = os.path.join(ROOT, "governance", "templates", "agent-contract.md")
 ARCHIVE_MARKER = "状态：暂时归档"
