@@ -27,4 +27,4 @@
 - 改仓库清单的动作变成：改 JSON → `--write` 回填 → `--check` 绿 → 提交。忘回填会被 CI 红拦住，不再依赖"记得改五处"。
 - `regen-inventory.py --write` 会重写整个 §4 表格区块，人工在表内做的临时批注会被覆盖；表内只允许放派生字段，判断类说明须挪到表后叙事或 ADR。
 - 生成器有 5 个测试（正例 / 可见性漂移 / 缺 `naming_reason` / 新增仓未入表 / `--write` 修复后回归），防止"把断言改松"的静默退化。
-- 本 ADR 只解决 §6 第一条。第二条（§4 变更叙事外迁 `_archive/change-notes/`）与第三条（`REPOSITORY_GUIDELINES.md` 瘦身边界）另见 ADR-0029 / §18.4 的既有口径。
+- 本 ADR 只解决 §6 第一条。第二条（§4 变更叙事外迁 `_archive/change-notes/`）与第三条（`REPOSITORY_GUIDELINES.md` 瘦身边界）已同批落地，见 ADR-0029。
