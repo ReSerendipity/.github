@@ -35,6 +35,6 @@
 
 - 远端 73 仓与 `desired-state.json` 73 条零差额；`check-repo-registry.sh`、`check-governance-consistency.sh`、`check-desired-state.py` 应全绿，CI「Repository registry」恢复。
 - `DormitoryNotes` 转公开后必须自配 `.github/dependabot.yml`、`SECURITY.md`、`CODE_OF_CONDUCT.md`，并由 `audit-drift.py` 按公开仓基线校验；不再适用 §11.1 私有仓豁免。
-- `Layered-Compact` 暂无近 60 天成功检查，ruleset 的 required check 暂缓绑定并登记欠账；待 `quality-gate` 恢复绿色后补绑。
+- `Layered-Compact` 当日 `quality-gate` 为红（近 8 次全失败、无近 60 天成功检查），ruleset 只落三项核心规则、required check 暂缓绑定；同日已由 ADR-0027 后续批次复位 CI 并补绑，白名单清空。
 - `TTS-MultiModel` 的备份仓名 `TTS-MultiModel-KeyBackup` 与主仓名一致，无需再改；若未来再次改名，须先改远程、再改台账，避免反向漂移。
 - 本轮为治理仓自身修复；下游仓只同步复用工作流 pin（其中 ReSerendipity 含 README featured 链接修正），未改业务代码；平台设置与文件补齐另行执行并逐一回读验证。
