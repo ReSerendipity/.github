@@ -38,6 +38,7 @@
 | [ADR-0024](ADR-0024-pending-delete-repos.md) | 待删除仓不登记（`pending_delete`）：远端仍存在但已裁决不入 §4 台账的仓不计未登记漂移、不参与 §1 命名校验与发布审计；`whalemate` 据此撤登记 | Accepted（`whalemate` 案例由 ADR-0025 取代） |
 | [ADR-0025](ADR-0025-whalemate-retain-and-register-nine.md) | `whalemate` 保留并补登记 9 个自有非 fork 仓；清空 `pending_delete`，台账 63 → 72 仓 | Accepted |
 | [ADR-0026](ADR-0026-ledger-reconciliation-and-private-service-none.md) | 2026-12-13 台账对账（TTS-MultiModel / ComfyUI-Exp / Eirlys / AI-Girls-Anime / DormitoryNotes）；私有 service 演进期允许 `distribution=none`；audit-drift 判定修正与 `allow_auto_merge` 断言 | Accepted |
+| [ADR-0027](ADR-0027-visibility-change-guard-and-private-scanning-gap.md) | 可见性变更为不可逆平台动作（§6 二次确认 + 24h 复核）；drift-audit 加日检把发现窗口压到 1 天；私有仓 secret scanning 不可用，明文口令保险库维持现状并如实记录补偿控制 | Accepted |
 
 ## 与规范的关系
 

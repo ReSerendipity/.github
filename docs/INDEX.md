@@ -1,7 +1,7 @@
 # 文档索引（docs/INDEX）
 
 > 最后核对：2026-12-13　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 40 篇 + `.github/` 3 篇 + `local/` 2 篇 = 54 篇；另有 `_archive/` 6 篇，`git ls-files '*.md'` 总计 60 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
+> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 41 篇 + `.github/` 3 篇 + `local/` 2 篇 = 55 篇；另有 `_archive/` 6 篇，`git ls-files '*.md'` 总计 61 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
 > **权威顺序**（照 [`governance/README.md`](../governance/README.md) 第 17–23 行）：本仓 `governance/` 政策文档 > 各仓 `docs/` > 各仓 `README.md`；本文件只是索引，不承载政策正文。
 
 ## 状态口径
@@ -74,6 +74,7 @@
 | [`ADR-0024-pending-delete-repos.md`](../governance/decisions/ADR-0024-pending-delete-repos.md) | 待删除仓 `pending_delete` 机制（`whalemate` 单仓案例由 ADR-0025 取代） | 现行（机制） | 2026-12-02 |
 | [`ADR-0025-whalemate-retain-and-register-nine.md`](../governance/decisions/ADR-0025-whalemate-retain-and-register-nine.md) | `whalemate` 保留并补登记 9 个自有非 fork 仓；清空 `pending_delete` | 现行 | 2026-12-02 |
 | [`ADR-0026-ledger-reconciliation-and-private-service-none.md`](../governance/decisions/ADR-0026-ledger-reconciliation-and-private-service-none.md) | 2026-12-13 台账对账（TTS/ComfyUI/Eirlys/AI-Girls-Anime/DormitoryNotes）与私有 service 演进期 `distribution=none` 例外 | 现行 | 2026-12-13 |
+| [`ADR-0027-visibility-change-guard-and-private-scanning-gap.md`](../governance/decisions/ADR-0027-visibility-change-guard-and-private-scanning-gap.md) | 可见性变更二次确认与 24h 复核；drift-audit 日检；私有仓 secret scanning 不可用的补偿控制 | 现行 | 2026-12-13 |
 
 ### 3.3 模板 `templates/`
 
