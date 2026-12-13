@@ -174,7 +174,7 @@ echo "  远程取到 $REMOTE_N 个仓（其中公开 $(echo "$REMOTE_PUBLIC" | g
 echo "  口径说明：users/<owner>/repos 只返回公开仓，表内标为 private 的行无法被该端点证实，故不参与差集 A。"
   echo "  本脚本对备份仓/非台账副本有显式声明（EXCLUDED_FROM_REGISTRY），后者不参与差集 B/C。"
   echo "  另有 1 个 DMCA 451 fork（VIctory-NVIDIA）按不可核验豁免处理，不登记、不参与差集 B/C；见 GOVERNANCE-EXCLUSIONS.md §十三。"
-  echo "  本脚本只排除 10 个备份仓；§10 审计的 61 项排除（另按 §15.2 跳过归档 release 仓）见 check-release-standard.sh。"
+  echo "  本脚本只排除 10 个备份仓；§10 审计的 62 项排除（另按 §15.2 跳过归档 release 仓）见 check-release-standard.sh。"
 if [ -n "$DOC_EXEMPT" ]; then
   echo "  命名欠账（§4 已登记、待远程改名授权后消解，本轮不参与差集 C）：$(echo "$DOC_EXEMPT" | tr '\n' ' ')"
 fi

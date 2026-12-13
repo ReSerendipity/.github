@@ -27,7 +27,7 @@
 
 ### 1.4 命名台账与本地一致性（原 §4、§6）
 
-- 现网命名台账以 **§4 表**为唯一数据源（62 行：12 个例外名 + 50 个 Train Case）；新增 / 改名先改 §4，再改远程。
+- 现网命名台账以 **§4 表**为唯一数据源（63 行：12 个例外名 + 51 个 Train Case）；新增 / 改名先改 §4，再改远程。
 - 本地克隆目录名必须与远程逐字符一致；远程重命名三步见 **§6**。
 - 命名例外须先落 ADR，再改 §4；§4 表由 `check-repo-registry.sh` 对账。
 - 本节是 §4 与 §6 的归口；两节保留原编号，分别作为数据附表与执行细则。
@@ -69,7 +69,7 @@
 - 双保险：远程私有仓 + 本地加密副本。
 - 参考实现：`DraftPeek-KeyBackup`（该模式的原型）。
 
-## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-02 更新，62 行）
+## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-13 更新，63 行）
 
 ### 例外名（品牌 / 系统保留名 / 已登记命名债务，12 个）
 
@@ -90,14 +90,15 @@
 | .github | public | policy | 系统保留名（§1） |
 | Code-Time-Machine-1024 | public | service | `1024` 为活动品牌，长期登记 |
 | demo2 | private | content | 全小写占位名（§1）；2026-12-02 补登记 |
-| whalemate | private | tool | 全小写产品名（§1）；2026-12-02 保留并补登记 |
+| Eirlys | private | tool | 品牌名（单词无分隔，§1 例外）；原名 whalemate，2026-12 远程改名 |
 
-### Train Case（50 个）
+### Train Case（51 个）
 
 | 仓库 | 可见性 | delivery |
 |---|---|---|
 | Agent-Knowledge | private | content |
 | AI-Girls-Assets | private | content |
+| AI-Girls-Anime | private | content |
 | AI-Girls-Comic | private | content |
 | Android-IconAutoArrange | public | release |
 | Bilibili-Follow-Manager | private | tool |
@@ -105,9 +106,9 @@
 | Card-Studio | public | release |
 | ChatGPT-Timezone-Fix | public | tool |
 | ComfyUI-BatchPromptLoader | public | tool |
-| ComfyUI-Experiment-Toolbox | public | tool |
+| ComfyUI-Exp | public | tool |
 | DocScan-Swift | public | tool |
-| DormitoryNotes | private | service |
+| DormitoryNotes | public | tool |
 | Free-Model-Probe | public | service |
 | Github-Repo-Scan | public | tool |
 | Health-Info-Card | public | release |
@@ -138,7 +139,7 @@
 | Subtitle-Flash | public | tool |
 | Superagent-Demo | private | tool |
 | TripoSR-Lite | public | tool |
-| TTS-Turbo | public | release |
+| TTS-MultiModel | public | release |
 | Unfading-Wall | public | service |
 | VOSR2-Flash | public | release |
 | Website-Genshin-Impact | private | service |
@@ -147,9 +148,11 @@
 | Website-Wuthering-Waves | private | service |
 | Website-Zenless-Zone-Zero | private | service |
 
-> 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、demo2、whalemate
+> 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、demo2、Eirlys
 >
-> 2026-12-03 事实修订：`TTS-MultiModel` 已更名 `TTS-Turbo`，§4、`desired-state.json`、README 与当前登记清单同步；`VIctory-NVIDIA` 为 DMCA 451 的不可核验 fork，按 `GOVERNANCE-EXCLUSIONS.md` §十三 豁免，不登记、不参与差集 B/C。
+> 2026-12-13 变更（**对账修复批次 + 新仓入账**，ADR-0026）：① `TTS-Turbo` 远程仍为 **`TTS-MultiModel`**（12-03 的改名未落到远程，备份仓名亦为 `TTS-MultiModel-KeyBackup`），§4 / `desired-state.json` / README / 调用点回滚为 `TTS-MultiModel`；② `ComfyUI-Experiment-Toolbox` 远程已改名 **`ComfyUI-Exp`**（12-09 有推送）；③ `whalemate` 远程已改名 **`Eirlys`**（12-12 有推送，仍在例外名表）；④ 新登记 `AI-Girls-Anime`（private / content / active / none，2026-12-07 从 `AI-Girls-Comic` 拆出）；⑤ `DormitoryNotes` 已转 **public**，且无部署目标，delivery 由 `service` 校正为 **`tool`**。本表 62 → 63 行（例外名 12 不变，Train Case 50 → 51），合计 72 → **73 仓**（63 + 10 备份仓）；lifecycle active 39 → 40、maintenance 20 / archived 13 不变；delivery tool 30 → 31、service 12 → 11、content 7 → 8，release 11 / backup 10 / library 1 / policy 1 不变；`EXCLUDED_FROM_RELEASE_STANDARD` 61 → 62 项。
+>
+> 2026-12-03 事实修订：`TTS-MultiModel` 已更名 `TTS-Turbo`，§4、`desired-state.json`、README 与当前登记清单同步；`VIctory-NVIDIA` 为 DMCA 451 的不可核验 fork，按 `GOVERNANCE-EXCLUSIONS.md` §十三 豁免，不登记、不参与差集 B/C。（**2026-12-13 更正**：该改名未落到远程，远程仓名仍为 `TTS-MultiModel`，本条已被上方对账批次回滚；保留原文作历史留痕。）
 >
 > 2026-12-02 变更（**补登记 + 撤回待删**，owner 指令「继续」）：将远端已存在但未入账的 9 个自有非 fork 仓补登记——`AI-Girls-Assets`（private / content）、`demo2`（private / content）、`whalemate`（private / tool，撤回 2026-11-21 的 `pending_delete`）、`DocScan-Swift`、`IDPhoto-Mini`、`Layered-Compact`、`Matting-Flash`、`Subtitle-Flash`、`TripoSR-Lite`（均 public / tool）。本表 53 → 62 行（例外名 10 → 12，Train Case 43 → 50），合计 63 → 72 仓（62 + 10 备份仓）；lifecycle active 30 → 39，maintenance 20 / archived 13 不变；delivery tool 23 → 30、content 5 → 7，release 11 不变。`check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD` 52 → 61 项；`pending_delete` 清空。决策记录见 ADR-0025。
 >
@@ -259,7 +262,7 @@
 - 公开可分发入口是 `docs/agent-contract.md`（tracked，逐字节复制模板）与根 `README.md`；fresh clone / CI / 协作者环境中没有 `AGENTS.md` 属预期。
 - 私有仓的备份对象是非 `AGENTS.md` 的本地上下文（`local/agents/**`、`FIX_LOG.md` 等）；是否上传按各仓现有 `.gitignore` 与本节执行。
 - 误入库恢复：`git rm --cached AGENTS.md` + `.gitignore` 写 `AGENTS.md` + commit + push；本地文件保留。
-- **存量副本处置（2026-10-30 定稿，ADR-0011）**：`docs/AGENTS.md` 与 `local/AGENTS.md` 不再是第二份完整版，内容逐条并入根 `AGENTS.md` 后删除。清单：`local/AGENTS.md` 9 份（Agent-Knowledge、ComfyUI-Experiment-Toolbox、DraftPeek、GalgameShell、Github-Repo-Scan、Image-DuoModel、SeedVR2-Lite、SpiritPal、TTS-MultiModel）；`docs/AGENTS.md` 5 份（Agent-Knowledge、Image-Scrapers、Nekogal-DL、Prompt-Library、ReSerendipity）。删除前必须 `git ls-files <path>` 为空；被跟踪则停止并上报。清偿进度以 ADR-0011 的执行台账为准。
+- **存量副本处置（2026-10-30 定稿，ADR-0011）**：`docs/AGENTS.md` 与 `local/AGENTS.md` 不再是第二份完整版，内容逐条并入根 `AGENTS.md` 后删除。清单：`local/AGENTS.md` 9 份（Agent-Knowledge、ComfyUI-Exp、DraftPeek、GalgameShell、Github-Repo-Scan、Image-DuoModel、SeedVR2-Lite、SpiritPal、TTS-MultiModel）；`docs/AGENTS.md` 5 份（Agent-Knowledge、Image-Scrapers、Nekogal-DL、Prompt-Library、ReSerendipity）。删除前必须 `git ls-files <path>` 为空；被跟踪则停止并上报。清偿进度以 ADR-0011 的执行台账为准。
 - **迁移结果（2026-10-29 复核）**：非归档仓已无跟踪的根 `AGENTS.md`（`ComfyUI-BatchPromptLoader`、`VOSR2-Lite` 已于 2026-10-29 取消跟踪）；10 个归档仓仍跟踪，按只读处理，迁移需先 unarchive。`self-purify.yml` 自 2026-10-24 默认阻断，已在 6 个下游仓接入（DraftPeek / Image-DuoModel / MiniMax-H3-Lite / SeedVR2-Lite / SpiritPal / TTS-MultiModel，调用清单以 `desired-state.json` 的 `reusable_workflows.callers` 为准）；其余非归档公开仓尚未接入，依赖本地 `.githooks/pre-push` 与 `check-agents-md-size.sh`，`audit-drift.py` 对公开仓与可见私有仓兜底检查误跟踪。
 - **归档仓清偿（2026-10-30，owner 指令）**：上条遗留的 10 个归档仓已按 §15.7「已归档仓补动作」流程批量处理——unarchive → API 删除跟踪的根 `AGENTS.md`（提交仅含取消跟踪，历史保留，DCO + noreply）→ 即时重新 archive，全程 `lifecycle` 保持 `archived`、`desired-state.json` 无改动。10 仓 commit：Android-IconAutoArrange `92b7db43`、Bilibili-Follow-Manager `85d419ec`、ChatGPT-Timezone-Fix `3ae57bed`、Free-Model-Probe `6ddb86d7`、Hugging-Face `a0333e57`、Mooncake-Deconstruction `bee81f6a`、Multi-Tracker `4d735b69`、Offer-Landing-Kit `eae4ce74`、RTX-VSR-Lite `33871015`、Unfading-Wall `c44abc5c`。至此**全账号跟踪树中的 `AGENTS.md` 清零**（§七 7.1 白名单路径与本条例外不受影响）。
 - **私有资产备份例外**：`MiniMax-H3-Lite-Local` 的 `overlay/local/` 是公开仓本地资产的备份对象，允许按 `GOVERNANCE-EXCLUSIONS.md` §十 登记例外入库；该例外由 `desired-state.json` 的 `tracked_agents_allow` 声明，不构成其他私有仓上传 `AGENTS.md` 的依据。
@@ -325,7 +328,7 @@
 
 #### 7.4.3 适用范围与存量处置
 
-- **16 个非归档本地治理仓全部适用**：`.github`、Agent-Knowledge、ComfyUI-Experiment-Toolbox、DraftPeek、GameShell、Github-Repo-Scan、Image-DuoModel、Image-Scrapers、Nekogal-DL、Prompt-Library、ReSerendipity、rewq、SeedVR2-Turbo、SpiritPal、TTS-Turbo、VOSR2-Flash。
+- **16 个非归档本地治理仓全部适用**：`.github`、Agent-Knowledge、ComfyUI-Exp、DraftPeek、GameShell、Github-Repo-Scan、Image-DuoModel、Image-Scrapers、Nekogal-DL、Prompt-Library、ReSerendipity、rewq、SeedVR2-Turbo、SpiritPal、TTS-MultiModel、VOSR2-Flash。
 - 已有 `local/agents/` 台账的继续使用；只有 `docs/agents/` 的保留为历史分片并继续追加；两者都没有的新建 `local/agents/` 版本。
 - 同一仓不得同时维护两份活跃台账；迁移只移动 / 追加，不删除历史；归档仓不追溯。
 
@@ -399,7 +402,7 @@ owner: <repo/role>
 updated: YYYY-MM-DD
 -->
 > 来源：根 `AGENTS.md` §X「章节名」｜范围：<module|task>｜最后更新：YYYY-MM-DD
-> 上游入口：[根 AGENTS.md](../AGENTS.md)
+> 上游入口：本地 `AGENTS.md`（本机维护上下文，不入库；公开契约入口是 `docs/agent-contract.md`）
 ```
 
 根索引必须同步增加一行；如果拆分文件被跟踪（私有仓上传），提交信息写 `拆分：AGENTS.md#<section> → local/agents/<file>.md`。
@@ -568,7 +571,7 @@ updated: YYYY-MM-DD
 
 - 版本号遵循 **SemVer** `MAJOR.MINOR.PATCH`，预发布用 `-alpha.N` / `-beta.N` / `-rc.N`。
 - CHANGELOG 遵循 **Keep a Changelog**：每次合并 `main` 在 `[Unreleased]` 追加，`feat→Added`、`fix→Fixed`、`refactor→Changed`；发版时 `[Unreleased]` → `[VERSION] - YYYY-MM-DD`。
-- **版本位须多点一致，漂一处即判红**。可参照的实现：TTS-Turbo `tests/test_version_consistency.py::test_all_version_sites_agree` 逐条比对仓内跟踪的版本位；Image-DuoModel 已恢复 release-please 自动（`version.txt` 自动改写、`config.yaml` 顶层 `version` 由人补齐），另需 `CHANGELOG.md` 跟随。
+- **版本位须多点一致，漂一处即判红**。可参照的实现：TTS-MultiModel `tests/test_version_consistency.py::test_all_version_sites_agree` 逐条比对仓内跟踪的版本位；Image-DuoModel 已恢复 release-please 自动（`version.txt` 自动改写、`config.yaml` 顶层 `version` 由人补齐），另需 `CHANGELOG.md` 跟随。
 - 发布链固定为：本地 `git tag v<X.Y.Z>` → `git push origin v<X.Y.Z>` → **远端**建 draft Release 并挂资产 → 人工审核后 `published`（DraftPeek 口径）。
 - **回滚**以 `git revert` 为主（保历史、可再 forward）。**重指向或删除 tag、移动任何远端 ref 属破坏性远端动作，须仓库所有者单独授权**——`release.yml` 由 `push: tags` 触发，移动已发布 tag 会当场重跑发布链，DraftPeek 历史上因此产出过混年代 Release 资产。
 
@@ -858,6 +861,8 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 | `policy` | §1–§21 自身维护 | §10 发布链 |
 
 > **跨 delivery 通用条款（2026-10-23）**：§17、§18 不参与本表裁剪，对全部 `delivery` 类型生效；§16 已并入 §7，按 §7 的适用范围执行；`backup` 仓仅在其 §3 允许的维护动作中适用 §7 / §17 / §18。**2026-10-30 增补：§20（CI 远程化与本地最小化）同为跨档通用条款。**
+>
+> **2026-12-13 增补（ADR-0026）**：`service` 的私有演进期允许 `distribution=none`（尚无部署目标，不触发 §10 部署/回滚子集）；一旦转为公开仓，必须在同批次补 `pages` / `direct-ssh` 等部署目标，或改判为 `tool` / `content`。`check-desired-state.py` 按此口径放行私有 `service + none`，公开仓仍判红。
 
 ### 15.4 distribution → §10 检查子集
 
@@ -872,18 +877,18 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 
 ### 15.5 风险标签与例外
 
-- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-Turbo`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`；`VOSR2-Flash`（2026-11-18 审查批次补登记：`desktop/tauri.key` rsign 加密私钥 + `desktop/tauri.key.pub` 随库 + updater 插件 pubkey 在位，`VOSR2-Lite-KeyBackup` 已按 §3 备份；此前 `risk=[]` 属定位漂移）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
+- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-MultiModel`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`；`VOSR2-Flash`（2026-11-18 审查批次补登记：`desktop/tauri.key` rsign 加密私钥 + `desktop/tauri.key.pub` 随库 + updater 插件 pubkey 在位，`VOSR2-Lite-KeyBackup` 已按 §3 备份；此前 `risk=[]` 属定位漂移）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
 - `credentials`：仓库内含服务器/账号凭据相关内容（当前仅 `rewq`）；硬约束是 `.gitignore`
   排除 `ssh-backup/` 与私钥，不限制正常提交。
 - 命名例外（品牌 / 系统保留名 / 已登记债务）见 §4；任何新增例外须先落 ADR，再改 §4。
 
-### 15.6 72 仓定位
+### 15.6 73 仓定位
 
 完整定位（含 visibility、distribution、risk、backup）以 `governance/desired-state.json`
-为唯一事实来源；§4 的 62 行是其中**非备份仓**的命名台账，10 个 `backup` 仓不登记。
-已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 72 仓、
+为唯一事实来源；§4 的 63 行是其中**非备份仓**的命名台账，10 个 `backup` 仓不登记。
+已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 73 仓、
 不计未登记漂移、不参与 §1 命名校验与发布审计，台账口径见 `GOVERNANCE-EXCLUSIONS.md` §十二，机制见 ADR-0024。
-当前 `pending_delete` 为空；原 `whalemate` 已于 2026-12-02 保留并补登记（ADR-0025）。
+当前 `pending_delete` 为空；原 `whalemate` 已于 2026-12-02 保留并补登记（ADR-0025），2026-12 远程改名为 `Eirlys` 后仍按同一仓登记。
 修改定位须同时改文档与 JSON，`check-governance-consistency.sh` 会校验计数一致。
 
 ### 15.7 归档操作规范（暂时归档，2026-10-23 新增）
@@ -1105,7 +1110,7 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 ### 19.2 机制实证（避坑）
 
 - **ruleset 的 Dependabot 旁路不豁免** `require_extra_approval_for_unattributed_changes`——owner approve 仍是 native auto-merge 的必要环节；approve 即触发合并（其余条件满足时）。
-- 新仓 `allow_auto_merge` 必须 `true`（2026-10-27 补开 GalgameShell；新建仓由 `scaffold-repo.sh` 落实，未覆盖时手动设置）。
+- 新仓 `allow_auto_merge` 必须 `true`（2026-10-27 补开 GalgameShell；新建仓由 `scaffold-repo.sh` 落实，未覆盖时手动设置）。2026-12-13 起该字段写入 `desired-state.json` 的 `defaults.allow_auto_merge`，`audit-drift.py` 对**公开仓**断言；私有仓仍按平台缺口不判欠账。
   - 2026-11-03 实测：**私有仓无法开启**——`PATCH /repos/<owner>/<repo>` 带 `allow_auto_merge=true` 返回 200，但回读仍为 `false`（`Object-Atlas`、`Agent-Knowledge`、`DormitoryNotes-Godot`、`KeyBackup-Passwords` 一致；公开仓 `DraftPeek` 为 `true`）。按 ADR-0004 口径记为平台能力缺口，不逐仓算欠账；公开仓新仓仍按本条落实。
 - `gh run rerun` 重跑同一 SHA，**不重算 PR merge base**——旧 base 的红要用 `@dependabot rebase` 拿新 base 的新信号。
 - TTS 的必检清单在 classic 分支保护而非 ruleset（两套并存时以并集为准）；排查卡点先看 `required_status_checks` 再看分支保护。

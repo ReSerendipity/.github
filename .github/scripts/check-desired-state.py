@@ -139,10 +139,14 @@ def check_root(root: Path) -> int:
             else:
                 used_distributions.add(item)
         # archived 仓保留历史 distribution 事实，但不要求仍有在线部署/分发能力（§15.2/§15.7）。
+        # 私有 service 允许「演进期未部署」：distribution=none 不触发 §10 部署检查；
+        # 转 public 前必须补部署目标或改判 delivery（§15.3，ADR-0026）。
+        staged_private_service = delivery == "service" and repo.get("visibility") == "private"
         if (
             lifecycle != "archived"
             and (deliveries.get(delivery) or {}).get("requires_distribution")
             and set(dist) <= {"none"}
+            and not staged_private_service
         ):
             missing_distribution.append(str(name))
     expect(not invalid_fields, "字段引用无规则：" + "；".join(invalid_fields))

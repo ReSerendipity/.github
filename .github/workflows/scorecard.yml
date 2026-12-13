@@ -1,5 +1,5 @@
 # OpenSSF Scorecard 周检（2026-10-30 定稿：公开仓免费额度，schedule 与 workflow_dispatch 并存）：固定版本二进制 + SHA256 校验，矩阵扫描 10 个非归档 release 仓 + 规范仓。
-# 归档的 Android-IconAutoArrange 按 §15.2 跳过；新增的 VOSR2-Lite 已纳入。
+# 归档的 Android-IconAutoArrange 按 §15.2 跳过；当前 10 个非归档 release 仓由 desired-state 派生。
 # 结果写 step summary；每个仓的 JSON 作为 artifact 保留 30 天。
 name: OpenSSF Scorecard
 
@@ -28,10 +28,10 @@ jobs:
           - Image-DuoModel
           - Lineart-Painter
           - MiniMax-H3-Lite
-          - SeedVR2-Lite
+          - SeedVR2-Turbo
           - SpiritPal
           - TTS-MultiModel
-          - VOSR2-Lite
+          - VOSR2-Flash
     steps:
       - name: Install scorecard v5.6.0
         env:

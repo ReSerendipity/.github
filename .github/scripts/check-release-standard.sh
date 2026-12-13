@@ -208,18 +208,19 @@ if [ -n "$ROOT" ]; then
 else
   # 排除清单（2026-10-22 两轴模型）：§10 只覆盖 delivery=release 的 11 个仓，
   # 其中归档仓按 §15.2 跳过常规审计（Android-IconAutoArrange），实扫 10 个；
-  # 其余 61 个仓按 delivery 派生条款，不参与发布规范审计（ADR-0006）。
+  # 其余 62 个仓按 delivery 派生条款，不参与发布规范审计（ADR-0006）。
   # 改清单须五处同步（§15、§4、check-repo-registry.sh、本声明、GOVERNANCE-EXCLUSIONS.md）。
   EXCLUDED_FROM_RELEASE_STANDARD=".github
 Agent-Knowledge
 AI-Girls-Comic
+AI-Girls-Anime
 Android-IconAutoArrange-Assets-Backup
 Android-IconAutoArrange-KeyBackup
 Bilibili-Follow-Manager
 ChatGPT-Timezone-Fix
 Code-Time-Machine-1024
 ComfyUI-BatchPromptLoader
-ComfyUI-Experiment-Toolbox
+ComfyUI-Exp
 DraftPeek-KeyBackup
 DormitoryNotes
 dsh-superagent
@@ -270,10 +271,10 @@ Matting-Flash
 Subtitle-Flash
 TripoSR-Lite
 demo2
-whalemate"
+Eirlys"
 
   # 待删除仓：2026-11-21 起曾以 whalemate 单仓启用；2026-12-02 owner 决定保留并补登记，
-  # 当前为空。保留变量是为了让 check-governance-consistency.sh 的交叉校验继续可跑。
+  # 2026-12 远程改名为 Eirlys；当前为空。保留变量是为了让 check-governance-consistency.sh 的交叉校验继续可跑。
   PENDING_DELETE=""
 
   # 多仓模式：只扫含 .git 的一级子目录。跳过项**逐条显式列出**，不静默吞。

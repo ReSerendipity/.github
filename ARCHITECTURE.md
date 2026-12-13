@@ -5,19 +5,19 @@
 
 ## 1. 定位
 
-本仓是 `ReSerendipity` 账号 72 个仓库的**治理单一事实来源**。它不承载业务代码、不产出可分发制品、没有 release 链；它的「产品」是规则正文、机器可读期望状态、可执行校验脚本与复用模板。
+本仓是 `ReSerendipity` 账号 73 个仓库的**治理单一事实来源**。它不承载业务代码、不产出可分发制品、没有 release 链；它的「产品」是规则正文、机器可读期望状态、可执行校验脚本与复用模板。
 
 ## 2. 组件与依赖方向
 
 ```text
                  ┌──────────────────────────────┐
-                 │ governance/desired-state.json │  ← 唯一机器可读事实源（72 仓两轴定位）
+                 │ governance/desired-state.json │  ← 唯一机器可读事实源（73 仓两轴定位）
                  └──────────────┬───────────────┘
                                 │ 被读取
         ┌───────────────────────┼────────────────────────┐
         ▼                       ▼                        ▼
  governance/REPOSITORY_    governance/              governance/
- GUIDELINES.md（§1–§21）    GOVERNANCE-EXCLUSIONS.md  decisions/（24 份 ADR）
+ GUIDELINES.md（§1–§21）    GOVERNANCE-EXCLUSIONS.md  decisions/（26 份 ADR）
  （人读权威正文）            （例外登记）              （规则变更依据）
         │                       │                        │
         └───────────┬───────────┴────────────┬───────────┘
@@ -33,13 +33,13 @@
 
 | 层 | 目录 | 职责 | 是否入库 |
 |---|---|---|---|
-| 事实层 | `governance/desired-state.json` | 72 仓的 visibility / delivery / lifecycle / distribution / risk | 是 |
+| 事实层 | `governance/desired-state.json` | 73 仓的 visibility / delivery / lifecycle / distribution / risk | 是 |
 | 规则层 | `governance/REPOSITORY_GUIDELINES.md`、`governance/decisions/` | 人读正文与 ADR 决策依据 | 是 |
 | 例外层 | `governance/GOVERNANCE-EXCLUSIONS.md` | 例外与豁免登记，避免规则正文里堆条件 | 是 |
 | 执行层 | `.github/scripts/`、`.github/workflows/` | 校验器（Bash/Python）与 CI 触发 | 是 |
 | 分发层 | `governance/templates/`、`.github/scripts/scaffold-repo.sh` | 把规则变成可复制的骨架 | 是 |
 | 展示层 | `README.md`、`docs/assets/*.svg` | 对外说明与架构图 | 是 |
-| 私有层 | `local/` | 本机上下文、踩坑台账、pre-push 钩子 | **否**（§13.1 唯一 ignore 容器） |
+| 私有层 | `local/` | 本机上下文、踩坑台账、pre-push 钩子 | **否**（ADR-0019 例外：`local/agents/` 两份台账入库，其余 ignore） |
 
 ## 3. 数据流
 
@@ -64,7 +64,7 @@
 - **不产出制品**：无 release / package / ghcr / Pages（§10 不适用，`distribution=none`）。
 - **不复制下游仓内容**：下游仓只保留一行治理引用，正文只在本仓（§7.1 / §13.1）。
 - **不做平台替代**：私有仓缺分支保护属 GitHub Free 平台缺口（ADR-0004），本仓只登记，不改造成替代方案。
-- **`local/` 永不入库**：本机路径、账号细节、失败细节不出现在公开面。
+- **`local/` 默认不入库**：本机路径、账号细节、失败细节不出现在公开面；唯一例外是 ADR-0019 允许的两份自进化台账（`local/agents/GOTCHAS.md`、`local/agents/REVISION_LOG.md`）。
 
 ## 6. 变更影响面
 
