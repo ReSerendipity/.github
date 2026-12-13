@@ -1,7 +1,7 @@
-# 文档索引（docs/INDEX）
+﻿# 文档索引（docs/INDEX）
 
 > 最后核对：2026-12-13　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 41 篇 + `.github/` 3 篇 + `local/` 2 篇 = 55 篇；另有 `_archive/` 6 篇，`git ls-files '*.md'` 总计 61 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
+> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 42 篇 + `.github/` 3 篇 + `local/` 2 篇 = 56 篇；另有 `_archive/` 6 篇，`git ls-files '*.md'` 总计 62 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
 > **权威顺序**（照 [`governance/README.md`](../governance/README.md) 第 17–23 行）：本仓 `governance/` 政策文档 > 各仓 `docs/` > 各仓 `README.md`；本文件只是索引，不承载政策正文。
 
 ## 状态口径
@@ -43,7 +43,7 @@
 | [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§21（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述） | 现行 | 2026-12-02 |
 | [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-12-02 |
 
-### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0026，编号不重用）
+### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0028，编号不重用）
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
@@ -75,6 +75,7 @@
 | [`ADR-0025-whalemate-retain-and-register-nine.md`](../governance/decisions/ADR-0025-whalemate-retain-and-register-nine.md) | `whalemate` 保留并补登记 9 个自有非 fork 仓；清空 `pending_delete` | 现行 | 2026-12-02 |
 | [`ADR-0026-ledger-reconciliation-and-private-service-none.md`](../governance/decisions/ADR-0026-ledger-reconciliation-and-private-service-none.md) | 2026-12-13 台账对账（TTS/ComfyUI/Eirlys/AI-Girls-Anime/DormitoryNotes）与私有 service 演进期 `distribution=none` 例外 | 现行 | 2026-12-13 |
 | [`ADR-0027-visibility-change-guard-and-private-scanning-gap.md`](../governance/decisions/ADR-0027-visibility-change-guard-and-private-scanning-gap.md) | 可见性变更二次确认与 24h 复核；drift-audit 日检；私有仓 secret scanning 不可用的补偿控制 | 现行 | 2026-12-13 |
+| [`ADR-0028-derive-inventory-from-desired-state.md`](../governance/decisions/ADR-0028-derive-inventory-from-desired-state.md) | §4 台账由 `desired-state.json` 派生（`regen-inventory.py --check` 入 CI），`naming_class`/`naming_reason` 进 JSON | 现行 | 2026-12-14 |
 
 ### 3.3 模板 `templates/`
 

@@ -140,6 +140,13 @@ jobs:
       # 复用工作流 pin 已登记。此前只有本地命令载体，接进同一作业后随 PR/推送强制。
       - name: 期望状态离线自检（wiring / distribution / pin）
         run: python3 -B .github/scripts/check-desired-state.py
+      # §4 表面已改为由 desired-state.json 派生：脚本按 JSON 重排两张表与标题计数，
+      # --check 不写盘只比对，是"同一事实单一载体"的落地；--write 供人工改 JSON 后一键回填。
+      - name: §4 台账与 desired-state.json 同源（生成面）
+        run: python3 -B governance/scripts/regen-inventory.py --check
+      # 生成器自身也要被测试：正例绿、漂移/缺字段/未入表三种负例必须红。
+      - name: 生成器正反例测试
+        run: python3 -B governance/scripts/tests/test_regen_inventory.py
 
   # §10 收敛核验脚本此前同样只有本地命令载体。与 repo-registry 不同的是：
   # 它需要逐仓检出文件树（按 `gh repo list` 批量浅克隆全部公开仓；私有仓对
