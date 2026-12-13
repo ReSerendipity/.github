@@ -23,7 +23,7 @@
 
 ## 后果
 
-- `REPOSITORY_GUIDELINES.md` 135229 B → 115329 B（−14.7%），1168 → 1090 行；§4 从 161 行缩到 83 行。
+- `REPOSITORY_GUIDELINES.md` 135229 B → 115329 B（−14.7%），1168 → 1089 行；§4 从 161 行缩到 83 行。
 - 新增 `_archive/change-notes/2026-12-section4-naming-changes.md`（13.3 KB，81 行原文），`_archive/INDEX.md` 加一行；`docs/INDEX.md` 篇数 62 → 63（`_archive/` 6 → 7 篇）。
 - 迁移后 `已登记命名例外` 在全文仍只出现一次，`check-repo-registry.sh` 的 `tail -1` 取数不受影响；`regen-inventory.py --check` 绿（表未动）。
 - 新增叙事今后写进 §4？不。新批次叙事写 `_archive/change-notes/` 或 ADR，§4 只留一句指针；否则正文会再次长回去。
