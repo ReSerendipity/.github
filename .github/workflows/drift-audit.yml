@@ -8,6 +8,10 @@ name: Governance drift audit
 
 on:
   schedule:
+    # 日检（每日 04:00 UTC = 12:00 Asia/Shanghai）：2026-12-13 起加这一档，
+    # 可见性翻转（private→public）无法回滚已公开的历史，GitHub 也没有对应触发器，
+    # 只能靠轮询把发现窗口压到 1 天；`KeyBackup-Passwords` 一类仓靠这条兜底。
+    - cron: '0 4 * * *'
     # 周检（周一 04:00 UTC = 12:00 Asia/Shanghai）。漂移由本仓之外的动作引起
     # （新建 / 改名 / 删除仓库、分支默认值被改），只在"本仓有改动"时触发会漏。
     - cron: '0 4 * * 1'
