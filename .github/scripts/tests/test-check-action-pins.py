@@ -12,6 +12,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import json
 import os
 import unittest
 from unittest.mock import patch
@@ -27,6 +28,7 @@ PINNED = """steps:
   - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
   - uses: ./.github/actions/local
 """
+FIXTURE = os.path.join(HERE, "fixtures", "desired-state-pins.json")
 TAGGED = """steps:
   - uses: actions/checkout@v4
   - uses: actions/setup-python@v6
@@ -53,7 +55,7 @@ class ActionPinsTest(unittest.TestCase):
 
     def run_main(self, gh, argv):
         with patch.object(pins, "gh_api", gh), \
-                patch.object(pins, "DESIRED", os.path.join(HERE, "fixtures", "desired-state-pins.json")), \
+                patch.object(pins, "DESIRED", FIXTURE), \
                 contextlib.redirect_stdout(io.StringIO()):
             return pins.main(argv)
 
@@ -80,8 +82,17 @@ class ActionPinsTest(unittest.TestCase):
         rc = self.run_main(fake_gh(TAGGED), ["--only", "pins-test", "--quiet"])
         self.assertEqual(rc, 0)
 
+    def test_archived_repos_excluded_by_default(self):
+        with open(FIXTURE, encoding="utf-8") as fh:
+            specs = json.load(fh)
+        self.assertEqual(pins.select_repos(specs, set(), False), ["pins-test"])
+        self.assertEqual(pins.select_repos(specs, set(), True), ["pins-test", "pins-archived"])
+        # --only 命中归档仓时仍要尊重豁免：不把归档仓当作欠账。
+        self.assertEqual(pins.select_repos(specs, {"pins-archived"}, False), [])
+
 
 if __name__ == "__main__":
     unittest.main()
+
 
 

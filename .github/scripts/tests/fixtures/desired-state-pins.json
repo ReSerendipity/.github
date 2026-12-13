@@ -4,6 +4,11 @@
       "name": "pins-test",
       "visibility": "public",
       "lifecycle": "active"
+    },
+    {
+      "name": "pins-archived",
+      "visibility": "public",
+      "lifecycle": "archived"
     }
   ]
 }
