@@ -71,17 +71,25 @@ def scan_repo(name: str) -> tuple[list[tuple[str, str, str]], str | None]:
     return out, None
 
 
+def select_repos(specs: dict, only: set[str], include_archived: bool) -> list[str]:
+    """归档仓只读：既改不了 workflow，也不再维护，钉版欠账按 §19.4 豁免。"""
+    return [spec["name"] for spec in specs["repos"]
+            if (not only or spec["name"] in only)
+            and (include_archived or spec.get("lifecycle") != "archived")]
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default="")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--fail-on-tag", action="store_true")
+    parser.add_argument("--include-archived", action="store_true")
     args = parser.parse_args(argv)
 
     with open(DESIRED, encoding="utf-8") as handle:
         specs = json.load(handle)
     only = {item.strip() for item in args.only.split(",") if item.strip()}
-    names = [spec["name"] for spec in specs["repos"] if not only or spec["name"] in only]
+    names = select_repos(specs, only, args.include_archived)
 
     rows: list[tuple[str, str, str]] = []
     skipped: list[str] = []
