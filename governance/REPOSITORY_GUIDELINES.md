@@ -371,7 +371,7 @@ updated: YYYY-MM-DD
 - 内部版位置统一 `local/README.internal.md`（§13.1 `local/` 容器）；历史形态 `docs/README.internal.md` 与大写 `DOCS/` 变体均为旧位（`DOCS/` 历史 2026-10-13 已迁移 GalgameShell / Github-Repo-Scan；`docs/` 前缀 2026-10-19 起统一迁 `local/`）。
 - 内部版不入库；已误入库的按 §7.1 恢复流程处理。
 - 根 README 中的仓库链接与远程 URL 必须与实际仓库名大小写一致（例：Github-Repo-Scan 不得写 `github-repo-scan`）。
-- **私有仓例外（2026-10-19 新增）**：私有仓不强制双版本分流，`local/README.internal.md` **应当入库**（与 §7.1 私有仓例外同理——尽可能上传作备份）；分流判据在私有仓仅作编写建议，不作入库闸。
+- **私有仓双版本豁免（2026-10-19 新增；2026-12-14 按 ADR-0019 收敛）**：私有仓不强制双版本分流，分流判据在私有仓仅作编写建议，不作入库闸。但 `local/README.internal.md` **仍不入库**——`local/` 容器内唯一入库例外是 `GOTCHAS.md` 与 `REVISION_LOG.md` 两份台账（ADR-0019 决策 1 与 §13.1 四段式模板）。旧表述「私有仓 internal README 应当入库」自本条起作废；私有仓确需把其他 `local/` 内容作为远程备份时，须在 `GOVERNANCE-EXCLUSIONS.md` 逐仓登记例外与解除条件。
 - **`backup` 与 `archived` 仓的重构豁免（2026-10-22 新增）**：这两类仓不要求把 `local/README.internal.md` 入库，也不对既有 README 做双版本拆分；新建内容仍按判据书写。
 - **对外版装修要求不追溯（2026-10-23）**：`backup` 与 `archived` 仓的既有 README 不强制补齐双语 / 图片 / badges；新增内容仍须真实、无死链。
 
@@ -799,7 +799,7 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 
 ### 15.5 风险标签与例外
 
-- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-MultiModel`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`；`VOSR2-Flash`（2026-11-18 审查批次补登记：`desktop/tauri.key` rsign 加密私钥 + `desktop/tauri.key.pub` 随库 + updater 插件 pubkey 在位，`VOSR2-Lite-KeyBackup` 已按 §3 备份；此前 `risk=[]` 属定位漂移）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
+- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-MultiModel`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`；`VOSR2-Flash`（2026-11-18 审查批次补登记，此前 `risk=[]` 属定位漂移；2026-11-22 取证修订：`desktop/tauri.key`（rsign 加密私钥）仅本地保存，全历史未入库——`.gitignore:87 desktop/tauri.key*` 全程排除；`desktop/tauri.key.pub` 曾短暂跟踪（24c213b 加入），2026-11-22（469fc52）已取消跟踪、本地亦无此文件；updater 签名路线整体退役（`.gitignore:85-87` 注释为证），现行签名密钥经 `secrets.FAMILY_RELEASE_SSH_KEY_B64` 注入、用后删除；私钥备份在 `VOSR2-Lite-KeyBackup`（§3）。标签仍成立的理由：签名密钥一旦泄露即可伪造安装包更新）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
 - `credentials`：仓库内含服务器/账号凭据相关内容（当前仅 `rewq`）；硬约束是 `.gitignore`
   排除 `ssh-backup/` 与私钥，不限制正常提交。
 - 命名例外（品牌 / 系统保留名 / 已登记债务）见 §4；任何新增例外须先落 ADR，再改 §4。
