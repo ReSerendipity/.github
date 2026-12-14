@@ -90,15 +90,28 @@ class DesiredStateSelfCheckTests(unittest.TestCase):
         self.assertEqual(self.run_check(), 1)
 
     def test_requires_distribution_rejects_none(self) -> None:
+        # 公开 service 仓没有部署目标仍须判红（ADR-0026 只豁免私有演进期）。
         self.data["rules"]["delivery"]["service"] = {
             "sections": ["1"],
             "requires_distribution": True,
         }
         repo = copy.deepcopy(self.data["repos"][0])
-        repo.update(name="Demo-Service", delivery="service")
+        repo.update(name="Demo-Public-Service", delivery="service", visibility="public")
         self.data["repos"].append(repo)
         self.write("governance/desired-state.json", json.dumps(self.data))
         self.assertEqual(self.run_check(), 1)
+
+    def test_private_service_allows_none_during_staging(self) -> None:
+        # ADR-0026 决策 2：私有 service 允许 distribution=none（演进期未部署）。
+        self.data["rules"]["delivery"]["service"] = {
+            "sections": ["1"],
+            "requires_distribution": True,
+        }
+        repo = copy.deepcopy(self.data["repos"][0])
+        repo.update(name="Demo-Private-Service", delivery="service", visibility="private")
+        self.data["repos"].append(repo)
+        self.write("governance/desired-state.json", json.dumps(self.data))
+        self.assertEqual(self.run_check(), 0)
 
     def test_archived_requires_distribution_does_not_require_live_channel(self) -> None:
         self.data["rules"]["lifecycle"]["archived"] = {"audit": "skip", "allow_push": False}
