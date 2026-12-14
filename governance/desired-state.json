@@ -70,7 +70,7 @@
     { "name": "Nekogal-DL", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Object-Atlas", "visibility": "private", "delivery": "service", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "OrbitCube", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
-    { "name": "P0-Murder-Mystery", "visibility": "private", "delivery": "service", "distribution": ["pages"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "P0-Murder-Mystery", "visibility": "private", "delivery": "service", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Prompt-Library", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Prompt-Provenance", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "ReSerendipity", "naming_class": "exception", "naming_reason": "品牌兼账号名（§1）", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
