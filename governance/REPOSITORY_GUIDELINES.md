@@ -182,7 +182,7 @@
 - `AGENTS.md` **一律不入库**：在仓库**现有** `.gitignore` 中增加 `AGENTS.md`（无斜线模式，匹配任意深度），**不得删除或覆盖**密钥、大文件、构建产物、`local/` 等既有规则；不再有 `!/AGENTS.md` 白名单。
 - 公开仓与私有仓同一口径：`AGENTS.md` 是本地维护者上下文，私有仓也不上传 `AGENTS.md`；唯一例外是已登记的私有资产备份仓（见本节迁移结果与 `GOVERNANCE-EXCLUSIONS.md` §十）。
 - 公开可分发入口是 `docs/agent-contract.md`（tracked，逐字节复制模板）与根 `README.md`；fresh clone / CI / 协作者环境中没有 `AGENTS.md` 属预期。
-- 私有仓的备份对象是非 `AGENTS.md` 的本地上下文（`local/agents/**`、`FIX_LOG.md` 等）；是否上传按各仓现有 `.gitignore` 与本节执行。
+- 私有仓的备份对象同样不含 `local/` 内容：`local/` 内只有 `GOTCHAS.md` 与 `REVISION_LOG.md` 两份台账入库（ADR-0019），其余本地上下文是否留本机由各仓 `.gitignore` 决定，但不得反向放开整目录；确有备份需求时按 §7.1 逐仓登记例外。
 - 误入库恢复：`git rm --cached AGENTS.md` + `.gitignore` 写 `AGENTS.md` + commit + push；本地文件保留。
 - **存量副本处置（2026-10-30 定稿，ADR-0011）**：`docs/AGENTS.md` 与 `local/AGENTS.md` 不再是第二份完整版，内容逐条并入根 `AGENTS.md` 后删除。清单：`local/AGENTS.md` 9 份（Agent-Knowledge、ComfyUI-Exp、DraftPeek、GalgameShell、Github-Repo-Scan、Image-DuoModel、SeedVR2-Lite、SpiritPal、TTS-MultiModel）；`docs/AGENTS.md` 5 份（Agent-Knowledge、Image-Scrapers、Nekogal-DL、Prompt-Library、ReSerendipity）。删除前必须 `git ls-files <path>` 为空；被跟踪则停止并上报。清偿进度以 ADR-0011 的执行台账为准。
 - **迁移结果（2026-10-29 复核）**：非归档仓已无跟踪的根 `AGENTS.md`（`ComfyUI-BatchPromptLoader`、`VOSR2-Lite` 已于 2026-10-29 取消跟踪）；10 个归档仓仍跟踪，按只读处理，迁移需先 unarchive。`self-purify.yml` 自 2026-10-24 默认阻断，已在 6 个下游仓接入（DraftPeek / Image-DuoModel / MiniMax-H3-Lite / SeedVR2-Lite / SpiritPal / TTS-MultiModel，调用清单以 `desired-state.json` 的 `reusable_workflows.callers` 为准）；其余非归档公开仓尚未接入，依赖本地 `.githooks/pre-push` 与 `check-agents-md-size.sh`，`audit-drift.py` 对公开仓与可见私有仓兜底检查误跟踪。
