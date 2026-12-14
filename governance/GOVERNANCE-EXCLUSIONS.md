@@ -208,7 +208,7 @@
 >
 > **2026-12-13 修订（对账批次）**：`DormitoryNotes` 已转 **public**，移出本表（须自配 `.github/dependabot.yml`）；补登记新仓 `AI-Girls-Anime`（private / content，无依赖清单）。本表 18 → 18 仓。
 
-### 11.2 `ARCHITECTURE.md` 豁免（10 仓）
+### 11.2 `ARCHITECTURE.md` 豁免（11 仓）
 
 | 仓库 | delivery | 理由 | 解除条件 |
 |---|---|---|---|
@@ -222,8 +222,11 @@
 | `MiniMax-H3-Lite-Local` | tool | 资产备份仓（`overlay/local/`），无代码架构；365 文件不构成复杂度 | 该仓转为工程项目时 |
 | `BookSpine-Wall` | tool | 单文件 HTML 交付（`index.html` 即项目本体），无分层组件；证据与文档随仓 | 拆出多组件或引入构建链时 |
 | `MirrorDuo` | tool | 单文件 HTML 交付 + 素材副本（`index.html` + `assets/`），无分层组件 | 同上 |
+| `demo2` | content | 交付物是视觉小说本体（`src/story/` 剧本 JSON + `src/assets/` 素材 + 单一 Vite 前端）；`src/engine/`、`src/components/` 是同一交付的内部实现，不构成多个可独立部署的组件，按 §12.5 第 3 行 `content` 档豁免 | 出现独立可部署组件（后端服务、独立 CLI/插件、需分别发版的分包）时 |
 
 > 其余 `tool` 仓（`GameShell`、`Image-Scrapers`、`ComfyUI-Exp`、`Website-Site-Toolchain`、`OrbitCube`）跟踪文件均 >100 且多组件，须写 `ARCHITECTURE.md`；`OrbitCube` 已于 2026-11-08 落地该文件。（2026-11-07：原列出的 `Unity` 已随 §四 删除留痕移出台账——`GET /repos/ReSerendipity/Unity` 404，从本句移除；其余四仓不变。）
+>
+> **2026-12-14 补登记**：`demo2`（private / content，1316 跟踪文件）此前未在本表登记，按 §12.5 第 3 行 `content` 档补入，10 → 11 仓。同批次复核 §11.1：`demo2` 与 `Eirlys` 现已各自带 `.github/dependabot.yml`（npm + `github-actions`，`cooldown.default-days: 7`），不属依赖豁免对象，故不入 §11.1。
 
 ### 11.3 不建、不迁（口径固化）
 
