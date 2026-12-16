@@ -82,6 +82,7 @@
     { "name": "SeedVR2-Lite-KeyBackup", "visibility": "private", "delivery": "backup", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "key-only" },
     { "name": "SpiritPal", "naming_class": "exception", "naming_reason": "品牌连写（§1）", "visibility": "public", "delivery": "release", "distribution": ["github-release"], "lifecycle": "active", "risk": ["signing-key"], "backup": "github-only" },
     { "name": "SpiritPal-KeyBackup", "visibility": "private", "delivery": "backup", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "key-only" },
+    { "name": "SpiritPal-Local", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "github-only", "tracked_agents_allow": ["overlay/AGENTS.md", "overlay/local/"] },
     { "name": "Subject-Courseware-Studio", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Superagent-Demo", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "github-only" },
     { "name": "TTS-MultiModel", "visibility": "public", "delivery": "release", "distribution": ["github-release", "ghcr"], "lifecycle": "active", "risk": ["signing-key"], "backup": "github-only" },

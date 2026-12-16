@@ -249,6 +249,7 @@ Saltline-plus
 Scan-Memories
 SeedVR2-Lite-KeyBackup
 SpiritPal-KeyBackup
+SpiritPal-Local
 Subject-Courseware-Studio
 Superagent-Demo
 TTS-MultiModel-KeyBackup
