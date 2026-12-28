@@ -27,7 +27,7 @@
 
 ### 1.4 命名台账与本地一致性（原 §4、§6）
 
-- 现网命名台账以 **§4 表**为唯一数据源（64 行：12 个例外名 + 52 个 Train Case）；新增 / 改名先改 §4，再改远程。
+- 现网命名台账以 **§4 表**为唯一数据源（65 行：12 个例外名 + 53 个 Train Case）；新增 / 改名先改 §4，再改远程。
 - 本地克隆目录名必须与远程逐字符一致；远程重命名三步见 **§6**。
 - 命名例外须先落 ADR，再改 §4；§4 表由 `check-repo-registry.sh` 对账。
 - 本节是 §4 与 §6 的归口；两节保留原编号，分别作为数据附表与执行细则。
@@ -69,7 +69,7 @@
 - 双保险：远程私有仓 + 本地加密副本。
 - 参考实现：`DraftPeek-KeyBackup`（该模式的原型）。
 
-## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-16 更新，64 行）
+## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-29 更新，65 行）
 
 ### 例外名（品牌 / 系统保留名 / 已登记命名债务，12 个）
 
@@ -92,7 +92,7 @@
 | demo2 | private | content | 全小写占位名（§1）；2026-12-02 补登记 |
 | Eirlys | private | tool | 品牌名（单词无分隔，§1 例外）；原名 whalemate，2026-12 远程改名 |
 
-### Train Case（52 个）
+### Train Case（53 个）
 
 | 仓库 | 可见性 | delivery |
 |---|---|---|
@@ -109,6 +109,7 @@
 | ComfyUI-Exp | public | tool |
 | DocScan-Swift | public | tool |
 | DormitoryNotes | public | tool |
+| Fern | public | release |
 | Free-Model-Probe | public | service |
 | Github-Repo-Scan | public | tool |
 | Health-Info-Card | public | release |
@@ -800,16 +801,16 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 
 ### 15.5 风险标签与例外
 
-- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-MultiModel`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`；`VOSR2-Flash`（2026-11-18 审查批次补登记，此前 `risk=[]` 属定位漂移；2026-11-22 取证修订：`desktop/tauri.key`（rsign 加密私钥）仅本地保存，全历史未入库——`.gitignore:87 desktop/tauri.key*` 全程排除；`desktop/tauri.key.pub` 曾短暂跟踪（24c213b 加入），2026-11-22（469fc52）已取消跟踪、本地亦无此文件；updater 签名路线整体退役（`.gitignore:85-87` 注释为证），现行签名密钥经 `secrets.FAMILY_RELEASE_SSH_KEY_B64` 注入、用后删除；私钥备份在 `VOSR2-Lite-KeyBackup`（§3）。标签仍成立的理由：签名密钥一旦泄露即可伪造安装包更新）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
+- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-MultiModel`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`、`Fern`（2026-12-29 登记：release 签名 `keystore/fern-release.jks` + `keystore.properties` 仅本地保存、全历史未入库，`.gitignore` 已排除；备份见 §3 `Fern-KeyBackup`）；`VOSR2-Flash`（2026-11-18 审查批次补登记，此前 `risk=[]` 属定位漂移；2026-11-22 取证修订：`desktop/tauri.key`（rsign 加密私钥）仅本地保存，全历史未入库——`.gitignore:87 desktop/tauri.key*` 全程排除；`desktop/tauri.key.pub` 曾短暂跟踪（24c213b 加入），2026-11-22（469fc52）已取消跟踪、本地亦无此文件；updater 签名路线整体退役（`.gitignore:85-87` 注释为证），现行签名密钥经 `secrets.FAMILY_RELEASE_SSH_KEY_B64` 注入、用后删除；私钥备份在 `VOSR2-Lite-KeyBackup`（§3）。标签仍成立的理由：签名密钥一旦泄露即可伪造安装包更新）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
 - `credentials`：仓库内含服务器/账号凭据相关内容（当前仅 `rewq`）；硬约束是 `.gitignore`
   排除 `ssh-backup/` 与私钥，不限制正常提交。
 - 命名例外（品牌 / 系统保留名 / 已登记债务）见 §4；任何新增例外须先落 ADR，再改 §4。
 
-### 15.6 74 仓定位
+### 15.6 75 仓定位
 
 完整定位（含 visibility、distribution、risk、backup）以 `governance/desired-state.json`
-为唯一事实来源；§4 的 64 行是其中**非备份仓**的命名台账，10 个 `backup` 仓不登记。
-已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 74 仓、
+为唯一事实来源；§4 的 65 行是其中**非备份仓**的命名台账，10 个 `backup` 仓不登记。
+已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 75 仓、
 不计未登记漂移、不参与 §1 命名校验与发布审计，台账口径见 `GOVERNANCE-EXCLUSIONS.md` §十二，机制见 ADR-0024。
 当前 `pending_delete` 为空；原 `whalemate` 已于 2026-12-02 保留并补登记（ADR-0025），2026-12 远程改名为 `Eirlys` 后仍按同一仓登记。
 修改定位须同时改文档与 JSON，`check-governance-consistency.sh` 会校验计数一致。
