@@ -7,7 +7,7 @@
 > **同步规则（改一处即改五处）**：
 > 1. 规范仓 `REPOSITORY_GUIDELINES.md` 的 §15 与 §4
 > 2. 校验脚本 `check-repo-registry.sh` 的 `EXCLUDED_FROM_REGISTRY`（10 项备份仓）
-> 3. 校验脚本 `check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD`（63 项非 release 仓，75 − 12）
+> 3. 校验脚本 `check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD`（64 项非 release 仓，76 − 12）
 > 4. `governance/README.md` 与根 `README.md` 的索引
 > 5. 本文件
 
@@ -18,7 +18,7 @@
 **本文件自 2026-10-22 起是「治理分档与例外记录」，不再是「整部规范不适用」的白名单。** 现行规则：
 
 1. **`delivery=backup` 的 10 个仓**（密钥 / 资产备份仓）整部规范不适用，只按 §3 的 `<项目名>-KeyBackup` 结构、`SHA256SUMS.txt` 与轮换更新要求管理；不进 §4 台账，不参与 §1 命名与 §10 审计。**2026-11-03 补登记**：`KeyBackup-Passwords`（账号级口令保险库，名字不取 `<项目名>-KeyBackup` 形态，命名例外见 ADR-0016；内含明文口令台账，风险口径同下表「口令入库例外」）。现行 10 仓清单以 `desired-state.json` 为准。**2026-12-13 复核**：该仓为 private，GitHub 的 secret scanning / push protection 对私有仓不可用（实测 PATCH 返回 422 `Secret scanning is not available for this repository`），故这一类**只有账号控制**（强密码 + 2FA + 最小 scope 令牌）而无平台层兜底；补偿控制见同条 §3 的「可见性变更二次确认」条款。
-2. **其余 64 个仓**按 §15 的 `delivery × lifecycle` 派生适用条款；`lifecycle` 只决定变更许可与审计频率，不改变条款范围。
+2. **其余 65 个仓**按 §15 的 `delivery × lifecycle` 派生适用条款；`lifecycle` 只决定变更许可与审计频率，不改变条款范围。
 3. **命名例外**（品牌 / 系统保留名 / 上游生态名 / 已登记债务）见 §4「例外名」表；新增例外须先落 ADR。
 4. **`rewq` 的硬约束收窄**：`.gitignore` 必须排除 `ssh-backup/`、`.ssh/` 与 `*.pem` / `*.key` 等私钥；正常提交与推送不受限制（§15.5）。
 
@@ -42,26 +42,26 @@
 
 | 脚本 | 清单名 | 项数 | 覆盖维度 |
 |---|---|---|---|
-| `check-repo-registry.sh` | `EXCLUDED_FROM_REGISTRY` | **10** | 差集 B/C 只看备份仓；其余 65 仓全部参与 §1 命名校验 |
-| `check-release-standard.sh` | `EXCLUDED_FROM_RELEASE_STANDARD` | **63** | §10 收敛审计只覆盖 12 个 `release` 仓（75 − 12 = 63） |
+| `check-repo-registry.sh` | `EXCLUDED_FROM_REGISTRY` | **10** | 差集 B/C 只看备份仓；其余 66 仓全部参与 §1 命名校验 |
+| `check-release-standard.sh` | `EXCLUDED_FROM_RELEASE_STANDARD` | **64** | §10 收敛审计只覆盖 12 个 `release` 仓（76 − 12 = 64） |
 
 > 如某备份仓**转为公开**，仍需保留在 `EXCLUDED_FROM_REGISTRY`（否则差集 B/C 报红）——脚本注释已写明。
 
 ---
 
-## 四、账号仓总览（2026-12-29 复核，共 75 个）
+## 四、账号仓总览（2026-12-29 复核，共 76 个）
 
 | 分组 | 数量 | 说明 |
 |---|---|---|
 | **§4 登记（含规范仓）** | 65 | 按 §15 派生适用条款；命名例外见 §4 |
 | **备份仓** | 10 | `delivery=backup`，只按 §3 管理，不进 §4 |
-| 合计 | 75 | 台账口径 75 个；2026-12-16 增补批次登记 `SpiritPal-Local`（private / tool / maintenance，SpiritPal 私有资产备份仓），2026-12-29 补登记 `Fern`（public / release / active / github-release / `signing-key`，Android 端侧 AI 工具箱），**零差额** |
+| 合计 | 76 | 台账口径 76 个；2026-12-16 增补批次登记 `SpiritPal-Local`（private / tool / maintenance，SpiritPal 私有资产备份仓），2026-12-29 补登记 `Fern`（public / release / active / github-release / `signing-key`，Android 端侧 AI 工具箱），，2026-12-29 AIGC 审查批次补登记 `AI-Girls-Shooter`（private / content / active），**零差额** |
 
 > **2026-11-07 删除留痕**：`Offer-Landing-Kit`（public / service / archived）与 `Unity`（private / tool / maintenance）在 owner 凭据下 `GET /repos/ReSerendipity/<name>` 均返回 404（无改名跳转），判定为远程已不存在，从 `desired-state.json` 与 §4 台账移除；若后续确认是改名或转移，按 §6 改名流程重新入账。
 
 ### §4 台账现状（2026-12-29 复核）
 
-- 台账登记 **65 条**（例外名 12 + Train Case 53），覆盖全部非 `backup` 仓。
+- 台账登记 **66 条**（例外名 12 + Train Case 54），覆盖全部非 `backup` 仓。
 - 台账之外的备份仓 **10 个**，全部在 `EXCLUDED_FROM_REGISTRY` 显式声明。
 - 合并前 `check-repo-registry.sh` 与 `check-governance-consistency.sh` 必须 `rc=0`。
 
@@ -171,7 +171,7 @@
 
 [§12.5](REPOSITORY_GUIDELINES.md#125-通用工程件覆盖2026-11-03-新增) 要求非归档、非 `backup` 仓补齐四类厂商中立工程件。下列仓按分档豁免，登记以免被误判为漏项。
 
-### 11.1 私有仓 `dependabot.yml` 豁免（19 仓）
+### 11.1 私有仓 `dependabot.yml` 豁免（20 仓）
 
 | 仓库 | 理由 | 风险（显式声明） | 解除条件 |
 |---|---|---|---|
@@ -190,6 +190,7 @@
 | `AI-Girls-Comic` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
 | `AI-Girls-Assets` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 同上 |
 | `AI-Girls-Anime` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 同上 |
+| `AI-Girls-Shooter` | 私有仓；纯前端 HTML5 Canvas 游戏，无 package.json / pyproject.toml 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
 | `Prompt-Provenance` | 私有仓；当前无已声明的包/依赖清单，核心脚本使用 Node/Python 标准库，媒体校验依赖外部工具 | **无自动依赖发现** | 人工季度复核，或引入清单后直接配置 dependabot |
 | `Website-Genshin-Impact` | 同上；且每个角色目录一个 `package.json`，逐个配置会产生海量 PR | 同上 | 同上 |
 | `Website-Honkai-Star-Rail` | 同上 | 同上 | 同上 |
@@ -210,9 +211,11 @@
 >
 > **2026-12-13 修订（对账批次）**：`DormitoryNotes` 已转 **public**，移出本表（须自配 `.github/dependabot.yml`）；补登记新仓 `AI-Girls-Anime`（private / content，无依赖清单）。本表 18 → 18 仓。
 >
+> **2026-12-29 修订（AIGC 审查批次）**：补登记 `AI-Girls-Shooter`（private / content，无依赖清单）。本表 19 → 20 仓。
+>
 > **2026-12-16 修订（增补批次）**：补登记新仓 `SpiritPal-Local`（private / tool / maintenance，SpiritPal 私有资产备份仓，无独立依赖清单）。本表 18 → 19 仓。
 
-### 11.2 `ARCHITECTURE.md` 豁免（12 仓）
+### 11.2 `ARCHITECTURE.md` 豁免（13 仓）
 
 | 仓库 | delivery | 理由 | 解除条件 |
 |---|---|---|---|
@@ -228,10 +231,13 @@
 | `BookSpine-Wall` | tool | 单文件 HTML 交付（`index.html` 即项目本体），无分层组件；证据与文档随仓 | 拆出多组件或引入构建链时 |
 | `MirrorDuo` | tool | 单文件 HTML 交付 + 素材副本（`index.html` + `assets/`），无分层组件 | 同上 |
 | `demo2` | content | 交付物是视觉小说本体（`src/story/` 剧本 JSON + `src/assets/` 素材 + 单一 Vite 前端）；`src/engine/`、`src/components/` 是同一交付的内部实现，不构成多个可独立部署的组件，按 §12.5 第 3 行 `content` 档豁免 | 出现独立可部署组件（后端服务、独立 CLI/插件、需分别发版的分包）时 |
+| `AI-Girls-Shooter` | content | 交付物是 HTML5 Canvas 游戏本体（`index.html` + `js/` + `css/` + `assets/`）；前端脚本与素材是同一交付的内部实现，无分层可独立部署组件，按 §12.5 第 3 行 `content` 档豁免 | 出现独立可部署组件（后端服务、独立 CLI/插件、需分别发版的分包）时 |
 
 > 其余 `tool` 仓（`GameShell`、`Image-Scrapers`、`ComfyUI-Exp`、`Website-Site-Toolchain`、`OrbitCube`）跟踪文件均 >100 且多组件，须写 `ARCHITECTURE.md`；`OrbitCube` 已于 2026-11-08 落地该文件。（2026-11-07：原列出的 `Unity` 已随 §四 删除留痕移出台账——`GET /repos/ReSerendipity/Unity` 404，从本句移除；其余四仓不变。）
 >
 > **2026-12-14 补登记**：`demo2`（private / content，1316 跟踪文件）此前未在本表登记，按 §12.5 第 3 行 `content` 档补入，10 → 11 仓。同批次复核 §11.1：`demo2` 与 `Eirlys` 现已各自带 `.github/dependabot.yml`（npm + `github-actions`，`cooldown.default-days: 7`），不属依赖豁免对象，故不入 §11.1。
+>
+> **2026-12-29 补登记（AIGC 审查批次）**：`AI-Girls-Shooter`（private / content）按 §12.5 第 3 行 `content` 档补入，12 → 13 仓。
 >
 > **2026-12-16 补登记**：`SpiritPal-Local`（private / tool，509 跟踪文件）为 SpiritPal 私有资产备份仓，同型于 `MiniMax-H3-Lite-Local`，无代码架构；补入本表，11 → 12 仓。
 
@@ -278,5 +284,5 @@
 |---|---|---|
 | `VIctory-NVIDIA` | 上游 fork；`GET /repos/ReSerendipity/VIctory-NVIDIA` 返回 451 DMCA blocked；`gh repo list` 不显示 | 不登记；`EXCLUDED_UNVERIFIABLE_REMOTE` 显式豁免；平台恢复可访问后重新评估 |
 
-**约束**：本清单与 `EXCLUDED_FROM_REGISTRY` 的 10 个备份仓分离计数；不得把本类仓计入 §四 的 75 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
+**约束**：本清单与 `EXCLUDED_FROM_REGISTRY` 的 10 个备份仓分离计数；不得把本类仓计入 §四 的 76 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
 
