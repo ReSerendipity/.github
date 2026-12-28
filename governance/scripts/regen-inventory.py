@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """从 governance/desired-state.json 重建 REPOSITORY_GUIDELINES.md §4 台账表。
 
-背景（2026-12-13 结构性风险 1/2）：同一事实有三处载体——JSON、§4 表（65 行）、
+背景（2026-12-13 结构性风险 1/2）：同一事实有三处载体——JSON、§4 表（66 行）、
 README 计数；§4 由人工逐行维护，`check-governance-consistency.sh` 又用 grep/awk
 从 Markdown 取数，措辞一变就断（GOTCHAS #61 已发生过一次）。
 

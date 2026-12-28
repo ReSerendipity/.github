@@ -105,7 +105,8 @@
     { "name": "DocScan-Swift", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "demo2", "naming_class": "exception", "naming_reason": "全小写占位名（§1）；2026-12-02 补登记", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Eirlys", "naming_class": "exception", "naming_reason": "品牌名（单词无分隔，§1 例外）；原名 whalemate，2026-12 远程改名", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
-    { "name": "AI-Girls-Assets", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" }
+    { "name": "AI-Girls-Assets", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "AI-Girls-Shooter", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" }
   ],
   "pending_delete": [],
   "exceptions": {
