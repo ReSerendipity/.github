@@ -15,6 +15,8 @@
 > **2026-12-29 Fern 密钥备份入账**：新登记 `Fern-KeyBackup`（private / backup / maintenance / `key-only`，§3 加密签名备份仓）；台账 76 → **77 仓**，登记仓 **66** 不变，备份仓 10 → **11**、maintenance 21 → **22**、私有仓 39 → **40**。
 >
 > **2026-12-29 归档批次**：新登记 `Tengwangge-Code2Video`（public / content / archived / `none`，TRAE 训练营 Code-To-Video 结营作业，§1 Train Case）；`Scan-Memories`、`Subject-Courseware-Studio`、`Object-Atlas`、`OrbitCube`、`TraeXmasTree` 由 private/active 转 public/archived（六仓均按 §15.7 在 README 顶部补暂时归档声明）。台账 85 → **86 仓**，登记仓 74 → **75**（例外名 18 + Train Case 57），active 50 → **45**、archived 13 → **19**，delivery content 16 → **17**，私有仓 47 → **42**。
+>
+> **2026-12-29 归档批次（二）**：`Douyin-InterestCard-EmotionSoda`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle` 六仓由 private/active 转 public/archived（均按 §15.7 在 README 顶部补暂时归档声明）；台账维持 **86 仓**、登记仓 **75**（例外名 18 + Train Case 57），active 45 → **39**、archived 19 → **25**，私有仓 42 → **36**，delivery 计数不变（content 17）。
 
 | 文件 | 作用 | 适用范围 |
 |---|---|---|

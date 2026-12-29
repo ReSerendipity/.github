@@ -27,7 +27,7 @@
 ### 核心特性
 
 - **单一事实来源**：治理正文只在 `governance/`，各仓不复制、只引用；适用条款由 `desired-state.json` 的 `lifecycle × delivery` 派生（§15，两轴模型，ADR-0006）。
-- **86 仓声明式分档**：75 个台账登记仓（命名例外 18 + Train Case 57，§4）+ 11 个密钥/资产备份仓（仅 §3）；`audit-drift.py` 按周检 schedule、手动触发与命中期望状态的 PR 对账期望状态与 GitHub 平台状态（Actions 默认令牌对 42 个私有仓记 `UNVERIFIABLE`，完整核对可用 owner 凭据本地跑，或配置 `GOVERNANCE_READ_PAT` 只读 Secret 后周检远程全覆盖，见 §20.4）。
+- **86 仓声明式分档**：75 个台账登记仓（命名例外 18 + Train Case 57，§4）+ 11 个密钥/资产备份仓（仅 §3）；`audit-drift.py` 按周检 schedule、手动触发与命中期望状态的 PR 对账期望状态与 GitHub 平台状态（Actions 默认令牌对 36 个私有仓记 `UNVERIFIABLE`，完整核对可用 owner 凭据本地跑，或配置 `GOVERNANCE_READ_PAT` 只读 Secret 后周检远程全覆盖，见 §20.4）。
 - **CI 门禁 + 周检**：本仓 `ci.yml` 六个常驻作业 + 一个手动冒烟作业（Workflow lint / DCO sign-off / self-purify 冒烟 / §4 台账 + 期望状态一致性（公开子集）/ 门禁反例测试（含台账门禁）/ §10 发布标准审计 + python-quality 底线冒烟（仅派发））；另有治理漂移审计与 OSSF Scorecard 周检——2026-10-30 定稿「远程优先、本地最少化」并成文为 §20（ADR-0010）：公开仓 Actions 走免费额度，`schedule` 与 `workflow_dispatch` 并存，本地不承载定期任务。
 - **家族复用工作流**：`self-purify.yml` 自 2026-10-24 起把「本地治理文档不得被 git 跟踪」设为默认阻断；`python-quality-baseline.yml` 统一覆盖率与 mypy ratchet 质量底线（Image-DuoModel、TTS-MultiModel、SeedVR2-Turbo、MiniMax-H3-Lite 试点接入；2026-10-30 起本仓 `ci.yml` 以 `fixtures/py_smoke` 样例包挂 `workflow_dispatch` 冒烟载体）。
 - **README 双版本与本地 AGENTS.md 制度**：根 `README.md` 对外（§8），`local/README.internal.md` 对内且不入库；根 `AGENTS.md` 单一本地文件（不入库、≤300 行，§7），公开契约入口是 `docs/agent-contract.md`。与账号同名的 profile 仓另按 §8.2 的简历式精简模板执行（一屏、代表项目恰好 2 个 pinned 仓库、不强制展示图与完整双语镜像）。
@@ -51,7 +51,7 @@
 
 <img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20261229-r4.svg" alt="86 仓治理分档矩阵：lifecycle × delivery" width="880">
 
-lifecycle（active 45 / maintenance 22 / archived 19）决定变更许可与审计频率；delivery（policy 1 / release 12 / library 1 / service 11 / tool 33 / content 17 / backup 11）决定适用条款。逐仓定位以 `governance/desired-state.json` 为唯一事实来源。
+lifecycle（active 39 / maintenance 22 / archived 25）决定变更许可与审计频率；delivery（policy 1 / release 12 / library 1 / service 11 / tool 33 / content 17 / backup 11）决定适用条款。逐仓定位以 `governance/desired-state.json` 为唯一事实来源。
 
 ### 快速开始（使用与校验）
 
@@ -180,7 +180,7 @@ This repository hosts no project code. The account is a personal account, so `pr
 ### Key Features
 
 - **Single source of truth**: policy text lives only in `governance/`; other repos reference, never copy. Applicable clauses are derived from the `lifecycle × delivery` model in `desired-state.json` (§15, two-axis profiling, ADR-0006).
-- **Declarative tiering of 86 repos**: 75 ledger-registered repos (18 exception names + 57 Train Case, §4) plus 11 key/asset backup repos (§3 only); `audit-drift.py` reconciles desired state against the live GitHub platform weekly (plus manual dispatch and PRs touching the manifest) — Actions' default token marks the 42 private repos `UNVERIFIABLE`; run locally with owner credentials for full coverage, or configure the read-only `GOVERNANCE_READ_PAT` secret so the weekly audit covers all 86 repos remotely (§20.4).
+- **Declarative tiering of 86 repos**: 75 ledger-registered repos (18 exception names + 57 Train Case, §4) plus 11 key/asset backup repos (§3 only); `audit-drift.py` reconciles desired state against the live GitHub platform weekly (plus manual dispatch and PRs touching the manifest) — Actions' default token marks the 36 private repos `UNVERIFIABLE`; run locally with owner credentials for full coverage, or configure the read-only `GOVERNANCE_READ_PAT` secret so the weekly audit covers all 86 repos remotely (§20.4).
 - **CI gates + weekly audits**: this repo's `ci.yml` runs six standing jobs (workflow lint / DCO sign-off / self-purify smoke / §4 registry + desired-state consistency (public subset) / gate + ledger negative tests / §10 release-standard audit) plus one manual-dispatch smoke job (python-quality baseline on a fixture package), with a separate drift audit and an OSSF Scorecard weekly scan. Per the 2026-10-30 decision codified as §20 / ADR-0010 (remote-first, minimal-local): this public repo runs on free Actions minutes, so `schedule` and `workflow_dispatch` coexist and no recurring work is placed on the local machine.
 - **Family reusable workflows**: `self-purify.yml` has, since 2026-10-24, made "local governance documents must not be git-tracked" a default blocking rule; `python-quality-baseline.yml` unifies coverage and mypy ratchet baselines (piloted in Image-DuoModel, TTS-MultiModel, SeedVR2-Turbo, MiniMax-H3-Lite).
 - **Dual README + local-only `AGENTS.md`**: root `README.md` is the public-facing version (§8); `local/README.internal.md` is maintainer-only and never committed. A single root `AGENTS.md` stays local (≤300 lines, §7); the public entry point is `docs/agent-contract.md`. The account's profile repo follows the one-screen resume template in §8.2 instead (exactly the two pinned repos as featured projects; no mandatory screenshots or full bilingual mirror).
@@ -204,7 +204,7 @@ Per `REPOSITORY_GUIDELINES.md` §17: four pre-work checks before any task (fetch
 
 <img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20261229-r4.svg" alt="86-repo tiering matrix: lifecycle × delivery" width="880">
 
-Lifecycle (active 45 / maintenance 22 / archived 19) decides change permission and audit cadence; delivery (policy 1 / release 12 / library 1 / service 11 / tool 33 / content 17 / backup 11) decides which clauses apply. Per-repo positioning is authoritative only in `governance/desired-state.json`.
+Lifecycle (active 39 / maintenance 22 / archived 25) decides change permission and audit cadence; delivery (policy 1 / release 12 / library 1 / service 11 / tool 33 / content 17 / backup 11) decides which clauses apply. Per-repo positioning is authoritative only in `governance/desired-state.json`.
 
 ### Quick Start (usage & verification)
 
