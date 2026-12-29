@@ -284,9 +284,9 @@ nuonuoPinch
 soda-shop
 zheguang-isle"
 
-  # 待删除仓（2026-12-29，ADR-0031）：whale-index-tmp-20261227；与 desired-state.pending_delete
-  # 及 check-repo-registry.sh 的 PENDING_DELETE 逐名一致。
-  PENDING_DELETE="whale-index-tmp-20261227"
+  # 待删除仓：当前为空（原 whale-index-tmp-20261227 已按 §12 约束 3 删除并同批清空）；
+  # 与 desired-state.pending_delete 及 check-repo-registry.sh 的 PENDING_DELETE 逐名一致。
+  PENDING_DELETE=""
 
   # 多仓模式：只扫含 .git 的一级子目录。跳过项**逐条显式列出**，不静默吞。
   SKIPPED=()

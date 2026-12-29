@@ -117,7 +117,7 @@
     { "name": "soda-shop", "naming_class": "exception", "naming_reason": "抖音兴趣卡工程名（与平台 ID/物料绑定，§1 例外，ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "zheguang-isle", "naming_class": "exception", "naming_reason": "抖音小游戏作品名（与投稿/物料绑定，§1 例外，ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" }
   ],
-  "pending_delete": ["whale-index-tmp-20261227"],
+  "pending_delete": [],
   "exceptions": {
     "rewq": { "rule": "no-private-key-upload", "scope": "ssh-backup/" }
   },

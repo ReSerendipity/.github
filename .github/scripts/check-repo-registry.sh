@@ -79,10 +79,10 @@ ComfyUI_frontend
 Kerosene"
 is_upstream_fork() { printf '%s\n' "$EXCLUDED_UPSTREAM_FORK" | grep -qx "$1"; }
 
-# 待删除仓（2026-12-29，ADR-0031）：whale-index-tmp-20261227 为 whale index.html 临时中转仓，
-# 按 §12 声明待删除、不登记，待 owner 确认删除后同批从三处移除。
+# 待删除仓：当前为空。原 whale-index-tmp-20261227 已按 ADR-0031 / §12 约束 3
+# 在 owner 确认删除远端仓后于 2026-12-29 同批从三处移除。
 # 必须与 desired-state.json 的 pending_delete 完全一致（check-governance-consistency.sh 交叉校验）。
-PENDING_DELETE="whale-index-tmp-20261227"
+PENDING_DELETE=""
 PENDING_N=$(printf '%s\n' "$PENDING_DELETE" | grep -c . || true)
 is_pending() { printf '%s\n' "$PENDING_DELETE" | grep -qx "$1"; }
 

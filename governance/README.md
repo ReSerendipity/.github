@@ -10,7 +10,7 @@
 >
 > **2026-12-29 补登记（AIGC 审查批次）**：新登记 `AI-Girls-Shooter`（private / content / active / `none`，AI娘调试行动 HTML5 Canvas 横版动作射击游戏）；台账 75 → **76 仓**，登记仓 65 → **66**，active 41 → **42**、content 8 → **9**。
 >
-> **2026-12-29 账号级漂移收敛（ADR-0031）**：新增 8 仓（`Fake-AI-Prank`、`Douyin-InterestCard-EmotionSoda`、`TraeXmasTree`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle`），`demo2` 随远程改名归并为 `Whale`；台账 77 → **85 仓**，登记仓 66 → **74**（例外名 18 + Train Case 56），备份仓 11 不变，active 42 → **50**、content 9 → **16**、tool 32 → **33**、私有仓 40 → **47**；3 个上游 fork 按 §十三.2 豁免，`whale-index-tmp-20261227` 列入 `pending_delete`。
+> **2026-12-29 账号级漂移收敛（ADR-0031）**：新增 8 仓（`Fake-AI-Prank`、`Douyin-InterestCard-EmotionSoda`、`TraeXmasTree`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle`），`demo2` 随远程改名归并为 `Whale`；台账 77 → **85 仓**，登记仓 66 → **74**（例外名 18 + Train Case 56），备份仓 11 不变，active 42 → **50**、content 9 → **16**、tool 32 → **33**、私有仓 40 → **47**；3 个上游 fork 按 §十三.2 豁免，`whale-index-tmp-20261227` 列入 `pending_delete` 并于 2026-12-29 owner 确认删仓后按 §12 约束 3 同批清空。
 >
 > **2026-12-29 Fern 密钥备份入账**：新登记 `Fern-KeyBackup`（private / backup / maintenance / `key-only`，§3 加密签名备份仓）；台账 76 → **77 仓**，登记仓 **66** 不变，备份仓 10 → **11**、maintenance 21 → **22**、私有仓 39 → **40**。
 
