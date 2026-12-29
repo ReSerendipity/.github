@@ -44,6 +44,7 @@
 
 | [ADR-0030](ADR-0030-local-dco-commit-msg-hook.md) | DCO 本地 commit-msg 强制钩子：权威模板 + 批量安装器 + 脚手架；§17.2 追加载体说明（不追溯历史、不擅自启用 CI 自动触发） | Accepted |
 | [ADR-0031](ADR-0031-account-drift-convergence.md) | 账号级远端漂移收敛：3 个可核验上游 fork 豁免、8 仓入账（含 `demo2`→`Whale` 归并）、6 个平台作品命名例外、1 个临时仓 `pending_delete` | Accepted |
+| [ADR-0032](ADR-0032-douyin-rename-and-emotionsoda-merge.md) | 抖音四仓改 Train Case（撤销 5 个命名例外）、`soda-shop` 并入 `Douyin-InterestCard-EmotionSoda` 并置 `pending_delete`（85 仓） | Accepted |
 
 ## 与规范的关系
 

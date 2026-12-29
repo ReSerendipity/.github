@@ -79,10 +79,10 @@ ComfyUI_frontend
 Kerosene"
 is_upstream_fork() { printf '%s\n' "$EXCLUDED_UPSTREAM_FORK" | grep -qx "$1"; }
 
-# 待删除仓：当前为空。原 whale-index-tmp-20261227 已按 ADR-0031 / §12 约束 3
-# 在 owner 确认删除远端仓后于 2026-12-29 同批从三处移除。
+# 待删除仓：soda-shop 已以 git subtree 并入 Douyin-InterestCard-EmotionSoda（ADR-0032 / §12），
+# 远端删除需 delete_repo scope 或 owner 网页操作；回读 404 后同批从三处清空。
 # 必须与 desired-state.json 的 pending_delete 完全一致（check-governance-consistency.sh 交叉校验）。
-PENDING_DELETE=""
+PENDING_DELETE="soda-shop"
 PENDING_N=$(printf '%s\n' "$PENDING_DELETE" | grep -c . || true)
 is_pending() { printf '%s\n' "$PENDING_DELETE" | grep -qx "$1"; }
 

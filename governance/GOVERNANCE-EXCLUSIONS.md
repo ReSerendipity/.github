@@ -7,7 +7,7 @@
 > **同步规则（改一处即改五处）**：
 > 1. 规范仓 `REPOSITORY_GUIDELINES.md` 的 §15 与 §4
 > 2. 校验脚本 `check-repo-registry.sh` 的 `EXCLUDED_FROM_REGISTRY`（11 项备份仓）
-> 3. 校验脚本 `check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD`（74 项非 release 仓，86 − 12）
+> 3. 校验脚本 `check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD`（73 项非 release 仓，85 − 12）
 > 4. `governance/README.md` 与根 `README.md` 的索引
 > 5. 本文件
 
@@ -18,7 +18,7 @@
 **本文件自 2026-10-22 起是「治理分档与例外记录」，不再是「整部规范不适用」的白名单。** 现行规则：
 
 1. **`delivery=backup` 的 11 个仓**（密钥 / 资产备份仓）整部规范不适用，只按 §3 的 `<项目名>-KeyBackup` 结构、`SHA256SUMS.txt` 与轮换更新要求管理；不进 §4 台账，不参与 §1 命名与 §10 审计。**2026-11-03 补登记**：`KeyBackup-Passwords`（账号级口令保险库，名字不取 `<项目名>-KeyBackup` 形态，命名例外见 ADR-0016；内含明文口令台账，风险口径同下表「口令入库例外」）。现行 11 仓清单以 `desired-state.json` 为准。**2026-12-13 复核**：该仓为 private，GitHub 的 secret scanning / push protection 对私有仓不可用（实测 PATCH 返回 422 `Secret scanning is not available for this repository`），故这一类**只有账号控制**（强密码 + 2FA + 最小 scope 令牌）而无平台层兜底；补偿控制见同条 §3 的「可见性变更二次确认」条款。
-2. **其余 75 个仓**按 §15 的 `delivery × lifecycle` 派生适用条款；`lifecycle` 只决定变更许可与审计频率，不改变条款范围。
+2. **其余 74 个仓**按 §15 的 `delivery × lifecycle` 派生适用条款；`lifecycle` 只决定变更许可与审计频率，不改变条款范围。
 3. **命名例外**（品牌 / 系统保留名 / 上游生态名 / 已登记债务）见 §4「例外名」表；新增例外须先落 ADR。
 4. **`rewq` 的硬约束收窄**：`.gitignore` 必须排除 `ssh-backup/`、`.ssh/` 与 `*.pem` / `*.key` 等私钥；正常提交与推送不受限制（§15.5）。
 
@@ -42,26 +42,26 @@
 
 | 脚本 | 清单名 | 项数 | 覆盖维度 |
 |---|---|---|---|
-| `check-repo-registry.sh` | `EXCLUDED_FROM_REGISTRY` | **11** | 差集 B/C 只看备份仓与 3 个上游 fork；其余 75 仓全部参与 §1 命名校验 |
-| `check-release-standard.sh` | `EXCLUDED_FROM_RELEASE_STANDARD` | **74** | §10 收敛审计只覆盖 12 个 `release` 仓（86 − 12 = 74） |
+| `check-repo-registry.sh` | `EXCLUDED_FROM_REGISTRY` | **11** | 差集 B/C 只看备份仓与 3 个上游 fork；其余 74 仓全部参与 §1 命名校验 |
+| `check-release-standard.sh` | `EXCLUDED_FROM_RELEASE_STANDARD` | **73** | §10 收敛审计只覆盖 12 个 `release` 仓（85 − 12 = 73） |
 
 > 如某备份仓**转为公开**，仍需保留在 `EXCLUDED_FROM_REGISTRY`（否则差集 B/C 报红）——脚本注释已写明。
 
 ---
 
-## 四、账号仓总览（2026-12-29 复核，共 86 个）
+## 四、账号仓总览（2026-12-29 复核，共 85 个）
 
 | 分组 | 数量 | 说明 |
 |---|---|---|
-| **§4 登记（含规范仓）** | 75 | 按 §15 派生适用条款；命名例外见 §4 |
+| **§4 登记（含规范仓）** | 74 | 按 §15 派生适用条款；命名例外见 §4 |
 | **备份仓** | 11 | `delivery=backup`，只按 §3 管理，不进 §4 |
-| 合计 | 86 | 台账口径 86 个；2026-12-16 增补批次登记 `SpiritPal-Local`（private / tool / maintenance，SpiritPal 私有资产备份仓），2026-12-29 补登记 `Fern`（public / release / active / github-release / `signing-key`，Android 端侧 AI 工具箱），2026-12-29 AIGC 审查批次补登记 `AI-Girls-Shooter`（private / content / active），2026-12-29 补登记 `Fern-KeyBackup`（private / backup / maintenance，Fern 签名材料加密备份仓，§3 / ADR-0016），2026-12-29 账号级漂移收敛批次登记 `Fake-AI-Prank`、`Whale`（原 `demo2` 改名归并）与 7 个私有项目仓，§12 曾声明 `whale-index-tmp-20261227` 待删除并于 2026-12-29 owner 确认删仓后同批清空，3 个上游 fork 按 §十三.2 豁免；2026-12-29 归档批次补登记 `Tengwangge-Code2Video`（public / content / archived），并将 `Scan-Memories`、`Subject-Courseware-Studio`、`Object-Atlas`、`OrbitCube`、`TraeXmasTree` 转公开并暂时归档；同日第二批将 `Douyin-InterestCard-EmotionSoda`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle` 转公开并暂时归档，**零差额** |
+| 合计 | 85 | 台账口径 85 个；2026-12-16 增补批次登记 `SpiritPal-Local`（private / tool / maintenance，SpiritPal 私有资产备份仓），2026-12-29 补登记 `Fern`（public / release / active / github-release / `signing-key`，Android 端侧 AI 工具箱），2026-12-29 AIGC 审查批次补登记 `AI-Girls-Shooter`（private / content / active），2026-12-29 补登记 `Fern-KeyBackup`（private / backup / maintenance，Fern 签名材料加密备份仓，§3 / ADR-0016），2026-12-29 账号级漂移收敛批次登记 `Fake-AI-Prank`、`Whale`（原 `demo2` 改名归并）与 7 个私有项目仓，§12 曾声明 `whale-index-tmp-20261227` 待删除并于 2026-12-29 owner 确认删仓后同批清空，3 个上游 fork 按 §十三.2 豁免；2026-12-29 归档批次补登记 `Tengwangge-Code2Video`（public / content / archived），并将 `Scan-Memories`、`Subject-Courseware-Studio`、`Object-Atlas`、`OrbitCube`、`TraeXmasTree` 转公开并暂时归档；同日第二批将 `Douyin-InterestCard-EmotionSoda`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle` 转公开并暂时归档；同日命名规范化与工程整合批次将 `soda-shop` 并入 `Douyin-InterestCard-EmotionSoda`（列入 `pending_delete`），并将 `Zheguang-Isle`、`Daily-Fortune-Kit`、`Nuonuo-Pinch`、`Emotion-Special-Benchmark` 登记为 Train Case（撤销对应命名例外），台账 86 → 85 仓，**零差额** |
 
 > **2026-11-07 删除留痕**：`Offer-Landing-Kit`（public / service / archived）与 `Unity`（private / tool / maintenance）在 owner 凭据下 `GET /repos/ReSerendipity/<name>` 均返回 404（无改名跳转），判定为远程已不存在，从 `desired-state.json` 与 §4 台账移除；若后续确认是改名或转移，按 §6 改名流程重新入账。
 
 ### §4 台账现状（2026-12-29 复核）
 
-- 台账登记 **75 条**（例外名 18 + Train Case 57），覆盖全部非 `backup` 仓。
+- 台账登记 **74 条**（例外名 13 + Train Case 61），覆盖全部非 `backup` 仓。
 - 台账之外的备份仓 **11 个**，全部在 `EXCLUDED_FROM_REGISTRY` 显式声明。
 - 合并前 `check-repo-registry.sh` 与 `check-governance-consistency.sh` 必须 `rc=0`。
 
@@ -80,7 +80,7 @@
 |---|---|---|
 | `ci.yml` 六个常驻 CI 作业（`Workflow lint` / `DCO sign-off` / `self-purify（阻断）` / `Repository registry`（含 `check-governance-consistency.sh --public-only`）/ `Governance gates negative tests` / `Release standard audit`）+ 一个手动冒烟作业（`python-quality-smoke`） | §1 / §2 / §4 / §7-§8 / 提交签名 / §15 期望状态一致性（公开子集）/ §10 周检审计 / 质量底线自测 | 硬门禁 + 周检（2026-10-30 定稿：远程优先、本地最少化，schedule 与手动并存） |
 | `.github/scripts/check-repo-registry.sh` | §4 台账 + §1 命名 + 台账豁免声明（11 项） | CI + 周检 |
-| `.github/scripts/check-release-standard.sh` | §10 收敛核验（豁免 74 项） | 周检审计（2026-10-19 挂入 `ci.yml` schedule，2026-10-30 起另可 `workflow_dispatch` 手动派发） |
+| `.github/scripts/check-release-standard.sh` | §10 收敛核验（豁免 73 项） | 周检审计（2026-10-19 挂入 `ci.yml` schedule，2026-10-30 起另可 `workflow_dispatch` 手动派发） |
 | `.github/workflows/python-quality-baseline.yml`（经 `ci.yml` 的 `python-quality-smoke` 作业） | 家族质量底线（覆盖率 + mypy ratchet）自测载体：fixtures/py_smoke 样例包 | 手动派发（2026-10-30 起，§20/ADR-0010；改动本基线合并前须跑绿） |
 | `.github/scripts/check-agents-md-size.sh` | §7 的 300 行上限（仅公开仓） | 本地命令 |
 | `governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md` | §10 下发模板 | 模板 |
@@ -300,5 +300,5 @@
 | `ComfyUI_frontend` | `Comfy-Org/ComfyUI_frontend` | 不登记；`EXCLUDED_UPSTREAM_FORK` 显式豁免（含下划线命名，§1 不适用外部 fork） |
 | `Kerosene` | `ACDevkit/Kerosene` | 不登记；`EXCLUDED_UPSTREAM_FORK` 显式豁免 |
 
-**约束**：本清单与 13.1 的 1 个不可核验 fork、`EXCLUDED_FROM_REGISTRY` 的 11 个备份仓分离计数；不得把本类仓计入 §四 的 86 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
+**约束**：本清单与 13.1 的 1 个不可核验 fork、`EXCLUDED_FROM_REGISTRY` 的 11 个备份仓分离计数；不得把本类仓计入 §四 的 85 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
 

@@ -27,7 +27,7 @@
 
 ### 1.4 命名台账与本地一致性（原 §4、§6）
 
-- 现网命名台账以 **§4 表**为唯一数据源（75 行：18 个例外名 + 57 个 Train Case）；新增 / 改名先改 §4，再改远程。
+- 现网命名台账以 **§4 表**为唯一数据源（74 行：13 个例外名 + 61 个 Train Case）；新增 / 改名先改 §4，再改远程。
 - 本地克隆目录名必须与远程逐字符一致；远程重命名三步见 **§6**。
 - 命名例外须先落 ADR，再改 §4；§4 表由 `check-repo-registry.sh` 对账。
 - 本节是 §4 与 §6 的归口；两节保留原编号，分别作为数据附表与执行细则。
@@ -69,9 +69,9 @@
 - 双保险：远程私有仓 + 本地加密副本。
 - 参考实现：`DraftPeek-KeyBackup`（该模式的原型）。
 
-## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-29 更新，75 行）
+## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-29 更新，74 行）
 
-### 例外名（品牌 / 系统保留名 / 已登记命名债务，18 个）
+### 例外名（品牌 / 系统保留名 / 已登记命名债务，13 个）
 
 > **何为例外名**：已对外使用、改名代价高于规范收益的名字（外链、徽章、搜索结果、用户记忆都会断）。
 > `.github` 属 GitHub **系统保留名**；`Code-Time-Machine-1024` 是**已登记债务**，
@@ -92,13 +92,8 @@
 | Eirlys | private | tool | 品牌名（单词无分隔，§1 例外）；原名 whalemate，2026-12 远程改名 |
 | Whale | private | content | 品牌名（单词无分隔，§1 例外）；原名 demo2，2026-12 远程改名（ADR-0031） |
 | TraeXmasTree | public | content | 品牌连写（TRAe 圣诞活动作品名，§1 例外，ADR-0031） |
-| dailyFortuneKit | public | content | 抖音互动空间作品名（与投稿/物料绑定，§1 例外，ADR-0031） |
-| emotionSpecialBenchmark | public | content | 抖音竞品实测作品名（与投稿/物料绑定，§1 例外，ADR-0031） |
-| nuonuoPinch | public | content | 抖音互动空间作品名（与投稿/物料绑定，§1 例外，ADR-0031） |
-| soda-shop | public | content | 抖音兴趣卡工程名（与平台 ID/物料绑定，§1 例外，ADR-0031） |
-| zheguang-isle | public | content | 抖音小游戏作品名（与投稿/物料绑定，§1 例外，ADR-0031） |
 
-### Train Case（57 个）
+### Train Case（61 个）
 
 | 仓库 | 可见性 | delivery |
 |---|---|---|
@@ -159,8 +154,12 @@
 | Fake-AI-Prank | public | tool |
 | Douyin-InterestCard-EmotionSoda | public | content |
 | Tengwangge-Code2Video | public | content |
+| Daily-Fortune-Kit | public | content |
+| Emotion-Special-Benchmark | public | content |
+| Nuonuo-Pinch | public | content |
+| Zheguang-Isle | public | content |
 
-> 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、Whale、Eirlys、TraeXmasTree、dailyFortuneKit、emotionSpecialBenchmark、nuonuoPinch、soda-shop、zheguang-isle
+> 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、Whale、Eirlys、TraeXmasTree
 
 > **变更留痕（2026-12-14 迁移）**：2026-10-13～2026-12-13 的逐条登账 / 改名 / 移出台账 / 豁免轮次叙事已迁出本节，原文见 [`_archive/change-notes/2026-12-section4-naming-changes.md`](../_archive/change-notes/2026-12-section4-naming-changes.md)。本节只保留现行表格、命名豁免声明与生成面（`regen-inventory.py`）。历史取数口径（`/users/<owner>/repos` 只返回公开仓）与各轮豁免语义随原文归档；现行豁免语义以 `GOVERNANCE-EXCLUSIONS.md` 为准。
 
@@ -816,11 +815,11 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
   排除 `ssh-backup/` 与私钥，不限制正常提交。
 - 命名例外（品牌 / 系统保留名 / 已登记债务）见 §4；任何新增例外须先落 ADR，再改 §4。
 
-### 15.6 86 仓定位
+### 15.6 85 仓定位
 
 完整定位（含 visibility、distribution、risk、backup）以 `governance/desired-state.json`
-为唯一事实来源；§4 的 75 行是其中**非备份仓**的命名台账，11 个 `backup` 仓不登记。
-已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 86 仓、
+为唯一事实来源；§4 的 74 行是其中**非备份仓**的命名台账，11 个 `backup` 仓不登记。
+已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 85 仓、
 不计未登记漂移、不参与 §1 命名校验与发布审计，台账口径见 `GOVERNANCE-EXCLUSIONS.md` §十二，机制见 ADR-0024。
 当前 `pending_delete` 为空；原 `whalemate` 已于 2026-12-02 保留并补登记（ADR-0025），2026-12 远程改名为 `Eirlys` 后仍按同一仓登记。
 修改定位须同时改文档与 JSON，`check-governance-consistency.sh` 会校验计数一致。

@@ -278,16 +278,15 @@ Eirlys
 Fake-AI-Prank
 Douyin-InterestCard-EmotionSoda
 TraeXmasTree
-dailyFortuneKit
-emotionSpecialBenchmark
-nuonuoPinch
-soda-shop
-zheguang-isle
+Daily-Fortune-Kit
+Emotion-Special-Benchmark
+Nuonuo-Pinch
+Zheguang-Isle
 Tengwangge-Code2Video"
 
-  # 待删除仓：当前为空（原 whale-index-tmp-20261227 已按 §12 约束 3 删除并同批清空）；
+  # 待删除仓：soda-shop 已并入 Douyin-InterestCard-EmotionSoda（ADR-0032），删除回读 404 后同批清空；
   # 与 desired-state.pending_delete 及 check-repo-registry.sh 的 PENDING_DELETE 逐名一致。
-  PENDING_DELETE=""
+  PENDING_DELETE="soda-shop"
 
   # 多仓模式：只扫含 .git 的一级子目录。跳过项**逐条显式列出**，不静默吞。
   SKIPPED=()
