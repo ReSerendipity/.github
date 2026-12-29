@@ -39,6 +39,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -46,6 +47,18 @@ from concurrent.futures import ThreadPoolExecutor
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 DESIRED_PATH = os.path.join(ROOT, "governance", "desired-state.json")
+REGISTRY_SCRIPT = os.path.join(SCRIPT_DIR, "check-repo-registry.sh")
+
+
+def upstream_fork_names():
+    """沿用 check-repo-registry.sh 的 EXCLUDED_UPSTREAM_FORK（ADR-0031），不另立第四份清单。"""
+    try:
+        with open(REGISTRY_SCRIPT, encoding="utf-8") as handle:
+            text = handle.read()
+    except OSError:
+        return set()
+    m = re.search(r'^EXCLUDED_UPSTREAM_FORK="([^"]*)"', text, re.MULTILINE)
+    return set(m.group(1).split()) if m else set()
 
 BASE_FILES = ("README.md",)
 RELEASE_FILES = ("CHANGELOG.md", "docs/release-governance.md")
@@ -539,6 +552,7 @@ def main(argv):
 
     unregistered = []
     pending_names = set(desired.get("pending_delete") or [])
+    upstream_forks = upstream_fork_names()
     remote_counts = None
     remote_rows = []
     filtered = bool(only or deliveries or lifecycles)
@@ -562,7 +576,7 @@ def main(argv):
         }
         for row in remote_rows:
             remote_name = row.get("name")
-            if not remote_name or remote_name in known_all or remote_name in pending_names:
+            if not remote_name or remote_name in known_all or remote_name in pending_names or remote_name in upstream_forks:
                 continue
             same = id_to_result.get(row.get("id")) if row.get("id") else None
             if same is not None:

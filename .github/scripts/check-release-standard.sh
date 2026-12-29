@@ -273,12 +273,20 @@ Layered-Compact
 Matting-Flash
 Subtitle-Flash
 TripoSR-Lite
-demo2
-Eirlys"
+Whale
+Eirlys
+Fake-AI-Prank
+Douyin-InterestCard-EmotionSoda
+TraeXmasTree
+dailyFortuneKit
+emotionSpecialBenchmark
+nuonuoPinch
+soda-shop
+zheguang-isle"
 
-  # 待删除仓：2026-11-21 起曾以 whalemate 单仓启用；2026-12-02 owner 决定保留并补登记，
-  # 2026-12 远程改名为 Eirlys；当前为空。保留变量是为了让 check-governance-consistency.sh 的交叉校验继续可跑。
-  PENDING_DELETE=""
+  # 待删除仓（2026-12-29，ADR-0031）：whale-index-tmp-20261227；与 desired-state.pending_delete
+  # 及 check-repo-registry.sh 的 PENDING_DELETE 逐名一致。
+  PENDING_DELETE="whale-index-tmp-20261227"
 
   # 多仓模式：只扫含 .git 的一级子目录。跳过项**逐条显式列出**，不静默吞。
   SKIPPED=()

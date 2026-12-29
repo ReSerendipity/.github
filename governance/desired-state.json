@@ -104,12 +104,20 @@
     { "name": "Layered-Compact", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "IDPhoto-Mini", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "DocScan-Swift", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
-    { "name": "demo2", "naming_class": "exception", "naming_reason": "全小写占位名（§1）；2026-12-02 补登记", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "Whale", "naming_class": "exception", "naming_reason": "品牌名（单词无分隔，§1 例外）；原名 demo2，2026-12 远程改名（ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Eirlys", "naming_class": "exception", "naming_reason": "品牌名（单词无分隔，§1 例外）；原名 whalemate，2026-12 远程改名", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "AI-Girls-Assets", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
-    { "name": "AI-Girls-Shooter", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" }
+    { "name": "AI-Girls-Shooter", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "Fake-AI-Prank", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "Douyin-InterestCard-EmotionSoda", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "TraeXmasTree", "naming_class": "exception", "naming_reason": "品牌连写（TRAe 圣诞活动作品名，§1 例外，ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "dailyFortuneKit", "naming_class": "exception", "naming_reason": "抖音互动空间作品名（与投稿/物料绑定，§1 例外，ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "emotionSpecialBenchmark", "naming_class": "exception", "naming_reason": "抖音竞品实测作品名（与投稿/物料绑定，§1 例外，ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "nuonuoPinch", "naming_class": "exception", "naming_reason": "抖音互动空间作品名（与投稿/物料绑定，§1 例外，ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "soda-shop", "naming_class": "exception", "naming_reason": "抖音兴趣卡工程名（与平台 ID/物料绑定，§1 例外，ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "zheguang-isle", "naming_class": "exception", "naming_reason": "抖音小游戏作品名（与投稿/物料绑定，§1 例外，ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" }
   ],
-  "pending_delete": [],
+  "pending_delete": ["whale-index-tmp-20261227"],
   "exceptions": {
     "rewq": { "rule": "no-private-key-upload", "scope": "ssh-backup/" }
   },

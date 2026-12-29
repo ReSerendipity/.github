@@ -191,6 +191,7 @@ extract_array() {
 extract_array "$REGISTRY_SCRIPT" "EXCLUDED_FROM_REGISTRY" | grep -v '^$' | sort > "$TMP_DIR/registry.names"
 extract_array "$RELEASE_SCRIPT" "EXCLUDED_FROM_RELEASE_STANDARD" | grep -v '^$' | sort > "$TMP_DIR/release.names"
 extract_array "$REGISTRY_SCRIPT" "PENDING_DELETE" | grep -v '^$' | sort > "$TMP_DIR/pending.registry.names"
+extract_array "$REGISTRY_SCRIPT" "EXCLUDED_UPSTREAM_FORK" | grep -v '^$' | sort > "$TMP_DIR/upstream_fork.names"
 extract_array "$RELEASE_SCRIPT" "PENDING_DELETE" | grep -v '^$' | sort > "$TMP_DIR/pending.release.names"
 
 REGISTRY_N=$(grep -c . "$TMP_DIR/registry.names" || true)
@@ -222,9 +223,13 @@ else
 fi
 MISSING_ON_REMOTE=$(comm -23 "$COMPARE_DESIRED" "$TMP_DIR/remote.names")
 UNLISTED=$(comm -13 "$COMPARE_DESIRED" "$TMP_DIR/remote.names")
-# 待删除仓（desired-state.pending_delete）远端可能仍存在，属已知未登记，不计入漂移。
+# 待删除仓（desired-state.pending_delete）与可核验上游 fork（ADR-0031）远端可存在，
+# 属已知非自有/待清理对象，不计入漂移。
 if [ -n "$UNLISTED" ] && [ "${PEND_N:-0}" -gt 0 ]; then
   UNLISTED=$(printf '%s\n' "$UNLISTED" | grep -v '^$' | comm -23 - "$TMP_DIR/pending.names" || true)
+fi
+if [ -n "$UNLISTED" ] && [ -s "$TMP_DIR/upstream_fork.names" ]; then
+  UNLISTED=$(printf '%s\n' "$UNLISTED" | grep -v '^$' | comm -23 - "$TMP_DIR/upstream_fork.names" || true)
 fi
 if [ -n "$MISSING_ON_REMOTE" ]; then
   GAPS="${GAPS}desired-state 有、远程无：\n$(echo "$MISSING_ON_REMOTE" | sed 's/^/  - /')\n"

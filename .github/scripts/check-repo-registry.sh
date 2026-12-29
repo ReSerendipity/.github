@@ -71,10 +71,18 @@ is_excluded() { printf '%s\n' "$EXCLUDED_FROM_REGISTRY" | grep -qx "$1"; }
 EXCLUDED_UNVERIFIABLE_REMOTE="VIctory-NVIDIA"
 is_unverifiable() { printf '%s\n' "$EXCLUDED_UNVERIFIABLE_REMOTE" | grep -qx "$1"; }
 
-# 待删除仓：2026-11-21 起曾以 whalemate 单仓启用；2026-12-02 owner 决定保留并补登记，
-# 当前为空。保留变量是为了让 check-governance-consistency.sh 的交叉校验继续可跑。
+# 可核验上游 fork 豁免（2026-12-29，ADR-0031）：ComfyUI / ComfyUI_frontend 来自 Comfy-Org，
+# Kerosene 来自 ACDevkit；三者 API 可正常核验，但不是账号自有治理对象，
+# 不进 §4 / desired-state，不参与差集 B/C。与 11 个备份仓、VIctory-NVIDIA 分离计数。
+EXCLUDED_UPSTREAM_FORK="ComfyUI
+ComfyUI_frontend
+Kerosene"
+is_upstream_fork() { printf '%s\n' "$EXCLUDED_UPSTREAM_FORK" | grep -qx "$1"; }
+
+# 待删除仓（2026-12-29，ADR-0031）：whale-index-tmp-20261227 为 whale index.html 临时中转仓，
+# 按 §12 声明待删除、不登记，待 owner 确认删除后同批从三处移除。
 # 必须与 desired-state.json 的 pending_delete 完全一致（check-governance-consistency.sh 交叉校验）。
-PENDING_DELETE=""
+PENDING_DELETE="whale-index-tmp-20261227"
 PENDING_N=$(printf '%s\n' "$PENDING_DELETE" | grep -c . || true)
 is_pending() { printf '%s\n' "$PENDING_DELETE" | grep -qx "$1"; }
 
@@ -129,6 +137,7 @@ while IFS= read -r n; do
   [ -n "$n" ] || continue
   is_excluded "$n" && continue
   is_unverifiable "$n" && continue
+  is_upstream_fork "$n" && continue
   is_pending "$n" && continue
   echo "$REGISTRY_NAMES" | grep -qx "$n" || UNLISTED="${UNLISTED}  - $n\n"
 done <<EOF
@@ -149,6 +158,7 @@ while IFS= read -r n; do
   esac
   if is_excluded "$n"; then continue; fi
   if is_unverifiable "$n"; then continue; fi
+  if is_upstream_fork "$n"; then continue; fi
   if is_pending "$n"; then continue; fi
   if echo "$EXEMPT_NAMES" | grep -qx "$n"; then continue; fi
   if [ -n "$DOC_EXEMPT" ] && echo "$DOC_EXEMPT" | grep -qx "$n"; then continue; fi
@@ -175,7 +185,7 @@ echo "  远程取到 $REMOTE_N 个仓（其中公开 $(echo "$REMOTE_PUBLIC" | g
 echo "  口径说明：users/<owner>/repos 只返回公开仓，表内标为 private 的行无法被该端点证实，故不参与差集 A。"
   echo "  本脚本对备份仓/非台账副本有显式声明（EXCLUDED_FROM_REGISTRY），后者不参与差集 B/C。"
   echo "  另有 1 个 DMCA 451 fork（VIctory-NVIDIA）按不可核验豁免处理，不登记、不参与差集 B/C；见 GOVERNANCE-EXCLUSIONS.md §十三。"
-  echo "  本脚本只排除 11 个备份仓；§10 审计的 65 项排除（另按 §15.2 跳过归档 release 仓）见 check-release-standard.sh。"
+  echo "  本脚本只排除 11 个备份仓；另有 3 个可核验上游 fork（ADR-0031）与 1 个不可核验 fork 按非自有对象豁免；§10 审计的 73 项排除见 check-release-standard.sh。"
 if [ -n "$DOC_EXEMPT" ]; then
   echo "  命名欠账（§4 已登记、待远程改名授权后消解，本轮不参与差集 C）：$(echo "$DOC_EXEMPT" | tr '\n' ' ')"
 fi

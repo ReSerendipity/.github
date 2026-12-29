@@ -43,6 +43,7 @@
 | [ADR-0029](ADR-0029-section4-narrative-outsourcing.md) | §4 表后 81 行变更叙事（2026-10-13～12-13）逐字迁入 `_archive/change-notes/`，§4 只留指针；不整体拆规范、不迁「已登记命名例外」取数行；如实记录未满 §18.4 的 90 天门槛 | Accepted |
 
 | [ADR-0030](ADR-0030-local-dco-commit-msg-hook.md) | DCO 本地 commit-msg 强制钩子：权威模板 + 批量安装器 + 脚手架；§17.2 追加载体说明（不追溯历史、不擅自启用 CI 自动触发） | Accepted |
+| [ADR-0031](ADR-0031-account-drift-convergence.md) | 账号级远端漂移收敛：3 个可核验上游 fork 豁免、8 仓入账（含 `demo2`→`Whale` 归并）、6 个平台作品命名例外、1 个临时仓 `pending_delete` | Accepted |
 
 ## 与规范的关系
 

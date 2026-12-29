@@ -27,7 +27,7 @@
 
 ### 1.4 命名台账与本地一致性（原 §4、§6）
 
-- 现网命名台账以 **§4 表**为唯一数据源（66 行：12 个例外名 + 54 个 Train Case）；新增 / 改名先改 §4，再改远程。
+- 现网命名台账以 **§4 表**为唯一数据源（74 行：18 个例外名 + 56 个 Train Case）；新增 / 改名先改 §4，再改远程。
 - 本地克隆目录名必须与远程逐字符一致；远程重命名三步见 **§6**。
 - 命名例外须先落 ADR，再改 §4；§4 表由 `check-repo-registry.sh` 对账。
 - 本节是 §4 与 §6 的归口；两节保留原编号，分别作为数据附表与执行细则。
@@ -69,9 +69,9 @@
 - 双保险：远程私有仓 + 本地加密副本。
 - 参考实现：`DraftPeek-KeyBackup`（该模式的原型）。
 
-## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-29 更新，66 行）
+## 4. 现网仓库命名对照（§1.4 数据附表，2026-12-29 更新，74 行）
 
-### 例外名（品牌 / 系统保留名 / 已登记命名债务，12 个）
+### 例外名（品牌 / 系统保留名 / 已登记命名债务，18 个）
 
 > **何为例外名**：已对外使用、改名代价高于规范收益的名字（外链、徽章、搜索结果、用户记忆都会断）。
 > `.github` 属 GitHub **系统保留名**；`Code-Time-Machine-1024` 是**已登记债务**，
@@ -89,10 +89,16 @@
 | rewq | private | service | 历史品牌名；按 §15.5 `credentials` 管理 |
 | .github | public | policy | 系统保留名（§1） |
 | Code-Time-Machine-1024 | public | service | `1024` 为活动品牌，长期登记 |
-| demo2 | private | content | 全小写占位名（§1）；2026-12-02 补登记 |
 | Eirlys | private | tool | 品牌名（单词无分隔，§1 例外）；原名 whalemate，2026-12 远程改名 |
+| Whale | private | content | 品牌名（单词无分隔，§1 例外）；原名 demo2，2026-12 远程改名（ADR-0031） |
+| TraeXmasTree | private | content | 品牌连写（TRAe 圣诞活动作品名，§1 例外，ADR-0031） |
+| dailyFortuneKit | private | content | 抖音互动空间作品名（与投稿/物料绑定，§1 例外，ADR-0031） |
+| emotionSpecialBenchmark | private | content | 抖音竞品实测作品名（与投稿/物料绑定，§1 例外，ADR-0031） |
+| nuonuoPinch | private | content | 抖音互动空间作品名（与投稿/物料绑定，§1 例外，ADR-0031） |
+| soda-shop | private | content | 抖音兴趣卡工程名（与平台 ID/物料绑定，§1 例外，ADR-0031） |
+| zheguang-isle | private | content | 抖音小游戏作品名（与投稿/物料绑定，§1 例外，ADR-0031） |
 
-### Train Case（54 个）
+### Train Case（56 个）
 
 | 仓库 | 可见性 | delivery |
 |---|---|---|
@@ -150,8 +156,10 @@
 | Website-Zenless-Zone-Zero | private | service |
 | SpiritPal-Local | private | tool |
 | AI-Girls-Shooter | private | content |
+| Fake-AI-Prank | public | tool |
+| Douyin-InterestCard-EmotionSoda | private | content |
 
-> 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、demo2、Eirlys
+> 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、Whale、Eirlys、TraeXmasTree、dailyFortuneKit、emotionSpecialBenchmark、nuonuoPinch、soda-shop、zheguang-isle
 
 > **变更留痕（2026-12-14 迁移）**：2026-10-13～2026-12-13 的逐条登账 / 改名 / 移出台账 / 豁免轮次叙事已迁出本节，原文见 [`_archive/change-notes/2026-12-section4-naming-changes.md`](../_archive/change-notes/2026-12-section4-naming-changes.md)。本节只保留现行表格、命名豁免声明与生成面（`regen-inventory.py`）。历史取数口径（`/users/<owner>/repos` 只返回公开仓）与各轮豁免语义随原文归档；现行豁免语义以 `GOVERNANCE-EXCLUSIONS.md` 为准。
 
@@ -807,11 +815,11 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
   排除 `ssh-backup/` 与私钥，不限制正常提交。
 - 命名例外（品牌 / 系统保留名 / 已登记债务）见 §4；任何新增例外须先落 ADR，再改 §4。
 
-### 15.6 77 仓定位
+### 15.6 85 仓定位
 
 完整定位（含 visibility、distribution、risk、backup）以 `governance/desired-state.json`
-为唯一事实来源；§4 的 66 行是其中**非备份仓**的命名台账，11 个 `backup` 仓不登记。
-已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 77 仓、
+为唯一事实来源；§4 的 74 行是其中**非备份仓**的命名台账，11 个 `backup` 仓不登记。
+已裁决**不登记、待删除**的远端仓以 JSON 顶层 `pending_delete` 声明：不计入 85 仓、
 不计未登记漂移、不参与 §1 命名校验与发布审计，台账口径见 `GOVERNANCE-EXCLUSIONS.md` §十二，机制见 ADR-0024。
 当前 `pending_delete` 为空；原 `whalemate` 已于 2026-12-02 保留并补登记（ADR-0025），2026-12 远程改名为 `Eirlys` 后仍按同一仓登记。
 修改定位须同时改文档与 JSON，`check-governance-consistency.sh` 会校验计数一致。
@@ -1063,7 +1071,7 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 1. **远端载体优先**：每条可执行检查必须有远端载体——PR / 推送门禁、`schedule`（公开仓走免费分钟数）、或 `workflow_dispatch` 手动，三者按 §15.2 频度择一或并存。**本地机器不得承载任何定时任务**。
 2. **天然本地载体**（允许、且只能留在本地）：`.githooks/pre-push`（私有仓无服务器侧保护的替代控制，ADR-0004）、`check-agents-md-size.sh`（AGENTS.md 不入库，CI 不可见）、`scaffold-repo.sh`（建仓动作），以及第 4 条补齐前的私有仓完整核对。
 3. **口径一致**：远端与本地跑同一脚本、同一退出码纪律（0=clean；1=gap/drift/FAIL；2=无法判定时失败关闭），不得出现「同一承诺两种判定」。
-4. **私有仓远端盲区（可选补齐）**：Actions 默认令牌对 40 个私有仓记 `UNVERIFIABLE`（§15.2）；可配置只读 fine-grained PAT 到本仓 Secret `GOVERNANCE_READ_PAT`（权限取最小：Contents / Metadata / Administration 只读，设到期日）。`drift-audit.yml` 在 **schedule / workflow_dispatch** 使用它，**PR 触发表达式层固定回退默认令牌**——Secret 不进任何 PR 运行上下文。配置后周检即远程覆盖 72 仓，无需 owner 本机凭据；同时按「远程可见而 desired-state 无」判 DRIFT，自动发现未登记仓（公开仓无需 PAT，私有仓需 PAT）。
+4. **私有仓远端盲区（可选补齐）**：Actions 默认令牌对 47 个私有仓记 `UNVERIFIABLE`（§15.2）；可配置只读 fine-grained PAT 到本仓 Secret `GOVERNANCE_READ_PAT`（权限取最小：Contents / Metadata / Administration 只读，设到期日）。`drift-audit.yml` 在 **schedule / workflow_dispatch** 使用它，**PR 触发表达式层固定回退默认令牌**——Secret 不进任何 PR 运行上下文。配置后周检即远程覆盖 85 仓，无需 owner 本机凭据；同时按「远程可见而 desired-state 无」判 DRIFT，自动发现未登记仓（公开仓无需 PAT，私有仓需 PAT）。
 5. **私有仓不加定时作业**：私有仓 Actions 分钟数受账号账单限制（§10.6 实测欠账），不得为其新增 `schedule`。
 
 **代价（如实写明）**：远端载体受 GitHub 可用性影响；`UNVERIFIABLE`/`PARTIAL` 不是通过——未配置 `GOVERNANCE_READ_PAT` 时，私有仓完整核对仍依赖 owner 本地凭据（第 2 条）。
