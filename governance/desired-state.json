@@ -50,6 +50,7 @@
     { "name": "DraftPeek-KeyBackup", "visibility": "private", "delivery": "backup", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "key-only" },
     { "name": "dsh-superagent", "naming_class": "exception", "naming_reason": "上游生态名（与 `deepseek-ai/dsh-superagent-prototype` 对齐，ADR-0017）", "visibility": "public", "delivery": "tool", "distribution": ["npm"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Fern", "visibility": "public", "delivery": "release", "distribution": ["github-release"], "lifecycle": "active", "risk": ["signing-key"], "backup": "github-only" },
+    { "name": "Fern-KeyBackup", "visibility": "private", "delivery": "backup", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "key-only" },
     { "name": "Free-Model-Probe", "visibility": "public", "delivery": "service", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" },
     { "name": "GameShell", "naming_class": "exception", "naming_reason": "品牌连写（§1）；原名 GalgameShell，2026-11-02 远程改名", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Github-Repo-Scan", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
