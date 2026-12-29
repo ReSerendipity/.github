@@ -208,7 +208,7 @@ if [ -n "$ROOT" ]; then
 else
   # 排除清单（2026-10-22 两轴模型）：§10 只覆盖 delivery=release 的 12 个仓，
   # 其中归档仓按 §15.2 跳过常规审计（Android-IconAutoArrange），实扫 11 个；
-  # 其余 65 个仓按 delivery 派生条款，不参与发布规范审计（ADR-0006）。
+  # 其余 74 个仓按 delivery 派生条款，不参与发布规范审计（ADR-0006）。
   # 改清单须五处同步（§15、§4、check-repo-registry.sh、本声明、GOVERNANCE-EXCLUSIONS.md）。
   EXCLUDED_FROM_RELEASE_STANDARD=".github
 Agent-Knowledge
@@ -282,7 +282,8 @@ dailyFortuneKit
 emotionSpecialBenchmark
 nuonuoPinch
 soda-shop
-zheguang-isle"
+zheguang-isle
+Tengwangge-Code2Video"
 
   # 待删除仓：当前为空（原 whale-index-tmp-20261227 已按 §12 约束 3 删除并同批清空）；
   # 与 desired-state.pending_delete 及 check-repo-registry.sh 的 PENDING_DELETE 逐名一致。

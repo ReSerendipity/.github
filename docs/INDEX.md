@@ -99,7 +99,7 @@
 | [`editorconfig.template`](../governance/templates/editorconfig.template) | 通用 `.editorconfig` 模板（LF/CRLF 按扩展名与仓库特例） | 模板 | 2026-11-29 |
 | [`gitignore.template`](../governance/templates/gitignore.template) | 通用 `.gitignore` 模板（Python/Node + 本账号特有排除） | 模板 | 2026-11-29 |
 
-> `governance/desired-state.json` 为**声明式期望状态**（85 仓两轴定位 + 复用工作流调用点，漂移审计数据源），非 Markdown，不在本索引正文；口径说明见 [`governance/README.md`](../governance/README.md)。
+> `governance/desired-state.json` 为**声明式期望状态**（86 仓两轴定位 + 复用工作流调用点，漂移审计数据源），非 Markdown，不在本索引正文；口径说明见 [`governance/README.md`](../governance/README.md)。
 
 ## 四、.github/（平台配置文件）
 
