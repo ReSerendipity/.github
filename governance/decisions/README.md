@@ -42,6 +42,8 @@
 | [ADR-0028](ADR-0028-derive-inventory-from-desired-state.md) | §4 台账改为由 `desired-state.json` 派生（`regen-inventory.py`）：两张表与标题计数生成、`naming_class`/`naming_reason` 进 JSON、`--check` 入 CI 作业并自带正反例；徽章/SVG/ARCHITECTURE 计数不生成，继续由一致性脚本校验 | Accepted |
 | [ADR-0029](ADR-0029-section4-narrative-outsourcing.md) | §4 表后 81 行变更叙事（2026-10-13～12-13）逐字迁入 `_archive/change-notes/`，§4 只留指针；不整体拆规范、不迁「已登记命名例外」取数行；如实记录未满 §18.4 的 90 天门槛 | Accepted |
 
+| [ADR-0030](ADR-0030-local-dco-commit-msg-hook.md) | DCO 本地 commit-msg 强制钩子：权威模板 + 批量安装器 + 脚手架；§17.2 追加载体说明（不追溯历史、不擅自启用 CI 自动触发） | Accepted |
+
 ## 与规范的关系
 
 ADR 记录**为什么这样定**；`REPOSITORY_GUIDELINES.md` 记录**现在要求什么**。两者冲突时以规范为执行口径，但改规范须先有 Accepted 的 ADR。

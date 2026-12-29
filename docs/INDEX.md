@@ -43,7 +43,7 @@
 | [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§21（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述） | 现行 | 2026-12-02 |
 | [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-12-02 |
 
-### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0029，编号不重用）
+### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0030，编号不重用）
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
@@ -77,6 +77,7 @@
 | [`ADR-0027-visibility-change-guard-and-private-scanning-gap.md`](../governance/decisions/ADR-0027-visibility-change-guard-and-private-scanning-gap.md) | 可见性变更二次确认与 24h 复核；drift-audit 日检；私有仓 secret scanning 不可用的补偿控制 | 现行 | 2026-12-13 |
 | [`ADR-0028-derive-inventory-from-desired-state.md`](../governance/decisions/ADR-0028-derive-inventory-from-desired-state.md) | §4 台账由 `desired-state.json` 派生（`regen-inventory.py --check` 入 CI），`naming_class`/`naming_reason` 进 JSON | 现行 | 2026-12-14 |
 | [`ADR-0029-section4-narrative-outsourcing.md`](../governance/decisions/ADR-0029-section4-narrative-outsourcing.md) | §4 表后 81 行变更叙事逐字迁入 `_archive/change-notes/`，§4 只留指针；不整体拆规范 | 现行 | 2026-12-14 |
+| [`ADR-0030-local-dco-commit-msg-hook.md`](../governance/decisions/ADR-0030-local-dco-commit-msg-hook.md) | DCO 本地 `commit-msg` 强制钩子：权威模板、批量安装器与脚手架；§17.2 追加载体说明 | 现行 | 2026-12-29 |
 
 ### 3.3 模板 `templates/`
 
