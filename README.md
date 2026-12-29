@@ -81,6 +81,7 @@ lifecycle（active 41 / maintenance 21 / archived 13）决定变更许可与审�
 - 本仓 CI 运行于 `ubuntu-24.04` runner；工作流与脚本均按 Linux 路径编写。
 - 校验脚本只依赖 Bash / Python 3 标准库 + `gh` CLI；全部只发 GitHub `GET` 请求。
 - 本地 `pre-push` 钩子模板（`.github/scripts/templates/pre-push`）为 POSIX sh 实现，可挂入任意 git 仓库；提供 `SKIP_GOVERNANCE_HOOKS=1` 逃生阀。
+- 本地 `commit-msg` 钩子模板（`.github/scripts/templates/commit-msg`）强制 DCO `Signed-off-by`（跳过自动 merge 提交；`install-dco-hook.sh` 可批量装入既有仓；逃生阀同上）。
 - 文档与脚本统一 LF、UTF-8；中文与英文并存，无 BOM。
 
 ### 使用示例
@@ -232,6 +233,7 @@ Lifecycle (active 41 / maintenance 21 / archived 13) decides change permission a
 - CI runs on `ubuntu-24.04` runners; workflows and scripts follow Linux paths.
 - Gate scripts depend only on Bash / Python 3 stdlib + `gh` CLI and issue GitHub `GET` requests only.
 - The local `pre-push` hook template (`.github/scripts/templates/pre-push`) is a POSIX sh implementation for any git repo, with a `SKIP_GOVERNANCE_HOOKS=1` escape hatch.
+- The local `commit-msg` hook template (`.github/scripts/templates/commit-msg`) enforces DCO `Signed-off-by` locally (auto-generated merge commits excluded; `install-dco-hook.sh` installs it into existing repos; same escape hatch).
 - Documents and scripts use LF, UTF-8, no BOM; Chinese and English coexist.
 
 ### Usage Examples

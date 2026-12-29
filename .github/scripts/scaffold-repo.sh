@@ -19,6 +19,7 @@ AGENTS_TEMPLATE="$REPO_ROOT/governance/templates/AGENTS_TEMPLATE.md"
 GOTCHAS_TEMPLATE="$REPO_ROOT/governance/templates/GOTCHAS_TEMPLATE.md"
 REVISION_LOG_TEMPLATE="$REPO_ROOT/governance/templates/REVISION_LOG_TEMPLATE.md"
 HOOK_TEMPLATE="$SCRIPT_DIR/templates/pre-push"
+DCO_HOOK_TEMPLATE="$SCRIPT_DIR/templates/commit-msg"
 EDITORCONFIG_TEMPLATE="$REPO_ROOT/governance/templates/editorconfig.template"
 CODEOWNERS_TEMPLATE="$REPO_ROOT/governance/templates/CODEOWNERS.template"
 DEPENDABOT_TEMPLATE="$REPO_ROOT/governance/templates/dependabot.template.yml"
@@ -64,6 +65,7 @@ case "$DELIVERY" in release|service|tool|content) ;; *) err "--delivery 只支�
 [ -f "$GOTCHAS_TEMPLATE" ] || { err "找不到 GOTCHAS 模板：$GOTCHAS_TEMPLATE"; exit 2; }
 [ -f "$REVISION_LOG_TEMPLATE" ] || { err "找不到 REVISION_LOG 模板：$REVISION_LOG_TEMPLATE"; exit 2; }
 [ -f "$HOOK_TEMPLATE" ] || { err "找不到 pre-push 模板：$HOOK_TEMPLATE"; exit 2; }
+[ -f "$DCO_HOOK_TEMPLATE" ] || { err "找不到 DCO commit-msg 模板：$DCO_HOOK_TEMPLATE"; exit 2; }
 [ -f "$EDITORCONFIG_TEMPLATE" ] || { err "找不到 editorconfig 模板：$EDITORCONFIG_TEMPLATE"; exit 2; }
 [ -f "$CODEOWNERS_TEMPLATE" ] || { err "找不到 CODEOWNERS 模板：$CODEOWNERS_TEMPLATE"; exit 2; }
 [ -f "$DEPENDABOT_TEMPLATE" ] || { err "找不到 dependabot 模板：$DEPENDABOT_TEMPLATE"; exit 2; }
@@ -127,7 +129,8 @@ mkdir -p local/agents
 [ -f local/agents/GOTCHAS.md ] || cp "$GOTCHAS_TEMPLATE" local/agents/GOTCHAS.md
 [ -f local/agents/REVISION_LOG.md ] || cp "$REVISION_LOG_TEMPLATE" local/agents/REVISION_LOG.md
 cp "$HOOK_TEMPLATE" .githooks/pre-push
-chmod +x .githooks/pre-push 2>/dev/null || true
+cp "$DCO_HOOK_TEMPLATE" .githooks/commit-msg
+chmod +x .githooks/pre-push .githooks/commit-msg 2>/dev/null || true
 git config core.hooksPath .githooks
 
 # §12.5 通用工程件：四件按分档生成，一律取模板正文（去掉模板头注释），不覆盖已有
@@ -169,14 +172,14 @@ if [ "$CREATE_REMOTE" -eq 1 ]; then
   generated_paths=(
     README.md CHANGELOG.md .gitignore
     docs/release-governance.md docs/agent-contract.md
-    .githooks/pre-push .editorconfig .github/CODEOWNERS
+    .githooks/pre-push .githooks/commit-msg .editorconfig .github/CODEOWNERS
     skills/README.md local/agents/GOTCHAS.md local/agents/REVISION_LOG.md
   )
   [ "$VISIBILITY" = "public" ] && generated_paths+=(.github/dependabot.yml SECURITY.md CODE_OF_CONDUCT.md)
   case "$DELIVERY" in release|service|policy) [ "$VISIBILITY" = "public" ] && generated_paths+=(CONTRIBUTING.md) ;; esac
   [ "$ARCHITECTURE" -eq 1 ] && generated_paths+=(ARCHITECTURE.md)
   git add -- "${generated_paths[@]}"
-  git update-index --chmod=+x .githooks/pre-push 2>/dev/null || true
+  git update-index --chmod=+x .githooks/pre-push .githooks/commit-msg 2>/dev/null || true
   git commit -s -m "chore: scaffold $NAME" || { err "初始提交失败（检查 git 身份配置）"; exit 2; }
   gh repo create "$OWNER/$NAME" "--$VISIBILITY" --source . --push --remote origin \
     || { err "gh repo create 失败"; exit 2; }
@@ -187,8 +190,8 @@ cat <<EOF
 脚手架已生成：$TARGET
   README.md / CHANGELOG.md / AGENTS.md / ARCHITECTURE.md / SECURITY.md / CODE_OF_CONDUCT.md / CONTRIBUTING.md
   docs/release-governance.md / docs/agent-contract.md / skills/README.md
-  .editorconfig / .github/CODEOWNERS / .github/dependabot.yml / .gitignore / .githooks/pre-push
-  core.hooksPath=.githooks（删除 main、非快进推送 main 会被本地拦截；逃生阀 SKIP_GOVERNANCE_HOOKS=1）
+  .editorconfig / .github/CODEOWNERS / .github/dependabot.yml / .gitignore / .githooks/pre-push / .githooks/commit-msg
+  core.hooksPath=.githooks（本地拦截：pre-push 保护 main、commit-msg 强制 DCO Signed-off-by；逃生阀 SKIP_GOVERNANCE_HOOKS=1）
 
   §12.5 通用工程件生成口径：
     .editorconfig        无条件

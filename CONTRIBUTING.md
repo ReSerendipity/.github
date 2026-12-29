@@ -44,6 +44,7 @@ git commit -s
   `Repository registry (§4 vs GitHub)` 四项检查通过（其中 registry 作业同时跑 `check-governance-consistency.sh --public-only`
   与 `check-desired-state.py` 离线自检）；但 `enforce_admins` 为关闭状态，即**账号本人仍可直推并绕过这四项**（与 §2「本人可直推」一致）。
 
+本地强制（提交时）：安装 `.github/scripts/templates/commit-msg` 为 `commit-msg` 钩子后，缺 `Signed-off-by` 的提交会被本地直接拒绝；既有仓可用 `bash .github/scripts/install-dco-hook.sh <repo-root>` 安装，新仓由 `scaffold-repo.sh` 自动安装。自动 merge 提交不计入。
 本地自查（推送前）：`bash .github/scripts/check-signoff.sh <base> <head>`，退出码非 0 即有缺签名的提交。
 
 ## 许可

@@ -870,7 +870,7 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 
 - 用 `git add -- <显式路径>`，禁止 `git add -A` / `git add .`；提交前 `git diff --cached` 核对。
 - 按逻辑单元分批：代码、测试、文档、治理台账各自成批；每批可独立回滚、独立说明。
-- 每批一个 Conventional Commits 主题，正文写「为什么」；必须 `git commit -s`，身份用 noreply。
+- 每批一个 Conventional Commits 主题，正文写「为什么」；必须 `git commit -s`，身份用 noreply；本地 `commit-msg` 钩子（`.github/scripts/templates/commit-msg`）拒绝缺 `Signed-off-by` 的提交，逃生阀 `SKIP_GOVERNANCE_HOOKS=1` 仅供授权排障。
 - 不把无关改动混进同一批；不改写已推送的提交；不 force push。
 - 每批提交前跑该批相关的最小检查；全部批次完成后再跑一次全量检查。
 - 推送前确认目标分支与远端一致；按以下策略选择直推或 PR：
