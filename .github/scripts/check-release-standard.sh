@@ -284,13 +284,10 @@ Nuonuo-Pinch
 Zheguang-Isle
 Tengwangge-Code2Video"
 
-  # 待删除仓（ADR-0033 / §12）：Whale 临时部署 / 中转仓 4 个，不登记、不计入 85 仓，删除回读 404 后同批清空；
-  # soda-shop（ADR-0032）远端已删（回读 404），2026-12-30 同批清空。
+  # 待删除仓（ADR-0033 / §12）：当前为空。Whale 4 个临时部署 / 中转仓经 owner 2026-12-30 网页删除
+  # （逐一回读 404），与 soda-shop（ADR-0032）同批按 §12 约束 3 清空。
   # 与 desired-state.pending_delete 及 check-repo-registry.sh 的 PENDING_DELETE 逐名一致。
-  PENDING_DELETE="whale-bgm-tmp-20261229
-whale-deploy-20261230-askfilter
-whale-deploy-tmp-20261229
-whale-deploy-v4-20261229"
+  PENDING_DELETE=""
 
   # 多仓模式：只扫含 .git 的一级子目录。跳过项**逐条显式列出**，不静默吞。
   SKIPPED=()

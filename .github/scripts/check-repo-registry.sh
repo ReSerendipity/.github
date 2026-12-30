@@ -79,14 +79,11 @@ ComfyUI_frontend
 Kerosene"
 is_upstream_fork() { printf '%s\n' "$EXCLUDED_UPSTREAM_FORK" | grep -qx "$1"; }
 
-# 待删除仓（ADR-0033 / §12）：Whale 部署期间创建的一次性 private 部署 / 中转仓 4 个，不登记、
-# 不计入 85 仓；远端删除需 delete_repo scope 或 owner 网页操作，回读 404 后同批从三处清空。
-# soda-shop（ADR-0032）已回读 404 删除，按 §12 约束 3 于 2026-12-30 同批清空。
+# 待删除仓（ADR-0033 / §12）：当前为空。Whale 部署期间创建的 4 个一次性 private 部署 / 中转仓
+# （whale-bgm-tmp-20261229 / whale-deploy-tmp-20261229 / whale-deploy-v4-20261229 / whale-deploy-20261230-askfilter）
+# 经 owner 2026-12-30 网页删除、逐一回读 404 后，与 soda-shop（ADR-0032）同批按 §12 约束 3 从三处清空。
 # 必须与 desired-state.json 的 pending_delete 完全一致（check-governance-consistency.sh 交叉校验）。
-PENDING_DELETE="whale-bgm-tmp-20261229
-whale-deploy-20261230-askfilter
-whale-deploy-tmp-20261229
-whale-deploy-v4-20261229"
+PENDING_DELETE=""
 PENDING_N=$(printf '%s\n' "$PENDING_DELETE" | grep -c . || true)
 is_pending() { printf '%s\n' "$PENDING_DELETE" | grep -qx "$1"; }
 

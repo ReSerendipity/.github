@@ -20,7 +20,7 @@
 >
 > **2026-12-29 命名规范化与工程整合批次**：`soda-shop` 并入 `Douyin-InterestCard-EmotionSoda`（原提交历史保留在 `08-官方工程/`），`soda-shop` 列入 `pending_delete`；`zheguang-isle` → `Zheguang-Isle`、`dailyFortuneKit` → `Daily-Fortune-Kit`、`nuonuoPinch` → `Nuonuo-Pinch`、`emotionSpecialBenchmark` → `Emotion-Special-Benchmark` 改为 Train Case，并撤销 ADR-0031 对应 5 个命名例外；台账 86 → **85 仓**，登记仓 75 → **74**（例外名 18 → **13** + Train Case 57 → **61**），archived 25 → **24**，delivery content 17 → **16**，私有仓维持 **36**；见 ADR-0032。
 >
-> **2026-12-30 审查修复批次（ADR-0033）**：4 个 Whale 临时部署 / 中转私有仓（`whale-bgm-tmp-20261229`、`whale-deploy-tmp-20261229`、`whale-deploy-v4-20261229`、`whale-deploy-20261230-askfilter`）列入 `pending_delete`（不登记、不计入 85 仓）；`soda-shop` 远端已删除（回读 404）同批清空；台账维持 **85 仓**、登记仓 **74**（例外名 13 + Train Case 61）、备份仓 11，lifecycle 与 delivery 计数均不变。
+> **2026-12-30 审查修复批次（ADR-0033）**：4 个 Whale 临时部署 / 中转私有仓（`whale-bgm-tmp-20261229`、`whale-deploy-tmp-20261229`、`whale-deploy-v4-20261229`、`whale-deploy-20261230-askfilter`）列入 `pending_delete`（不登记、不计入 85 仓）；`soda-shop` 远端已删除（回读 404）同批清空；台账维持 **85 仓**、登记仓 **74**（例外名 13 + Train Case 61）、备份仓 11，lifecycle 与 delivery 计数均不变；owner 于 2026-12-30 网页删除这 4 仓（逐一回读 404）后，按 §12 约束 3 同批清空 `pending_delete`（名单归零）。
 
 | 文件 | 作用 | 适用范围 |
 |---|---|---|

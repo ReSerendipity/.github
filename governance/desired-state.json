@@ -117,12 +117,7 @@
     { "name": "Zheguang-Isle", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" },
     { "name": "Tengwangge-Code2Video", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" }
   ],
-  "pending_delete": [
-    "whale-bgm-tmp-20261229",
-    "whale-deploy-20261230-askfilter",
-    "whale-deploy-tmp-20261229",
-    "whale-deploy-v4-20261229"
-  ],
+  "pending_delete": [],
   "exceptions": {
     "rewq": { "rule": "no-private-key-upload", "scope": "ssh-backup/" }
   },
