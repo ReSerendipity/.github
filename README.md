@@ -6,7 +6,7 @@
 ![Last commit](https://img.shields.io/github/last-commit/ReSerendipity/.github)
 ![PRs welcome](https://img.shields.io/badge/PRs%20welcome-brightgreen)
 ![Governance](https://img.shields.io/badge/governance-REPOSITORY_GUIDELINES_%C2%A71%E2%80%93%C2%A721-6e40c9)
-![Governed repos](https://img.shields.io/badge/governed%20repos-74-1a7f37)
+![Governed repos](https://img.shields.io/badge/governed%20repos-85-1a7f37)
 
 [中文](#中文) | [English](#english)
 
@@ -37,7 +37,7 @@
 
 **① 治理架构：政策源 → 执行层 → 85 仓**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20261229-r4.svg" alt="治理架构：政策源 → 执行层 → 85 仓" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20261230-r1.svg" alt="治理架构：政策源 → 执行层 → 85 仓" width="880">
 
 三层关系：`governance/` 是政策单一事实来源；`.github/workflows` 与 `.github/scripts` 是执行层（CI 门禁、周检审计、只读校验脚本、默认健康文件）；账号下 85 个仓库按 `delivery × lifecycle` 派生适用条款，通过一行治理引用与 `docs/agent-contract.md` 接入。右侧虚线回路表示周检漂移审计把平台状态（新建/改名/删除仓库）对账回填政策源。
 
@@ -49,7 +49,7 @@
 
 **③ 85 仓治理分档矩阵：lifecycle × delivery**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20261229-r4.svg" alt="85 仓治理分档矩阵：lifecycle × delivery" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20261230-r1.svg" alt="85 仓治理分档矩阵：lifecycle × delivery" width="880">
 
 lifecycle（active 39 / maintenance 22 / archived 24）决定变更许可与审计频率；delivery（policy 1 / release 12 / library 1 / service 11 / tool 33 / content 16 / backup 11）决定适用条款。逐仓定位以 `governance/desired-state.json` 为唯一事实来源。
 
@@ -117,14 +117,14 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 | `governance/REPOSITORY_GUIDELINES.md` | 仓库治理规范 §1–§21（命名/分支/密钥备份/两轴分档/发布分发/路径/归档/文档健康/依赖升级/CI 远程化/仓库描述等） |
 | `governance/GOVERNANCE-EXCLUSIONS.md` | 治理分档与例外登记（11 备份仓豁免、命名例外等） |
 | `governance/desired-state.json` | 85 仓声明式期望状态；漂移审计与一致性检查的数据源 |
-| `governance/decisions/` | ADR-0001~0031 决策记录 |
+| `governance/decisions/` | ADR-0001~0033 决策记录 |
 | `governance/templates/` | 14 个模板件（含 `agent-contract.md`、`AGENTS_TEMPLATE.md` 等） |
 | `.github/ISSUE_TEMPLATE/` | 通用 Issue 表单（Bug / 功能 / 提问；各仓自带表单优先） |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | 通用 PR 检查清单 |
 
 **查找优先级**：`仓库 .github/` → `仓库根目录` → `仓库 docs/` → 本组织默认。需要项目定制（专属许可、安全设计、模型合规条目）的仓库应自行提供同名文件覆盖默认版本。
 
-**复用工作流**：`.github/workflows/` 中的家族复用工作流由各仓通过 `workflow_call` 接入，调用方应引用已审阅的提交 SHA（如 `desired-state.json` 中登记的 `pinned_ref`），而不是会漂移的 `@main`。`self-purify.yml` 自 2026-10-24 起默认阻断「本地治理文档不得被 git 跟踪」，已登记的例外仓可显式传 `enforce_critical_checks: false`。本仓自身另有六个常驻 CI 作业 + 一个手动冒烟作业（见「核心特性」）；治理漂移审计另由独立工作流承担，其在 Actions 中对私有仓只能记 `UNVERIFIABLE`，完整 76 仓核对需本地 owner 凭据。
+**复用工作流**：`.github/workflows/` 中的家族复用工作流由各仓通过 `workflow_call` 接入，调用方应引用已审阅的提交 SHA（如 `desired-state.json` 中登记的 `pinned_ref`），而不是会漂移的 `@main`。`self-purify.yml` 自 2026-10-24 起默认阻断「本地治理文档不得被 git 跟踪」，已登记的例外仓可显式传 `enforce_critical_checks: false`。本仓自身另有六个常驻 CI 作业 + 一个手动冒烟作业（见「核心特性」）；治理漂移审计另由独立工作流承担：已配置只读 Secret `GOVERNANCE_READ_PAT`（§20.4），周检远程覆盖全部 85 仓；未配置时默认令牌对私有仓只能记 `UNVERIFIABLE`，需本地 owner 凭据补齐。
 
 ### 维护原则
 
@@ -147,7 +147,7 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 - 治理正文：[`governance/REPOSITORY_GUIDELINES.md`](governance/REPOSITORY_GUIDELINES.md)（§1–§21）
 - 分档与例外：[`governance/GOVERNANCE-EXCLUSIONS.md`](governance/GOVERNANCE-EXCLUSIONS.md)
 - 期望状态：[`governance/desired-state.json`](governance/desired-state.json)（85 仓逐仓定位）
-- 决策记录：[`governance/decisions/`](governance/decisions/)（ADR-0001~0031）
+- 决策记录：[`governance/decisions/`](governance/decisions/)（ADR-0001~0033）
 - 治理手册索引：[`governance/README.md`](governance/README.md)
 - Agent 契约：[`docs/agent-contract.md`](docs/agent-contract.md)
 - 发布文档模板：[`governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md`](governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md)
@@ -190,7 +190,7 @@ This repository hosts no project code. The account is a personal account, so `pr
 
 **① Governance architecture: policy source → execution layer → 85 repos**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20261229-r4.svg" alt="Governance architecture: policy source → execution layer → 85 repos" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20261230-r1.svg" alt="Governance architecture: policy source → execution layer → 85 repos" width="880">
 
 `governance/` is the policy source of truth; `.github/workflows` and `.github/scripts` are the execution layer (CI gates, weekly audits, read-only checks, default health files); the 85 account repositories derive applicable clauses from `delivery × lifecycle` and connect through a one-line governance reference and `docs/agent-contract.md`. The dashed loop on the right shows the weekly drift audit feeding platform changes (repo created/renamed/deleted) back into the ledger.
 
@@ -202,7 +202,7 @@ Per `REPOSITORY_GUIDELINES.md` §17: four pre-work checks before any task (fetch
 
 **③ 85-repo tiering matrix: lifecycle × delivery**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20261229-r4.svg" alt="85-repo tiering matrix: lifecycle × delivery" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20261230-r1.svg" alt="85-repo tiering matrix: lifecycle × delivery" width="880">
 
 Lifecycle (active 39 / maintenance 22 / archived 24) decides change permission and audit cadence; delivery (policy 1 / release 12 / library 1 / service 11 / tool 33 / content 16 / backup 11) decides which clauses apply. Per-repo positioning is authoritative only in `governance/desired-state.json`.
 
@@ -269,14 +269,14 @@ When a downstream repository does not ship its own file of the same name, GitHub
 | `governance/REPOSITORY_GUIDELINES.md` | Repository governance §1–§21 (naming/branching/secret backup/tiering/release-layout/archive/docs-health/dependency-upgrades/CI-remote-first/repo-description) |
 | `governance/GOVERNANCE-EXCLUSIONS.md` | Tiering & exception registry (11 backup-repo exemptions, naming exceptions, etc.) |
 | `governance/desired-state.json` | Declarative desired state for 85 repos; data source for drift audit and consistency checks |
-| `governance/decisions/` | ADR-0001~0031 decision records |
+| `governance/decisions/` | ADR-0001~0033 decision records |
 | `governance/templates/` | 14 templates including `agent-contract.md` and `AGENTS_TEMPLATE.md` |
 | `.github/ISSUE_TEMPLATE/` | Generic issue forms (Bug / feature / question; repo-local forms win) |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | Generic pull request checklist |
 
 **Lookup priority**: `repo .github/` → `repo root` → `repo docs/` → org default. Repositories that need customization (per-repo licensing, security design, model-compliance notes) should ship their own same-named files.
 
-**Reusable workflows**: family workflows in `.github/workflows/` are consumed via `workflow_call`; callers must pin a reviewed commit SHA (e.g. the `pinned_ref` registered in `desired-state.json`) rather than a drifting `@main`. Since 2026-10-24, `self-purify.yml` blocks by default on any git-tracked `AGENTS.md`; registered exception repos may pass `enforce_critical_checks: false` explicitly. This repo itself runs six standing CI jobs plus one manual smoke job (see Key Features); the governance drift audit runs as a separate workflow and marks private repos `UNVERIFIABLE` under the default Actions token — use owner credentials locally for full 75-repo coverage.
+**Reusable workflows**: family workflows in `.github/workflows/` are consumed via `workflow_call`; callers must pin a reviewed commit SHA (e.g. the `pinned_ref` registered in `desired-state.json`) rather than a drifting `@main`. Since 2026-10-24, `self-purify.yml` blocks by default on any git-tracked `AGENTS.md`; registered exception repos may pass `enforce_critical_checks: false` explicitly. This repo itself runs six standing CI jobs plus one manual smoke job (see Key Features); the governance drift audit runs as a separate workflow; with the read-only `GOVERNANCE_READ_PAT` secret configured (§20.4) the scheduled audit covers all 85 repos remotely (under the default Actions token private repos are marked `UNVERIFIABLE` and need owner credentials locally).
 
 ### Maintenance Principles
 
@@ -299,7 +299,7 @@ When a downstream repository does not ship its own file of the same name, GitHub
 - Policy text: [`governance/REPOSITORY_GUIDELINES.md`](governance/REPOSITORY_GUIDELINES.md) (§1–§21)
 - Tiering & exceptions: [`governance/GOVERNANCE-EXCLUSIONS.md`](governance/GOVERNANCE-EXCLUSIONS.md)
 - Desired state: [`governance/desired-state.json`](governance/desired-state.json) (per-repo positioning of all 85 repos)
-- Decision records: [`governance/decisions/`](governance/decisions/) (ADR-0001~0031)
+- Decision records: [`governance/decisions/`](governance/decisions/) (ADR-0001~0033)
 - Governance handbook index: [`governance/README.md`](governance/README.md)
 - Agent contract: [`docs/agent-contract.md`](docs/agent-contract.md)
 - Release document template: [`governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md`](governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md)

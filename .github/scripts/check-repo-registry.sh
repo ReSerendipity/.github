@@ -50,7 +50,7 @@ REMOTE_PUBLIC=$(awk -F'\t' '$2=="false"{print $1}' "$REMOTE_TSV" | sort)
 REMOTE_ALL=$(cut -f1 "$REMOTE_TSV" | sort)
 
 # 「备份仓豁免」声明（2026-10-22 起）：11 个 delivery=backup 的密钥/资产备份仓不进 §4 台账，
-# 也不参与差集 B/C 与 §1 命名校验；其余 66 仓全部登记。豁免语义见 ADR-0006 与 §15。
+# 也不参与差集 B/C 与 §1 命名校验；其余 74 仓全部登记。豁免语义见 ADR-0006 与 §15。
 # 维护要求：本清单与 §4、§15、GOVERNANCE-EXCLUSIONS.md、check-release-standard.sh 同步修改。
 EXCLUDED_FROM_REGISTRY="DraftPeek-KeyBackup
 Fern-KeyBackup
@@ -79,10 +79,14 @@ ComfyUI_frontend
 Kerosene"
 is_upstream_fork() { printf '%s\n' "$EXCLUDED_UPSTREAM_FORK" | grep -qx "$1"; }
 
-# 待删除仓：soda-shop 已以 git subtree 并入 Douyin-InterestCard-EmotionSoda（ADR-0032 / §12），
-# 远端删除需 delete_repo scope 或 owner 网页操作；回读 404 后同批从三处清空。
+# 待删除仓（ADR-0033 / §12）：Whale 部署期间创建的一次性 private 部署 / 中转仓 4 个，不登记、
+# 不计入 85 仓；远端删除需 delete_repo scope 或 owner 网页操作，回读 404 后同批从三处清空。
+# soda-shop（ADR-0032）已回读 404 删除，按 §12 约束 3 于 2026-12-30 同批清空。
 # 必须与 desired-state.json 的 pending_delete 完全一致（check-governance-consistency.sh 交叉校验）。
-PENDING_DELETE="soda-shop"
+PENDING_DELETE="whale-bgm-tmp-20261229
+whale-deploy-20261230-askfilter
+whale-deploy-tmp-20261229
+whale-deploy-v4-20261229"
 PENDING_N=$(printf '%s\n' "$PENDING_DELETE" | grep -c . || true)
 is_pending() { printf '%s\n' "$PENDING_DELETE" | grep -qx "$1"; }
 
@@ -185,7 +189,7 @@ echo "  远程取到 $REMOTE_N 个仓（其中公开 $(echo "$REMOTE_PUBLIC" | g
 echo "  口径说明：users/<owner>/repos 只返回公开仓，表内标为 private 的行无法被该端点证实，故不参与差集 A。"
   echo "  本脚本对备份仓/非台账副本有显式声明（EXCLUDED_FROM_REGISTRY），后者不参与差集 B/C。"
   echo "  另有 1 个 DMCA 451 fork（VIctory-NVIDIA）按不可核验豁免处理，不登记、不参与差集 B/C；见 GOVERNANCE-EXCLUSIONS.md §十三。"
-  echo "  本脚本只排除 11 个备份仓；另有 3 个可核验上游 fork（ADR-0031）与 1 个不可核验 fork 按非自有对象豁免；§10 审计的 74 项排除见 check-release-standard.sh。"
+  echo "  本脚本只排除 11 个备份仓；另有 3 个可核验上游 fork（ADR-0031）与 1 个不可核验 fork 按非自有对象豁免；§10 审计的 73 项排除见 check-release-standard.sh。"
 if [ -n "$DOC_EXEMPT" ]; then
   echo "  命名欠账（§4 已登记、待远程改名授权后消解，本轮不参与差集 C）：$(echo "$DOC_EXEMPT" | tr '\n' ' ')"
 fi

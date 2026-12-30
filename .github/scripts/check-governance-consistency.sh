@@ -5,15 +5,19 @@
 #   1. governance/desired-state.json 的仓集合 == GitHub 实际仓集合（双向差集为空）
 #   2. desired-state 内部合法：仓名不重复；lifecycle / delivery / distribution 取值均有规则
 #   3. check-repo-registry.sh 的 EXCLUDED_FROM_REGISTRY：集合 == desired-state 的 backup 仓集合，
-#      项数 == 文档声明 == desired-state 的 backup 仓数（10）
+#      项数 == 文档声明 == desired-state 的 backup 仓数（11）
 #   4. check-release-standard.sh 的 EXCLUDED_FROM_RELEASE_STANDARD：集合 == desired-state 的非 release 仓集合
-#   5. governance/README.md 的「66 个登记仓」+「10 个备份仓」== desired-state 总数 76
+#   5. governance/README.md 的「74 个登记仓」+「11 个备份仓」== desired-state 总数 85
 #   6. 根 README / 规范正文 / 分档矩阵 SVG 的硬编码计数与 desired-state 一致（中英 + 图文）
+#   7. 展示面反漂移：根 README 徽章 == 总数；ADR 区间 == 最大 ADR 编号且每篇 ADR 在两处索引有行；
+#      docs/INDEX.md 篇数 == git ls-files 实际篇数；docs/assets 无未被引用的孤儿 readme-govgithub 图；
+#      在用 SVG 内文（台账 / 例外 / Train Case 数、「台账 + 备份」== 总数、version、policy § 上限）与事实源一致；
+#      full 模式下 pending_delete 名单不得含有远端已不存在（404）的仓
 #
 # 只读：仅向 GitHub 发 GET，不产生任何远端写入。
 # 用法：bash .github/scripts/check-governance-consistency.sh [--public-only]
 #   --public-only：只校验与公开仓有关的差集；Actions 默认 GITHUB_TOKEN 看不到
-#   其他私有仓，CI 用此模式；完整 72 仓校验需本地 owner 凭据。
+#   其他私有仓，CI 用此模式；完整 85 仓校验需本地 owner 凭据或已配置的 GOVERNANCE_READ_PAT（远程周检）。
 # 退出码：0=clean；1=gap；2=无法判定（依赖/取数/文档结构失败）。
 set -uo pipefail
 
@@ -117,6 +121,19 @@ for key in ("delivery", "lifecycle"):
     for value, count in sorted(counter.items()):
         print(f"COUNT\t{key}\t{value}\t{count}")
 
+exc_n = 0
+tc_n = 0
+for repo in data.get("repos") or []:
+    if repo.get("delivery") == "backup":
+        continue
+    if repo.get("naming_class") == "exception":
+        exc_n += 1
+    else:
+        tc_n += 1
+print(f"EXC\t{exc_n}")
+print(f"TC\t{tc_n}")
+print(f"VER\t{data.get('version', '')}")
+
 print(f"TOTAL\t{len(names)}")
 for name in names:
     print(f"NAME\t{name}")
@@ -137,6 +154,9 @@ tr -d '\r' < "$TMP_DIR/desired.tsv" > "$TMP_DIR/desired.tsv.lf" && mv "$TMP_DIR/
 
 DESIRED_OWNER=$(awk -F'\t' '$1=="OWNER"{print $2}' "$TMP_DIR/desired.tsv")
 DESIRED_TOTAL=$(awk -F'\t' '$1=="TOTAL"{print $2}' "$TMP_DIR/desired.tsv")
+EXC_TOTAL=$(awk -F'\t' '$1=="EXC"{print $2}' "$TMP_DIR/desired.tsv")
+TC_TOTAL=$(awk -F'\t' '$1=="TC"{print $2}' "$TMP_DIR/desired.tsv")
+JSON_VERSION=$(awk -F'\t' '$1=="VER"{print $2}' "$TMP_DIR/desired.tsv")
 awk -F'\t' '$1=="NAME"{print $2}' "$TMP_DIR/desired.tsv" | sort > "$TMP_DIR/desired.names"
 awk -F'\t' '$1=="VIS" && $3=="public"{print $2}' "$TMP_DIR/desired.tsv" | sort > "$TMP_DIR/desired.public.names"
 awk -F'\t' '$1=="VIS" && $3=="private"{print $2}' "$TMP_DIR/desired.tsv" | sort > "$TMP_DIR/desired.private.names"
@@ -326,6 +346,93 @@ if [ -n "$SVG_MATRIX" ]; then
   fi
 fi
 
+# ---- 展示面反漂移（徽章 / ADR 区间 / INDEX 篇数 / 孤儿图 / 在用 SVG 内文）------------
+INDEX_MD="$REPO_ROOT/docs/INDEX.md"
+if [ ! -f "$INDEX_MD" ]; then
+  err "找不到 $INDEX_MD"
+  exit 2
+fi
+
+BADGE=$(grep -oE 'governed%20repos-[0-9]+' "$ROOT_README" | head -1 | sed -E 's/.*repos-//' || true)
+if [ -z "$BADGE" ]; then
+  GAPS="${GAPS}  - 根 README 未找到 governed%20repos 徽章\n"
+else
+  [ "$BADGE" = "$DESIRED_TOTAL" ] || GAPS="${GAPS}  - 根 README 徽章写 $BADGE，desired-state 总数 $DESIRED_TOTAL\n"
+fi
+
+ADR_MAX=$(ls -1 "$REPO_ROOT"/governance/decisions/ADR-[0-9][0-9][0-9][0-9]-*.md 2>/dev/null | sed -E 's/.*ADR-([0-9]{4})-.*/\1/' | sort -n | tail -1 || true)
+if [ -z "$ADR_MAX" ]; then
+  GAPS="${GAPS}  - 找不到 governance/decisions/ADR-*.md，无法核对 ADR 区间\n"
+else
+  README_RANGES=$(grep -ohE 'ADR-0001~[0-9]{4}' "$ROOT_README" | sort -u | tr '\n' ',' || true)
+  [ "$README_RANGES" = "ADR-0001~$ADR_MAX," ] || GAPS="${GAPS}  - 根 README 的 ADR 区间应为 ADR-0001~$ADR_MAX（实为 ${README_RANGES:-无}）\n"
+  GREAD_RANGES=$(grep -ohE 'ADR-0001~ADR-[0-9]{4}' "$GREAD" | sort -u | tr '\n' ',' || true)
+  [ "$GREAD_RANGES" = "ADR-0001~ADR-$ADR_MAX," ] || GAPS="${GAPS}  - governance/README.md 的 ADR 区间应为 ADR-0001~ADR-$ADR_MAX（实为 ${GREAD_RANGES:-无}）\n"
+  INDEX_RANGES=$(grep -ohE 'ADR-0001 ~ ADR-[0-9]{4}' "$INDEX_MD" | sort -u | tr '\n' ',' || true)
+  [ "$INDEX_RANGES" = "ADR-0001 ~ ADR-$ADR_MAX," ] || GAPS="${GAPS}  - docs/INDEX.md 的 ADR 区间应为 ADR-0001 ~ ADR-$ADR_MAX（实为 ${INDEX_RANGES:-无}）\n"
+  for adr in "$REPO_ROOT"/governance/decisions/ADR-[0-9][0-9][0-9][0-9]-*.md; do
+    base=$(basename "$adr")
+    grep -qF "$base" "$REPO_ROOT/governance/decisions/README.md" || GAPS="${GAPS}  - decisions/README.md 索引缺 $base\n"
+    grep -qF "$base" "$INDEX_MD" || GAPS="${GAPS}  - docs/INDEX.md 索引缺 $base\n"
+  done
+fi
+
+if git -C "$REPO_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+  IDX_GOV=$(grep -oE 'governance/` [0-9]+ 篇' "$INDEX_MD" | head -1 | grep -oE '[0-9]+' || true)
+  IDX_TOTAL=$(grep -oE '总计 [0-9]+ 篇' "$INDEX_MD" | head -1 | grep -oE '[0-9]+' || true)
+  ACT_GOV=$(git -C "$REPO_ROOT" ls-files | grep -cE '^governance/.*\.md$' || true)
+  ACT_TOTAL=$(git -C "$REPO_ROOT" ls-files '*.md' | grep -c . || true)
+  if [ -z "$IDX_GOV" ] || [ -z "$IDX_TOTAL" ]; then
+    GAPS="${GAPS}  - docs/INDEX.md 篇数声明抽取失败（措辞已变，需同步本脚本）\n"
+  else
+    [ "$IDX_GOV" = "$ACT_GOV" ] || GAPS="${GAPS}  - docs/INDEX.md 声明 governance/ $IDX_GOV 篇，git ls-files 实为 $ACT_GOV 篇\n"
+    [ "$IDX_TOTAL" = "$ACT_TOTAL" ] || GAPS="${GAPS}  - docs/INDEX.md 声明总计 $IDX_TOTAL 篇，git ls-files 实为 $ACT_TOTAL 篇\n"
+  fi
+fi
+
+for svg in "$REPO_ROOT"/docs/assets/readme-govgithub-*.svg; do
+  [ -e "$svg" ] || continue
+  base=$(basename "$svg")
+  grep -qF "$base" "$ROOT_README" || GAPS="${GAPS}  - docs/assets 存在未被根 README 引用的孤儿图：$base（换版须同批删除旧图）\n"
+done
+
+SVG_ARCH=$(ls -1 "$REPO_ROOT"/docs/assets/readme-govgithub-1-*.svg 2>/dev/null | tail -1 || true)
+if [ -n "$SVG_ARCH" ]; then
+  ARCH_TOTAL=$(grep -oE '[0-9]+ 个仓库' "$SVG_ARCH" | head -1 | grep -oE '[0-9]+' || true)
+  [ "$ARCH_TOTAL" = "$DESIRED_TOTAL" ] || GAPS="${GAPS}  - 治理架构 SVG 写 $ARCH_TOTAL 个仓库，应为 $DESIRED_TOTAL\n"
+  ARCH_LEDGER=$(grep -oE '[0-9]+ 台账登记仓（例外名 [0-9]+ \+ Train Case [0-9]+' "$SVG_ARCH" | head -1 || true)
+  if [ -z "$ARCH_LEDGER" ]; then
+    GAPS="${GAPS}  - 治理架构 SVG 未找到「N 台账登记仓（例外名 E + Train Case T」文本\n"
+  else
+    ARCH_REG=$(printf '%s\n' "$ARCH_LEDGER" | grep -oE '^[0-9]+')
+    ARCH_EXC=$(printf '%s\n' "$ARCH_LEDGER" | grep -oE '例外名 [0-9]+' | grep -oE '[0-9]+')
+    ARCH_TC=$(printf '%s\n' "$ARCH_LEDGER" | grep -oE 'Train Case [0-9]+' | grep -oE '[0-9]+')
+    [ "$ARCH_REG" = "$((DESIRED_TOTAL - BACKUP_TOTAL))" ] || GAPS="${GAPS}  - 治理架构 SVG 写 $ARCH_REG 台账登记仓，应为 $((DESIRED_TOTAL - BACKUP_TOTAL))\n"
+    [ "$ARCH_EXC" = "$EXC_TOTAL" ] || GAPS="${GAPS}  - 治理架构 SVG 写例外名 $ARCH_EXC 个，应为 $EXC_TOTAL\n"
+    [ "$ARCH_TC" = "$TC_TOTAL" ] || GAPS="${GAPS}  - 治理架构 SVG 写 Train Case $ARCH_TC 个，应为 $TC_TOTAL\n"
+  fi
+  if [ -n "$ADR_MAX" ]; then
+    grep -qF "ADR-0001~$ADR_MAX" "$SVG_ARCH" || GAPS="${GAPS}  - 治理架构 SVG 的 ADR 区间未更新为 ADR-0001~$ADR_MAX\n"
+  fi
+fi
+
+if [ -n "$SVG_MATRIX" ]; then
+  grep -qF "「$((DESIRED_TOTAL - BACKUP_TOTAL)) + $BACKUP_TOTAL」== 总数 $DESIRED_TOTAL" "$SVG_MATRIX" || GAPS="${GAPS}  - 分档矩阵 SVG 的校验文案未同步为「$((DESIRED_TOTAL - BACKUP_TOTAL)) + $BACKUP_TOTAL」== 总数 $DESIRED_TOTAL\n"
+  grep -qF "version $JSON_VERSION，$DESIRED_TOTAL 条" "$SVG_MATRIX" || GAPS="${GAPS}  - 分档矩阵 SVG 未写 desired-state 版本与条数（version $JSON_VERSION，$DESIRED_TOTAL 条）\n"
+  GUIDE_MAX_SEC=$(grep -oE '^## [0-9]+\.' "$GUIDE" | grep -oE '[0-9]+' | sort -n | tail -1 || true)
+  if [ -n "$GUIDE_MAX_SEC" ]; then
+    grep -qF "policy §1–§$GUIDE_MAX_SEC" "$SVG_MATRIX" || GAPS="${GAPS}  - 分档矩阵 SVG 未写 policy §1–§$GUIDE_MAX_SEC（规范正文最大章节）\n"
+  fi
+fi
+
+# full 模式：pending_delete 名若已不在远端（404），说明删后未按 §12 约束 3 清空
+if [ "$PUBLIC_ONLY" -eq 0 ] && [ "${PEND_N:-0}" -gt 0 ]; then
+  while IFS= read -r pname; do
+    [ -n "$pname" ] || continue
+    grep -qxF "$pname" "$TMP_DIR/remote.names" || GAPS="${GAPS}  - pending_delete 的 $pname 在远端已不存在（404），应按 §12 约束 3 同批清空三处名单与 §十二 清单\n"
+  done < "$TMP_DIR/pending.names"
+fi
+
 echo "治理单一事实来源一致性检查  owner=$OWNER"
 if [ "$PUBLIC_ONLY" -eq 1 ]; then
   echo "  模式：public-only（远程仅公开仓；私有 $PRIVATE_TOTAL 仓需 owner 凭据本地跑）"
@@ -337,6 +444,7 @@ echo "  排除数组：EXCLUDED_FROM_REGISTRY=$REGISTRY_N（文档 $DOC_REGISTRY
 echo "  README 分组：登记 $README_REGISTERED + 备份 $README_BACKUP = $ARITHMETIC"
 echo "  文档计数：备份 zh=$DOC_BACKUP_ZH / en=$DOC_BACKUP_EN；台账=$DOC_LEDGER；规范 §2=$DOC_GUIDE_BACKUP_A §15.6=$DOC_GUIDE_BACKUP_B；lifecycle=${README_LC:-n/a}"
 echo "  待删除仓（不登记）：$PEND_N 个（远端可存在，不计入未登记漂移；见 GOVERNANCE-EXCLUSIONS.md §十二）"
+echo "  展示面：徽章=${BADGE:-n/a}（应 $DESIRED_TOTAL）；最大 ADR=${ADR_MAX:-n/a}；docs/INDEX 篇数=${IDX_TOTAL:-n/a}（git=${ACT_TOTAL:-n/a}）"
 echo ""
 
 if [ -n "$GAPS" ]; then

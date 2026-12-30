@@ -1,8 +1,8 @@
 # 文档索引（docs/INDEX）
 
-> 最后核对：2026-12-13　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 43 篇 + `.github/` 3 篇 + `local/` 2 篇 = 57 篇；另有 `_archive/` 7 篇，`git ls-files '*.md'` 总计 64 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
-> **权威顺序**（照 [`governance/README.md`](../governance/README.md) 第 17–23 行）：本仓 `governance/` 政策文档 > 各仓 `docs/` > 各仓 `README.md`；本文件只是索引，不承载政策正文。
+> 最后核对：2026-12-30　｜　维护：文档整理工单 WO-DOC-B01
+> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 47 篇 + `.github/` 3 篇 + `local/` 2 篇 = 61 篇；另有 `_archive/` 7 篇，`git ls-files '*.md'` 总计 68 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
+> **权威顺序**（照 [`governance/README.md`](../governance/README.md)「权威顺序」）：本仓 `governance/` 政策文档 > 各仓 `docs/` > 各仓 `README.md`；本文件只是索引，不承载政策正文。
 
 ## 状态口径
 
@@ -18,9 +18,9 @@
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
-| [`README.md`](../README.md) | 组织默认社区健康文件与复用工作流的说明入口 | 现行 | 2026-11-10 |
+| [`README.md`](../README.md) | 组织默认社区健康文件与复用工作流的说明入口 | 现行 | 2026-12-30 |
 | `AGENTS.md`（本地，不入库） | 本仓编码代理契约（内联契约 v2 与必读内容）；GitHub 上无此文件，本地 `Read` 使用 | 本地 | 2026-12-13 |
-| [`ARCHITECTURE.md`](../ARCHITECTURE.md) | 本仓结构说明：治理手册 / 模板 / 工作流 / 脚本的分工 | 现行 | 2026-11-10 |
+| [`ARCHITECTURE.md`](../ARCHITECTURE.md) | 本仓结构说明：治理手册 / 模板 / 工作流 / 脚本的分工 | 现行 | 2026-12-30 |
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | 贡献指南（组织级默认） | 现行 | 2026-11-10 |
 | [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) | 行为准则（组织级默认） | 现行 | 2026-11-10 |
 | [`SECURITY.md`](../SECURITY.md) | 安全策略与漏洞披露（组织级默认） | 现行 | 2026-11-10 |
@@ -39,15 +39,15 @@
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
-| [`README.md`](../governance/README.md) | 治理手册入口：文件分工表、权威顺序、引用方式（含 2026-10-27 允许形态）、新建仓脚手架、变更流程 | 现行 | 2026-12-02 |
+| [`README.md`](../governance/README.md) | 治理手册入口：文件分工表、权威顺序、引用方式（含 2026-10-27 允许形态）、新建仓脚手架、变更流程 | 现行 | 2026-12-30 |
 | [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§21（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述） | 现行 | 2026-12-02 |
-| [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-12-02 |
+| [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-12-30 |
 
-### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0031，编号不重用）
+### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0033，编号不重用）
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
-| [`README.md`](../governance/decisions/README.md) | ADR 索引与格式约定（编号规则、状态取值、必含小节） | 现行 | 2026-11-10 |
+| [`README.md`](../governance/decisions/README.md) | ADR 索引与格式约定（编号规则、状态取值、必含小节） | 现行 | 2026-12-30 |
 | [`ADR-0001-single-source-governance.md`](../governance/decisions/ADR-0001-single-source-governance.md) | 政策单一事实来源：`governance/` 立为唯一正文，各仓只放引用行 | 现行 | 2026-11-10 |
 | [`ADR-0002-exclusion-semantics.md`](../governance/decisions/ADR-0002-exclusion-semantics.md) | 治理豁免的语义定义（什么算例外、如何登记） | 现行 | 2026-11-10 |
 | [`ADR-0003-enforce-admins-false.md`](../governance/decisions/ADR-0003-enforce-admins-false.md) | Ruleset 不强制 admin，admin 直推的边界与替代门禁 | 现行 | 2026-11-10 |
@@ -79,6 +79,8 @@
 | [`ADR-0029-section4-narrative-outsourcing.md`](../governance/decisions/ADR-0029-section4-narrative-outsourcing.md) | §4 表后 81 行变更叙事逐字迁入 `_archive/change-notes/`，§4 只留指针；不整体拆规范 | 现行 | 2026-12-14 |
 | [`ADR-0030-local-dco-commit-msg-hook.md`](../governance/decisions/ADR-0030-local-dco-commit-msg-hook.md) | DCO 本地 `commit-msg` 强制钩子：权威模板、批量安装器与脚手架；§17.2 追加载体说明 | 现行 | 2026-12-29 |
 | [`ADR-0031-account-drift-convergence.md`](../governance/decisions/ADR-0031-account-drift-convergence.md) | 账号级远端漂移收敛：上游 fork 豁免、命名例外登记、`demo2`→`Whale` 改名归并、临时仓 `pending_delete` | 现行 | 2026-12-29 |
+| [`ADR-0032-douyin-rename-and-emotionsoda-merge.md`](../governance/decisions/ADR-0032-douyin-rename-and-emotionsoda-merge.md) | 抖音四仓改 Train Case（撤销 5 个命名例外）、`soda-shop` 并入 `Douyin-InterestCard-EmotionSoda` 并置 `pending_delete`（85 仓） | 现行 | 2026-12-29 |
+| [`ADR-0033-whale-temp-deploy-repos-pending-delete.md`](../governance/decisions/ADR-0033-whale-temp-deploy-repos-pending-delete.md) | Whale 临时部署 / 中转仓 4 个列入 `pending_delete`、清空已删 `soda-shop`（85 仓不变） | 现行 | 2026-12-30 |
 
 ### 3.3 模板 `templates/`
 
@@ -114,8 +116,8 @@
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
 | `local/README.internal.md`（本地，不入库） | 本地维护层说明；GitHub 上无此文件 | 本地 | 2026-12-13 |
-| [`local/agents/GOTCHAS.md`](../local/agents/GOTCHAS.md) | 坑点台账（§7.4.1） | 现行（ADR-0019 起入库） | 2026-11-17 |
-| [`local/agents/REVISION_LOG.md`](../local/agents/REVISION_LOG.md) | 修订记录（§7.4.2） | 现行（ADR-0019 起入库） | 2026-11-17 |
+| [`local/agents/GOTCHAS.md`](../local/agents/GOTCHAS.md) | 坑点台账（§7.4.1） | 现行（ADR-0019 起入库） | 2026-12-30 |
+| [`local/agents/REVISION_LOG.md`](../local/agents/REVISION_LOG.md) | 修订记录（§7.4.2） | 现行（ADR-0019 起入库） | 2026-12-30 |
 
 ## 六、索引维护规则
 

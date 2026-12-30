@@ -208,7 +208,7 @@ if [ -n "$ROOT" ]; then
 else
   # 排除清单（2026-10-22 两轴模型）：§10 只覆盖 delivery=release 的 12 个仓，
   # 其中归档仓按 §15.2 跳过常规审计（Android-IconAutoArrange），实扫 11 个；
-  # 其余 74 个仓按 delivery 派生条款，不参与发布规范审计（ADR-0006）。
+  # 其余 73 个仓按 delivery 派生条款，不参与发布规范审计（ADR-0006）。
   # 改清单须五处同步（§15、§4、check-repo-registry.sh、本声明、GOVERNANCE-EXCLUSIONS.md）。
   EXCLUDED_FROM_RELEASE_STANDARD=".github
 Agent-Knowledge
@@ -284,9 +284,13 @@ Nuonuo-Pinch
 Zheguang-Isle
 Tengwangge-Code2Video"
 
-  # 待删除仓：soda-shop 已并入 Douyin-InterestCard-EmotionSoda（ADR-0032），删除回读 404 后同批清空；
+  # 待删除仓（ADR-0033 / §12）：Whale 临时部署 / 中转仓 4 个，不登记、不计入 85 仓，删除回读 404 后同批清空；
+  # soda-shop（ADR-0032）远端已删（回读 404），2026-12-30 同批清空。
   # 与 desired-state.pending_delete 及 check-repo-registry.sh 的 PENDING_DELETE 逐名一致。
-  PENDING_DELETE="soda-shop"
+  PENDING_DELETE="whale-bgm-tmp-20261229
+whale-deploy-20261230-askfilter
+whale-deploy-tmp-20261229
+whale-deploy-v4-20261229"
 
   # 多仓模式：只扫含 .git 的一级子目录。跳过项**逐条显式列出**，不静默吞。
   SKIPPED=()

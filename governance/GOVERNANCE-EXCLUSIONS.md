@@ -2,7 +2,7 @@
 
 > **本文件定位**：治理分档与例外记录的**正式载体**，承载于规范仓（2026-10-19 由本地根目录移入，随仓版本管理）。
 > **权威条款**：`REPOSITORY_GUIDELINES.md` §15（治理分档）与 §4（命名台账）。
-> **最后更新**：2026-12-29（2026-10-29 起的登账 / 改名 / 移出台账明细见 `_archive/change-notes/2026-11-exclusions-updates.md`；口径真值见 §四 与 `desired-state.json`）
+> **最后更新**：2026-12-30（2026-10-29 起的登账 / 改名 / 移出台账明细见 `_archive/change-notes/2026-11-exclusions-updates.md`；口径真值见 §四 与 `desired-state.json`）
 >
 > **同步规则（改一处即改五处）**：
 > 1. 规范仓 `REPOSITORY_GUIDELINES.md` 的 §15 与 §4
@@ -265,11 +265,20 @@
 
 ---
 
-## 十二、待删除仓（当前无，2026-12-29 清空）
+## 十二、待删除仓（当前 4 个，2026-12-30）
 
 有些仓在远端仍然存在，但已裁决**不纳入 §4 台账**（内容近乎为空、无发布链、不承担任何治理职责），计划直接删除。这类仓既不该占用命名例外，也不该被漂移审计长期报「未登记」，故单列本节。
 
-**当前清单：无。** `whale-index-tmp-20261227`（private，2026-12-27 建；描述自述 `temp transfer repo for whale index.html (can be deleted)`，无本地目录）按 ADR-0031 声明待删除，owner 于 2026-12-29 确认删除远端仓（回读 404），已按本节约束 3 在同一批提交中从 `desired-state.json` 与两个 bash 脚本清空 `pending_delete`。原 `whalemate`（private / tool）于 2026-11-21 曾被裁决待删除，2026-12-02 owner 决定保留并补登记，已按新仓登记流程进入 §4 与 `desired-state.json`（ADR-0025）；该仓 2026-12 远程改名为 `Eirlys`，仍按同一仓登记。
+**当前清单：4 个（2026-12-30，ADR-0033）。** 均为 Whale 作品部署期间创建的一次性 private 部署 / 中转仓，无本地目录、无发布链、不承担治理职责，按 ADR-0033 列入 `pending_delete`（不登记、不计入 85 仓；远端删除后按本节约束 3 清空）：
+
+| 仓名 | 创建（UTC） | 远端描述（自述） | 处置 |
+|---|---|---|---|
+| `whale-deploy-tmp-20261229` | 2026-12-29T06:03:55Z | `temporary deployment transfer, safe to delete` | 待删除；删除回读 404 后同批清空 |
+| `whale-bgm-tmp-20261229` | 2026-12-29T06:25:19Z | `temporary transfer repo for whale bgm v3 deploy` | 待删除；删除回读 404 后同批清空 |
+| `whale-deploy-v4-20261229` | 2026-12-29T11:26:56Z | `temporary deploy staging for Whale v4 BGM; safe to delete` | 待删除；删除回读 404 后同批清空 |
+| `whale-deploy-20261230-askfilter` | 2026-12-30T11:47:41Z | `Temporary Whale single-file deploy relay (ask filter patch 2026-12-30); make private after deploy` | 待删除；删除回读 404 后同批清空 |
+
+**已清空记录**：`soda-shop` 按 ADR-0032 置 `pending_delete`，2026-12-30 回读远端已删除（`gh api repos/ReSerendipity/soda-shop` 返回 404，`gh repo list` 无此仓），已按本节约束 3 从 `desired-state.json` 与两个 bash 脚本清空；`whale-index-tmp-20261227`（private，2026-12-27 建；描述自述 `temp transfer repo for whale index.html (can be deleted)`，无本地目录）按 ADR-0031 声明待删除，owner 于 2026-12-29 确认删除远端仓（回读 404）后同批清空。原 `whalemate`（private / tool）于 2026-11-21 曾被裁决待删除，2026-12-02 owner 决定保留并补登记，已按新仓登记流程进入 §4 与 `desired-state.json`（ADR-0025）；该仓 2026-12 远程改名为 `Eirlys`，仍按同一仓登记。
 
 **约束**：
 
