@@ -261,7 +261,7 @@
 
 #### 7.4.3 适用范围与存量处置
 
-- **16 个非归档本地治理仓全部适用**：`.github`、Agent-Knowledge、ComfyUI-Exp、DraftPeek、GameShell、Github-Repo-Scan、Image-DuoModel、Image-Scrapers、Nekogal-DL、Prompt-Library、ReSerendipity、rewq、SeedVR2-Turbo、SpiritPal、TTS-MultiModel、VOSR2-Flash。
+- **适用范围（2026-12-30 改派生口径）**：全部非归档、非 `backup` 的适用仓，当前 **52 个**（`desired-state.json` 85 总仓 − 24 个 `archived` − 9 个非归档 `backup`）；逐仓名单以 `desired-state.json` 的 `lifecycle × delivery` 为准，不再在正文硬编码固定仓名。归档仓不追溯；`backup` 仓仅在 §3 允许的维护动作中适用本节。
 - 已有 `local/agents/` 台账的继续使用；只有 `docs/agents/` 的保留为历史分片并继续追加；两者都没有的新建 `local/agents/` 版本。
 - 同一仓不得同时维护两份活跃台账；迁移只移动 / 追加，不删除历史；归档仓不追溯。
 
@@ -755,7 +755,7 @@ AGENTS.md                   # §7 家族（无斜线模式，匹配任意深度�
 |---|---|---|
 | **lifecycle**（主轴） | `active` / `maintenance` / `archived` | 变更许可、审计频率、平台要求 |
 | **delivery**（副轴） | `release` / `library` / `service` / `tool` / `content` / `backup` / `policy` | 适用哪些章节 |
-| distribution | `github-release` / `ghcr` / `pages` / `direct-ssh` / `none` | 触发 §10 的哪几条检查 |
+| distribution | `github-release` / `ghcr` / `npm` / `pages` / `direct-ssh` / `none` | 触发 §10 的哪几条检查 |
 | risk | `signing-key` / `credentials` | 额外的禁止项 |
 | backup | `github-only` / `key-only` / `separate-encrypted` | 副本策略（ADR-0005） |
 
@@ -1071,7 +1071,7 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 1. **远端载体优先**：每条可执行检查必须有远端载体——PR / 推送门禁、`schedule`（公开仓走免费分钟数）、或 `workflow_dispatch` 手动，三者按 §15.2 频度择一或并存。**本地机器不得承载任何定时任务**。
 2. **天然本地载体**（允许、且只能留在本地）：`.githooks/pre-push`（私有仓无服务器侧保护的替代控制，ADR-0004）、`check-agents-md-size.sh`（AGENTS.md 不入库，CI 不可见）、`scaffold-repo.sh`（建仓动作），以及第 4 条补齐前的私有仓完整核对。
 3. **口径一致**：远端与本地跑同一脚本、同一退出码纪律（0=clean；1=gap/drift/FAIL；2=无法判定时失败关闭），不得出现「同一承诺两种判定」。
-4. **私有仓远端盲区（可选补齐）**：Actions 默认令牌对 36 个私有仓记 `UNVERIFIABLE`（§15.2）；可配置只读 fine-grained PAT 到本仓 Secret `GOVERNANCE_READ_PAT`（权限取最小：Contents / Metadata / Administration 只读，设到期日）。`drift-audit.yml` 在 **schedule / workflow_dispatch** 使用它，**PR 触发表达式层固定回退默认令牌**——Secret 不进任何 PR 运行上下文。配置后周检即远程覆盖 85 仓，无需 owner 本机凭据；同时按「远程可见而 desired-state 无」判 DRIFT，自动发现未登记仓（公开仓无需 PAT，私有仓需 PAT）。
+4. **私有仓远端盲区（可选补齐）**：Actions 默认令牌对 36 个私有仓记 `UNVERIFIABLE`（§12.5 条款 6）；可配置只读 fine-grained PAT 到本仓 Secret `GOVERNANCE_READ_PAT`（权限取最小：Contents / Metadata / Administration 只读，设到期日）。`drift-audit.yml` 在 **schedule / workflow_dispatch** 使用它，**PR 触发表达式层固定回退默认令牌**——Secret 不进任何 PR 运行上下文。配置后周检即远程覆盖 85 仓，无需 owner 本机凭据；同时按「远程可见而 desired-state 无」判 DRIFT，自动发现未登记仓（公开仓无需 PAT，私有仓需 PAT）。
 5. **私有仓不加定时作业**：私有仓 Actions 分钟数受账号账单限制（§10.6 实测欠账），不得为其新增 `schedule`。
 
 **代价（如实写明）**：远端载体受 GitHub 可用性影响；`UNVERIFIABLE`/`PARTIAL` 不是通过——未配置 `GOVERNANCE_READ_PAT` 时，私有仓完整核对仍依赖 owner 本地凭据（第 2 条）。
@@ -1091,6 +1091,8 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 3. **优先稳定事实**：描述项目长期成立的类别、用途和核心方式。避免易过期信息，包括版本号、精确数量、当前 Release 或安装包形态、临时支持的平台 / 模型列表、价格、开发进度、归档状态等。此类信息放在 README、Release 或其他适当文档中维护。
 4. **准确且可核实**：以项目当前实际定位和主要实现为准，参考 README、源码与实际交付物；不把计划能力写成已实现能力，不用无法证实的夸大表述。项目核心定位发生改变时再更新描述，不因常规版本或发行包变化而例行修改。
 5. **平台长度限制**：中英文及分隔符合计不得超过 GitHub 仓库描述字段的 350 字符上限；尽量留出余量，避免把描述写成迷你 README。
+
+**校验（2026-12-30 增补）**：`.github/scripts/audit-drift.py` 在漂移审计中检查每条仓库描述非空、包含 `中文 | English` 双语分隔（两侧均非空）且总长 ≤350 字符；不合规判 DRIFT。
 
 **示例**：
 

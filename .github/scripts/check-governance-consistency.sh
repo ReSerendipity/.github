@@ -13,6 +13,8 @@
 #      docs/INDEX.md 篇数 == git ls-files 实际篇数；docs/assets 无未被引用的孤儿 readme-govgithub 图；
 #      在用 SVG 内文（台账 / 例外 / Train Case 数、「台账 + 备份」== 总数、version、policy § 上限）与事实源一致；
 #      full 模式下 pending_delete 名单不得含有远端已不存在（404）的仓
+#   8. GOVERNANCE-EXCLUSIONS.md §11.1 / §11.2 豁免表：标题声明仓数 == 表行数；表内仓存在且非
+#      archived / backup；§11.1 仅 private；§11.2 仅 content/tool 且覆盖全部非归档 content 仓
 #
 # 只读：仅向 GitHub 发 GET，不产生任何远端写入。
 # 用法：bash .github/scripts/check-governance-consistency.sh [--public-only]
@@ -431,6 +433,87 @@ if [ "$PUBLIC_ONLY" -eq 0 ] && [ "${PEND_N:-0}" -gt 0 ]; then
     [ -n "$pname" ] || continue
     grep -qxF "$pname" "$TMP_DIR/remote.names" || GAPS="${GAPS}  - pending_delete 的 $pname 在远端已不存在（404），应按 §12 约束 3 同批清空三处名单与 §十二 清单\n"
   done < "$TMP_DIR/pending.names"
+fi
+
+# ---- §11 豁免表反漂移（2026-12-30 新增）------------------------------------
+EXC_GAPS=$("$PY" - "$DESIRED" "$EXCL" <<'PY'
+import json
+import re
+import sys
+
+desired_path, excl_path = sys.argv[1], sys.argv[2]
+with open(desired_path, encoding="utf-8-sig") as handle:
+    repos = {r["name"]: r for r in json.load(handle)["repos"]}
+with open(excl_path, encoding="utf-8") as handle:
+    lines = handle.read().splitlines()
+
+
+def parse_section(marker):
+    heading = None
+    rows = []
+    declared = None
+    for line in lines:
+        if line.startswith("### "):
+            if heading is not None:
+                break
+            if line.startswith(marker):
+                heading = line
+                match = re.search(r"（(\d+) 仓）", line)
+                if match:
+                    declared = int(match.group(1))
+            continue
+        if heading is None or not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if not cells:
+            continue
+        first = cells[0].strip("`").strip()
+        if first == "仓库" or (first and set(first) <= {"-", ":"}):
+            continue
+        rows.append(first)
+    return declared, rows
+
+
+errors = []
+for marker, label in (("### 11.1 ", "§11.1"), ("### 11.2 ", "§11.2")):
+    declared, rows = parse_section(marker)
+    if declared is None:
+        errors.append(f"{label} 标题缺少「（N 仓）」声明或小节缺失")
+        continue
+    if declared != len(rows):
+        errors.append(f"{label} 标题声明 {declared} 仓，表内实际 {len(rows)} 行")
+    if len(rows) != len(set(rows)):
+        errors.append(f"{label} 表内存在重复行")
+    for name in rows:
+        repo = repos.get(name)
+        if repo is None:
+            errors.append(f"{label} 列出的 {name} 不在 desired-state.json")
+            continue
+        if repo.get("lifecycle") == "archived":
+            errors.append(f"{label} 仍列出已归档仓 {name}")
+        if repo.get("delivery") == "backup":
+            errors.append(f"{label} 列入了 backup 仓 {name}")
+        if label == "§11.1" and repo.get("visibility") != "private":
+            errors.append(f"{label} 的 {name} 不是私有仓")
+        if label == "§11.2" and repo.get("delivery") not in ("content", "tool"):
+            errors.append(f"{label} 的 {name} delivery 不属于 content/tool")
+    if label == "§11.2":
+        missing = sorted(
+            name
+            for name, repo in repos.items()
+            if repo.get("delivery") == "content"
+            and repo.get("lifecycle") != "archived"
+            and name not in rows
+        )
+        if missing:
+            errors.append("§11.2 漏列非归档 content 仓：" + "、".join(missing))
+
+for item in errors:
+    print(f"  - {item}")
+PY
+)
+if [ -n "$EXC_GAPS" ]; then
+  GAPS="${GAPS}EXCLUSIONS §11 豁免表与实际不一致：\n${EXC_GAPS}\n"
 fi
 
 echo "治理单一事实来源一致性检查  owner=$OWNER"

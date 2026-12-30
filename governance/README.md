@@ -10,9 +10,9 @@
 >
 > **2026-12-29 补登记（AIGC 审查批次）**：新登记 `AI-Girls-Shooter`（private / content / active / `none`，AI娘调试行动 HTML5 Canvas 横版动作射击游戏）；台账 75 → **76 仓**，登记仓 65 → **66**，active 41 → **42**、content 8 → **9**。
 >
-> **2026-12-29 账号级漂移收敛（ADR-0031）**：新增 8 仓（`Fake-AI-Prank`、`Douyin-InterestCard-EmotionSoda`、`TraeXmasTree`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle`），`demo2` 随远程改名归并为 `Whale`；台账 77 → **85 仓**，登记仓 66 → **74**（例外名 18 + Train Case 56），备份仓 11 不变，active 42 → **50**、content 9 → **16**、tool 32 → **33**、私有仓 40 → **47**；3 个上游 fork 按 §十三.2 豁免，`whale-index-tmp-20261227` 列入 `pending_delete` 并于 2026-12-29 owner 确认删仓后按 §12 约束 3 同批清空。
->
 > **2026-12-29 Fern 密钥备份入账**：新登记 `Fern-KeyBackup`（private / backup / maintenance / `key-only`，§3 加密签名备份仓）；台账 76 → **77 仓**，登记仓 **66** 不变，备份仓 10 → **11**、maintenance 21 → **22**、私有仓 39 → **40**。
+>
+> **2026-12-29 账号级漂移收敛（ADR-0031）**：新增 8 仓（`Fake-AI-Prank`、`Douyin-InterestCard-EmotionSoda`、`TraeXmasTree`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle`），`demo2` 随远程改名归并为 `Whale`；台账 77 → **85 仓**，登记仓 66 → **74**（例外名 18 + Train Case 56），备份仓 11 不变，active 42 → **50**、content 9 → **16**、tool 32 → **33**、私有仓 40 → **47**；3 个上游 fork 按 §十三.2 豁免，`whale-index-tmp-20261227` 列入 `pending_delete` 并于 2026-12-29 owner 确认删仓后按 §12 约束 3 同批清空。
 >
 > **2026-12-29 归档批次**：新登记 `Tengwangge-Code2Video`（public / content / archived / `none`，TRAE 训练营 Code-To-Video 结营作业，§1 Train Case）；`Scan-Memories`、`Subject-Courseware-Studio`、`Object-Atlas`、`OrbitCube`、`TraeXmasTree` 由 private/active 转 public/archived（六仓均按 §15.7 在 README 顶部补暂时归档声明）。台账 85 → **86 仓**，登记仓 74 → **75**（例外名 18 + Train Case 57），active 50 → **45**、archived 13 → **19**，delivery content 16 → **17**，私有仓 47 → **42**。
 >
@@ -25,7 +25,7 @@
 | 文件 | 作用 | 适用范围 |
 |---|---|---|
 | `REPOSITORY_GUIDELINES.md` | 治理规范 §1–§21：命名与目录（§1 含原 §4/§6 归口）、分支、密钥备份、变更流程、单一本地 `AGENTS.md`（§7，含自进化 §7.4 / 拆分 §7.5）、README 双版本与展示图真实性（§8 / §8.1）、profile 仓简历式精简模板（§8.2）、本地产物、发布分发、许可证、结构与路径（§12 含原 §13 归口）、硬编码、治理分档与暂时归档（§15 / §15.7）、开工前工作区判定、任务收尾与 CI 收敛（§17）、Markdown 文档健康（§18，含 §18.4 活动区瘦身与归档可见性）、Dependabot 与依赖升级处置（§19）、CI 远程化与本地最小化（§20）、GitHub 仓库描述（§21） | 74 个登记仓；11 个备份仓按 §3 单独管理 |
-| `GOVERNANCE-EXCLUSIONS.md` | 治理分档与例外记录：现行口径、11 个备份仓与命名/发布载体对照、四轮豁免历史原文（已归档，见 `_archive/exclusions/2026-10-four-rounds-legacy.md`），以及 §六–§十 例外（生成物、本地治理目录、暂缓、展示图、私有资产备份、profile 精简模板） | 全账号 |
+| `GOVERNANCE-EXCLUSIONS.md` | 治理分档与例外记录：现行口径、11 个备份仓与命名/发布载体对照、四轮豁免历史原文（已归档，见 `_archive/exclusions/2026-10-four-rounds-legacy.md`），以及 §六–§十三 例外（生成物、本地治理目录、暂缓、展示图、私有资产备份、profile 精简模板、通用工程件覆盖、待删除仓、非自有 fork） | 全账号 |
 | `desired-state.json` | 声明式期望状态：85 仓两轴定位 + 复用工作流调用点 + 命名例外字段（`naming_class` / `naming_reason`）；§4 台账、漂移审计与一致性检查的唯一数据源 | 全账号 |
 | [`decisions/`](decisions/README.md) | ADR 决策记录（ADR-0001~ADR-0033）：为什么这样定；ADR-0007 已被 ADR-0008 取代，ADR-0008 的 §7.5 路由条款由 ADR-0011 修订；ADR-0012 标准化自进化台账；ADR-0014 给 §17.5 补执行件与跨机边界；ADR-0015 明确执行方自主提交、推送、合并与 CI 监控；ADR-0016 登记账号级口令保险库 `KeyBackup-Passwords` 的命名例外；ADR-0017 登记 `dsh-superagent` 的上游生态名例外；ADR-0018 登记 `dsh-superagent-archive` 例外名继承与 `BookSpine-Wall` / `MirrorDuo` / `OrbitCube` 入账；ADR-0019 把自进化台账纳入版本控制（取代 ADR-0013 第 5 条，修订 §13.1 `local/` 容器模板）；ADR-0020 修正台账盘点并强化 §4/§6 平台动作顺序；ADR-0021 登记 MirrorDuo 归档时入库 `AGENTS.md` 的单仓例外；ADR-0022 把验证可信度入规（§7.4 第 6 触发 + §17.4 防假绿自检）并确认接入期望复用 `reusable_workflows.callers`；ADR-0023 细化 §18.1 文档健康判据、归档首审结果，维持 §18.3 暂不绑门禁；ADR-0024 建立待删除仓 `pending_delete` 机制；ADR-0025 保留 `whalemate` 并补登记 9 个自有非 fork 仓；ADR-0026 完成 2026-12-13 台账对账、私有 service 演进期豁免与 audit-drift 判定修正；ADR-0027 把可见性变更定为不可逆平台动作（二次确认 + 24h 复核）、drift-audit 加日检，并记录私有仓 secret scanning 不可用的补偿控制；ADR-0028 把 §4 台账改为由 `desired-state.json` 派生（`regen-inventory.py --check` 入 CI，`naming_class`/`naming_reason` 进 JSON）；ADR-0029 把 §4 表后变更叙事外迁 `_archive/change-notes/`；ADR-0030 建立本地 DCO `commit-msg` 强制钩子（权威模板 + 批量安装器 + 脚手架）；ADR-0031 完成账号级远端漂移收敛（3 个可核验上游 fork 豁免、8 仓入账、`demo2`→`Whale` 归并、6 个命名例外登记、临时仓 `pending_delete`）；ADR-0032 抖音四仓改 Train Case 并撤销 5 个命名例外、`soda-shop` 并入 `Douyin-InterestCard-EmotionSoda` 并置 `pending_delete`；ADR-0033 将 4 个 Whale 临时部署 / 中转仓列入 `pending_delete` 并清空已删 `soda-shop` | 全账号 |
 | [`templates/agent-contract.md`](templates/agent-contract.md) | Agent 契约模板（v2）：各仓 `docs/agent-contract.md` 逐字节复制，漂移审计校验；例外只引用 `GOVERNANCE-EXCLUSIONS.md` §七 | 各仓 |
@@ -38,6 +38,10 @@
 | [`templates/CONTRIBUTING_TEMPLATE.md`](templates/CONTRIBUTING_TEMPLATE.md) | 贡献指南模板 | 公开仓 |
 | [`templates/SECURITY_TEMPLATE.md`](templates/SECURITY_TEMPLATE.md) | 安全披露模板 | 公开仓 |
 | [`templates/SKILL_TEMPLATE.md`](templates/SKILL_TEMPLATE.md) | Skill 说明模板（触发条件、输入输出、边界） | Skill 仓 |
+| [`templates/CODEOWNERS.template`](templates/CODEOWNERS.template) | Code owners 模板（`.github/CODEOWNERS`） | 各仓 |
+| [`templates/dependabot.template.yml`](templates/dependabot.template.yml) | Dependabot 模板（`cooldown.default-days` ≥ 7） | 公开仓 / 自配仓 |
+| [`templates/editorconfig.template`](templates/editorconfig.template) | 编辑器一致性模板（LF） | 各仓 |
+| [`templates/gitignore.template`](templates/gitignore.template) | `local/` 容器与 `AGENTS.md` ignore 四段式模板 | 各仓 |
 
 ## 权威顺序
 

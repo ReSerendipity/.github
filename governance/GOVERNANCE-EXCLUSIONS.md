@@ -78,11 +78,11 @@
 
 | 载体 | 强制的条款 | 性质 |
 |---|---|---|
-| `ci.yml` 六个常驻 CI 作业（`Workflow lint` / `DCO sign-off` / `self-purify（阻断）` / `Repository registry`（含 `check-governance-consistency.sh --public-only`）/ `Governance gates negative tests` / `Release standard audit`）+ 一个手动冒烟作业（`python-quality-smoke`） | §1 / §2 / §4 / §7-§8 / 提交签名 / §15 期望状态一致性（公开子集）/ §10 周检审计 / 质量底线自测 | 硬门禁 + 周检（2026-10-30 定稿：远程优先、本地最少化，schedule 与手动并存） |
+| `ci.yml`：5 个 push/PR 常驻作业（`Workflow lint` / `DCO sign-off` / `self-purify（阻断）` / `Repository registry`（含 `check-governance-consistency.sh --public-only`，亦随 schedule 运行）/ `Governance gates negative tests`）+ 2 个按需远端作业（`Release standard audit`：schedule / workflow_dispatch；`python-quality-smoke`：仅 workflow_dispatch） | §1 / §2 / §4 / §7-§8 / 提交签名 / §15 期望状态一致性（公开子集）/ §10 周检审计 / 质量底线自测 | 硬门禁 + 周检（2026-10-30 定稿：远程优先、本地最少化，schedule 与手动并存） |
 | `.github/scripts/check-repo-registry.sh` | §4 台账 + §1 命名 + 台账豁免声明（11 项） | CI + 周检 |
 | `.github/scripts/check-release-standard.sh` | §10 收敛核验（豁免 73 项） | 周检审计（2026-10-19 挂入 `ci.yml` schedule，2026-10-30 起另可 `workflow_dispatch` 手动派发） |
 | `.github/workflows/python-quality-baseline.yml`（经 `ci.yml` 的 `python-quality-smoke` 作业） | 家族质量底线（覆盖率 + mypy ratchet）自测载体：fixtures/py_smoke 样例包 | 手动派发（2026-10-30 起，§20/ADR-0010；改动本基线合并前须跑绿） |
-| `.github/scripts/check-agents-md-size.sh` | §7 的 300 行上限（仅公开仓） | 本地命令 |
+| `.github/scripts/check-agents-md-size.sh` | §7 的 300 行上限（全部适用仓；本地脚本按 `--root` 扫描） | 本地命令 |
 | `governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md` | §10 下发模板 | 模板 |
 
 ---
@@ -171,79 +171,62 @@
 
 [§12.5](REPOSITORY_GUIDELINES.md#125-通用工程件覆盖2026-11-03-新增) 要求非归档、非 `backup` 仓补齐四类厂商中立工程件。下列仓按分档豁免，登记以免被误判为漏项。
 
-### 11.1 私有仓 `dependabot.yml` 豁免（27 仓）
+### 11.1 私有仓 `dependabot.yml` 豁免（15 仓）
 
 | 仓库 | 理由 | 风险（显式声明） | 解除条件 |
 |---|---|---|---|
 | `Agent-Knowledge` | 私有仓 `allow_auto_merge=false`（§19.2 平台缺口），PR 只能人工合 | **依赖漏洞无自动发现** | 升级 Pro 后 `allow_auto_merge` 可用，或改为人工季度 `pip-audit` |
 | `BookSpine-Wall` | 同上；本仓零运行时依赖（单页 HTML + 原生 JS），无依赖清单可扫 | 同上（无依赖清单，实际暴露面为零） | 同上；若引入依赖清单则改为直接配置 dependabot |
-| `MirrorDuo` | 同上；本仓零运行时依赖（单页 HTML + 原生 JS），无依赖清单可扫 | 同上（无依赖清单，实际暴露面为零） | 同上；若引入依赖清单则改为直接配置 dependabot |
-| `OrbitCube` | 同上；本仓零运行时依赖（单页 HTML + 原生 JS），无依赖清单可扫 | 同上（无依赖清单，实际暴露面为零） | 同上；若引入依赖清单则改为直接配置 dependabot |
 | `Image-Scrapers` | 同上 | 同上（且该仓 `node_modules/` 已入库，见独立议题） | 同上 |
 | `MiniMax-H3-Lite-Local` | 同上；本仓为资产备份仓，无独立依赖清单 | 同上 | 同上 |
 | `SpiritPal-Local` | 同上；本仓为资产备份仓，无独立依赖清单 | 同上 | 同上 |
 | `Nekogal-DL` | 同上 | 同上 | 同上 |
-| `Object-Atlas` | 同上 | 同上 | 同上 |
 | `Prompt-Library` | 同上 | 同上 | 同上 |
 | `rewq` | 同上 | 同上 | 同上 |
-| `Subject-Courseware-Studio` | 同上 | 同上 | 同上 |
 | `AI-Girls-Comic` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
 | `AI-Girls-Assets` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 同上 |
 | `AI-Girls-Anime` | 私有仓；当前无 package.json / pyproject.toml / requirements 等依赖清单 | **无自动依赖发现** | 同上 |
 | `AI-Girls-Shooter` | 私有仓；纯前端 HTML5 Canvas 游戏，无 package.json / pyproject.toml 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
 | `Prompt-Provenance` | 私有仓；当前无已声明的包/依赖清单，核心脚本使用 Node/Python 标准库，媒体校验依赖外部工具 | **无自动依赖发现** | 人工季度复核，或引入清单后直接配置 dependabot |
-| `Website-Genshin-Impact` | 同上；且每个角色目录一个 `package.json`，逐个配置会产生海量 PR | 同上 | 同上 |
-| `Website-Honkai-Star-Rail` | 同上 | 同上 | 同上 |
-| `Website-Zenless-Zone-Zero` | 同上 | 同上 | 同上 |
+| `Image-DuoModel-Local` | 私有仓；`Image-DuoModel` 的本地资产备份仓（overlay / 合并脚本），无 package.json / pyproject.toml 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
+| `Superagent-Demo` | 私有仓；Mode A 写链路验证试验田（仅有 README 与 `.github/`），无 package.json / pyproject.toml 等依赖清单 | **无自动依赖发现** | 同上 |
 
 > **这不是「不需要」，是「放弃自动依赖发现」。** 豁免仓不得因此被视为已满足依赖安全；季度人工审计是本条的替代控制。
-> `Website-Wuthering-Waves` 虽为私有仓但已自配 `dependabot.yml`，不在此表。
+> `Website-Genshin-Impact`、`Website-Honkai-Star-Rail`、`Website-Zenless-Zone-Zero`、`Website-Wuthering-Waves` 虽为私有仓但均已自配 `.github/dependabot.yml`，不在此表（2026-12-30 复核）。
 >
-> **2026-11-07 修订**：`Unity` 移出本表——该仓当日复测 `GET /repos/ReSerendipity/Unity` 仍返回 404 且无改名跳转，已随 §四 删除留痕与 ADR-0017 移出台账，本表 14 → 13 仓；其余各行不变。
+> **历史修订（2026-10-24～2026-12-29，摘要）**：2026-11-07 `Unity` 移出（14→13）；2026-11-08 `dsh-superagent` 公开化移出（13→12），同日晚些时候旧仓改名为存档仓再入表（12→13）；2026-11-17 移除已删除的 `dsh-superagent-archive`、`DormitoryNotes-Godot` 随远程改名同步为 `DormitoryNotes`（原文记 16→15，中间增加项未在本摘要展开）；2026-12-05 补登 `AI-Girls-Comic` / `AI-Girls-Assets` / `Prompt-Provenance`（15→18）；2026-12-13 `DormitoryNotes` 转公开移出、补登 `AI-Girls-Anime`（18→18）；2026-12-16 补登 `SpiritPal-Local`（18→19）；2026-12-29 AIGC 审查补登 `AI-Girls-Shooter`（19→20）；同日 ADR-0031 曾把 7 个抖音 `content` 仓暂挂入本表（20→27），该 7 仓其后转公开 / 归档或合并删除，均不再属于适用范围；2026-12-29 `demo2` 随远程改名同步为 `Whale`（已自带 dependabot，不属豁免）。
 >
-> **2026-11-08 修订（过渡态结束）**：`dsh-superagent` 已转 **public**（远程实测 `visibility=public`），并已在仓内补 `.github/dependabot.yml`（npm 与 github-actions 两生态，`cooldown.default-days: 7`，§19.1），故从本表移出，13 → 12 仓。原 2026-11-07 过渡态说明中「`desired-state.json` 与其远程仓库均仍为 `private`、切换前豁免继续有效」已不再成立，由本条事实替代。
->
-> **2026-11-08 修订（公开基线切换，同上日稍后）**：`dsh-superagent` 旧仓已远程改名为 `dsh-superagent-archive` 并设为 **private**（只读存档，保留原 Issue/PR/Release/tag）；该私有仓 `allow_auto_merge=false`（§19.2 平台缺口），登记入本表，12 → 13 仓。`dsh-superagent` 同名新仓仍为 **public**（`desired-state.json` 与 §4 表不变），不适用本条。
->
-> **2026-11-17 修订（对账修复批次）**：① 移除 `dsh-superagent-archive` 幽灵行——该仓已于 2026-11-11 远程删除（§四 删除留痕与 §4 2026-11-11 集合差收敛条），本表未同步属遗留；② `DormitoryNotes-Godot` 行随远程改名（2026-11-16）同步为 `DormitoryNotes`。本表 16 → 15 仓。`P0-Murder-Mystery` 同日转私但自带 `.github/dependabot.yml`，不入本表。
->
-> **2026-12-05 修订**：补登记 `AI-Girls-Comic`、`AI-Girls-Assets` 两个私有 content 仓；两仓当前均无包/依赖清单，风险为无自动依赖发现，引入清单后须直接配置 dependabot。本表 15 → 18 仓。`Scan-Memories` 本轮已补 npm + github-actions 配置，故不入本表；`Prompt-Provenance` 因无已声明包清单一并补登。
->
-> **2026-12-13 修订（对账批次）**：`DormitoryNotes` 已转 **public**，移出本表（须自配 `.github/dependabot.yml`）；补登记新仓 `AI-Girls-Anime`（private / content，无依赖清单）。本表 18 → 18 仓。
->
-> **2026-12-29 修订（AIGC 审查批次）**：补登记 `AI-Girls-Shooter`（private / content，无依赖清单）。本表 19 → 20 仓。
->
-> **2026-12-16 修订（增补批次）**：补登记新仓 `SpiritPal-Local`（private / tool / maintenance，SpiritPal 私有资产备份仓，无独立依赖清单）。本表 18 → 19 仓。
->
-> **2026-12-29 修订（账号级漂移收敛，ADR-0031）**：补登记 7 个私有 content 仓 `Douyin-InterestCard-EmotionSoda`、`TraeXmasTree`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle`；均无包/依赖清单，风险为无自动依赖发现，引入清单后须直接配置 dependabot。原 `demo2` 随远程改名为 `Whale`（已自带 dependabot，不入本表）。本表 20 → 27 仓。
+> **2026-12-30 规范审查重整**：以 `desired-state.json` 与平台实测为准——移除 4 个已归档行（`MirrorDuo`、`OrbitCube`、`Object-Atlas`、`Subject-Courseware-Studio`）和 3 个已自配 dependabot 的 `Website-*` 行；补登 2 个漏报私有仓（`Image-DuoModel-Local`、`Superagent-Demo`）。本表由 20 行（与旧标题「27 仓」不符）重整为 **15 仓**（与标题一致），并由 `check-governance-consistency.sh` 校验表行数、仓存在性与适用条件。
 
-### 11.2 `ARCHITECTURE.md` 豁免（20 仓）
+### 11.2 `ARCHITECTURE.md` 豁免（19 仓）
 
 | 仓库 | delivery | 理由 | 解除条件 |
 |---|---|---|---|
 | `Agent-Knowledge` | content | 内容即交付物，无代码组件 | 出现可执行组件时 |
 | `Prompt-Library` | content | 同上 | 同上 |
 | `ReSerendipity` | content | 身份/profile 仓，内容即 README | 同上 |
-| `Subject-Courseware-Studio` | content | 同上 | 同上 |
 | `ComfyUI-BatchPromptLoader` | tool | 单文件 ComfyUI 插件（15 跟踪文件），无分层 | 拆出多组件时 |
 | `Github-Repo-Scan` | tool | 单入口脚本 + 一个 dashboard（47 文件） | 组件数增加时 |
 | `Nekogal-DL` | tool | 单入口爬虫（64 文件） | 同上 |
 | `MiniMax-H3-Lite-Local` | tool | 资产备份仓（`overlay/local/`），无代码架构；365 文件不构成复杂度 | 该仓转为工程项目时 |
 | `SpiritPal-Local` | tool | 资产备份仓（`overlay/AGENTS.md`、`overlay/local/` 等），无代码架构；509 跟踪文件不构成复杂度 | 该仓转为工程项目时 |
 | `BookSpine-Wall` | tool | 单文件 HTML 交付（`index.html` 即项目本体），无分层组件；证据与文档随仓 | 拆出多组件或引入构建链时 |
-| `MirrorDuo` | tool | 单文件 HTML 交付 + 素材副本（`index.html` + `assets/`），无分层组件 | 同上 |
-| `demo2` | content | 交付物是视觉小说本体（`src/story/` 剧本 JSON + `src/assets/` 素材 + 单一 Vite 前端）；`src/engine/`、`src/components/` 是同一交付的内部实现，不构成多个可独立部署的组件，按 §12.5 第 3 行 `content` 档豁免 | 出现独立可部署组件（后端服务、独立 CLI/插件、需分别发版的分包）时 |
+| `Whale` | content | 交付物是视觉小说本体（`src/story/` 剧本 JSON + `src/assets/` 素材 + 单一 Vite 前端）；`src/engine/`、`src/components/` 是同一交付的内部实现，不构成多个可独立部署的组件，按 §12.5 第 3 行 `content` 档豁免 | 出现独立可部署组件（后端服务、独立 CLI/插件、需分别发版的分包）时 |
 | `AI-Girls-Shooter` | content | 交付物是 HTML5 Canvas 游戏本体（`index.html` + `js/` + `css/` + `assets/`）；前端脚本与素材是同一交付的内部实现，无分层可独立部署组件，按 §12.5 第 3 行 `content` 档豁免 | 出现独立可部署组件（后端服务、独立 CLI/插件、需分别发版的分包）时 |
+| `AI-Girls-Assets` | content | 内容 / 素材即交付物，无独立代码架构，按 §12.5 第 3 行 `content` 档豁免 | 出现可执行组件时 |
+| `AI-Girls-Anime` | content | 内容 / 素材即交付物，无独立代码架构，按 §12.5 第 3 行 `content` 档豁免 | 同上 |
+| `AI-Girls-Comic` | content | 内容 / 素材即交付物，无独立代码架构，按 §12.5 第 3 行 `content` 档豁免 | 同上 |
+| `Image-DuoModel-Local` | tool | 私有本地资产备份仓（`overlay/` 与合并脚本），无独立分层代码架构；与 `MiniMax-H3-Lite-Local` 同型 | 该仓转为工程项目时 |
+| `Superagent-Demo` | tool | 写链路验证试验田，仅有 README 与 `.github/`，无应用代码组件 | 出现应用代码或多组件时 |
+| `Saltline-plus` | tool | 单组件静态浏览器游戏增强版（单页入口 + 构建 / 校验脚本），无独立多组件 | 拆出多组件或引入独立可部署后端时 |
+| `winlator-app` | tool | 上游 Winlator Android 应用源码镜像（单 app 模块），非本账号多组件自研工程 | 出现多模块或自研扩展时 |
+| `Fake-AI-Prank` | tool | 单进程本地整蛊工具（`server/` 托管 `public/` 静态页与预写数据），无独立多组件 | 拆出多组件时 |
 
-> 其余 `tool` 仓（`GameShell`、`Image-Scrapers`、`ComfyUI-Exp`、`Website-Site-Toolchain`、`OrbitCube`）跟踪文件均 >100 且多组件，须写 `ARCHITECTURE.md`；`OrbitCube` 已于 2026-11-08 落地该文件。（2026-11-07：原列出的 `Unity` 已随 §四 删除留痕移出台账——`GET /repos/ReSerendipity/Unity` 404，从本句移除；其余四仓不变。）
+> 其余 `tool` 仓（`GameShell`、`Image-Scrapers`、`ComfyUI-Exp`、`Website-Site-Toolchain`）跟踪文件均 >100 且多组件，须写 `ARCHITECTURE.md` 且均已落地；`OrbitCube` 已于 2026-12-29 归档，不再要求。（2026-11-07：原列出的 `Unity` 已随 §四 删除留痕移出台账，从本句移除。）
 >
-> **2026-12-14 补登记**：`demo2`（private / content，1316 跟踪文件）此前未在本表登记，按 §12.5 第 3 行 `content` 档补入，10 → 11 仓。同批次复核 §11.1：`demo2` 与 `Eirlys` 现已各自带 `.github/dependabot.yml`（npm + `github-actions`，`cooldown.default-days: 7`），不属依赖豁免对象，故不入 §11.1。
+> **历史修订（2026-12-14～2026-12-29，摘要）**：2026-12-14 补登记 `demo2`（10→11）；2026-12-16 补登记 `SpiritPal-Local`（11→12）；2026-12-29 AIGC 审查补登记 `AI-Girls-Shooter`（12→13）；2026-12-29 ADR-0031 将 `demo2` 随远程改名同步为 `Whale` 并把 7 个抖音 `content` 仓暂挂补入（13→20，原文旧标题与表行数不符），该 7 仓其后转公开 / 归档或合并删除，不再属于适用范围。
 >
-> **2026-12-29 补登记（AIGC 审查批次）**：`AI-Girls-Shooter`（private / content）按 §12.5 第 3 行 `content` 档补入，12 → 13 仓。
->
-> **2026-12-16 补登记**：`SpiritPal-Local`（private / tool，509 跟踪文件）为 SpiritPal 私有资产备份仓，同型于 `MiniMax-H3-Lite-Local`，无代码架构；补入本表，11 → 12 仓。
->
-> **2026-12-29 补登记（账号级漂移收敛，ADR-0031）**：`demo2` 随远程改名同步为 `Whale`；补入 7 个私有 `content` 仓（`Douyin-InterestCard-EmotionSoda`、`TraeXmasTree`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle`），均按 §12.5 第 3 行 `content` 档豁免。本表 13 → 20 仓。
+> **2026-12-30 规范审查重整**：按 `desired-state.json` 与非归档非 `backup` 仓实测——移除 2 个已归档行（`Subject-Courseware-Studio`、`MirrorDuo`）；`demo2` 行改为现名 `Whale`；补登 8 个缺 `ARCHITECTURE.md` 且未登记的适用仓（3 个 `content`：`AI-Girls-Assets`、`AI-Girls-Anime`、`AI-Girls-Comic`；5 个 `tool`：`Image-DuoModel-Local`、`Superagent-Demo`、`Saltline-plus`、`winlator-app`、`Fake-AI-Prank`）。本表由 13 行（与旧标题「20 仓」不符）重整为 **19 仓**（与标题一致；`content` 8 条覆盖全部非归档 `content` 仓），并由 `check-governance-consistency.sh` 校验表行数、仓存在性、适用条件与 `content` 全覆盖。
 
 ### 11.3 不建、不迁（口径固化）
 

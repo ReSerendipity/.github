@@ -26,6 +26,7 @@
   `tracked_agents_allow` 前缀例外（私有资产备份仓）。
 - 归档状态：archived 仓 README 必须含「状态：暂时归档」声明；非归档仓不得保留该声明
   （§15.7 / §18.1）。
+- 仓库描述：非空、≤350 字符、`中文 | English` 双语格式（§21，2026-12-30 增补）。
 - 复用工作流 SHA 固定：pinned_ref 为空时跳过（阶段 4 前）；非空时逐个调用点断言；
   私有仓的调用点对当前凭据不可见时记 UNVERIFIABLE（与 check_repo 同口径），公开仓读取失败仍记 fatal。
 - exceptions（rewq）：只校验 `.gitignore` 仍排除声明的 scope，不限制正常提交。
@@ -183,6 +184,19 @@ def check_repo(owner, spec, template_text):
         out["drift"].append(
             f"归档状态 archived={bool(facts.get('archived'))} ≠ 期望 {want_archived}"
         )
+
+    # §21 仓库描述：非空、中英双语分隔、≤350 字符（2026-12-30 增补）。
+    desc = (facts.get("description") or "").strip()
+    if not desc:
+        out["drift"].append("仓库描述缺失（§21）")
+    elif len(desc) > 350:
+        out["drift"].append(f"仓库描述超过 350 字符（{len(desc)} 字符，§21）")
+    else:
+        parts = [part.strip() for part in desc.split("|")]
+        zh_ok = any("\u4e00" <= ch <= "\u9fff" for ch in parts[0])
+        en_ok = len(parts) == 2 and any(ch.isascii() and ch.isalpha() for ch in parts[1])
+        if len(parts) != 2 or not zh_ok or not en_ok:
+            out["drift"].append("仓库描述不符合 §21 双语格式（应为「中文 | English」）")
 
     branch = facts.get("default_branch")
     if branch != "main":

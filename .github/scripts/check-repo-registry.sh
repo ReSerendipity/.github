@@ -7,6 +7,7 @@ set -uo pipefail
 
 REPO_ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 GUIDELINES="$REPO_ROOT/governance/REPOSITORY_GUIDELINES.md"
+DESIRED="$REPO_ROOT/governance/desired-state.json"
 OWNER=${REGISTRY_OWNER:-ReSerendipity}
 
 # §1 认可的例外：系统保留名不按 Train Case 判定。
@@ -21,6 +22,7 @@ if ! sort --version 2>/dev/null | grep -q 'GNU coreutils'; then
 fi
 
 [ -f "$GUIDELINES" ] || { err "找不到 $GUIDELINES"; exit 2; }
+[ -f "$DESIRED" ] || { err "找不到 $DESIRED"; exit 2; }
 # 离线注入（REGISTRY_REMOTE_TSV）供门禁反例测试使用；线上未设置时仍要求 gh。
 if [ -z "${REGISTRY_REMOTE_TSV:-}" ]; then
   command -v gh >/dev/null 2>&1 || { err "需要 gh（只读取数），本机未找到"; exit 2; }
@@ -146,10 +148,28 @@ $(cut -f1 "$REMOTE_TSV")
 EOF
 
 # 差集 C：名称违反 §1（含下划线，或某个短横线分段不以大写开头）。
-# 豁免来源有两个：§1 认可的系统保留名，以及 §4 里那行「已登记命名例外」——
-# 后者把品牌名与尚未处理的改名债务显式记在文档里，避免检查器长期报红而被当成噪声忽略。
-DOC_EXEMPT=$(grep -oE '已登记命名例外.*' "$GUIDELINES" 2>/dev/null | tail -1 |
-  sed 's/.*：//' | tr '、' '\n' | sed 's/^[ \t]*//;s/[ \t]*$//' | grep -v '^$' || true)
+# 豁免来源有两个：§1 认可的系统保留名（EXEMPT_NAMES），以及
+# governance/desired-state.json 中 naming_class=exception 的登记例外（2026-12-30 起
+# 改由 JSON 单一事实来源派生，不再 grep §4 尾行文案；避免文档改写导致豁免静默失效）。
+if command -v python3 >/dev/null 2>&1; then
+  PY=python3
+elif command -v python >/dev/null 2>&1; then
+  PY=python
+else
+  err "需要 python3 或 python 解析 desired-state.json 命名例外"
+  exit 2
+fi
+DOC_EXEMPT=$("$PY" - "$DESIRED" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8-sig") as handle:
+    data = json.load(handle)
+for repo in data.get("repos", []):
+    if isinstance(repo, dict) and repo.get("naming_class") == "exception":
+        print(repo.get("name", ""))
+PY
+) || { err "解析 desired-state.json 命名例外失败"; exit 2; }
 
 NONCONFORMING=""
 while IFS= read -r n; do
@@ -188,7 +208,7 @@ echo "  口径说明：users/<owner>/repos 只返回公开仓，表内标为 pri
   echo "  另有 1 个 DMCA 451 fork（VIctory-NVIDIA）按不可核验豁免处理，不登记、不参与差集 B/C；见 GOVERNANCE-EXCLUSIONS.md §十三。"
   echo "  本脚本只排除 11 个备份仓；另有 3 个可核验上游 fork（ADR-0031）与 1 个不可核验 fork 按非自有对象豁免；§10 审计的 73 项排除见 check-release-standard.sh。"
 if [ -n "$DOC_EXEMPT" ]; then
-  echo "  命名欠账（§4 已登记、待远程改名授权后消解，本轮不参与差集 C）：$(echo "$DOC_EXEMPT" | tr '\n' ' ')"
+  echo "  命名例外（desired-state naming_class=exception，不参与差集 C）：$(echo "$DOC_EXEMPT" | tr '\n' ' ')"
 fi
 echo ""
 

@@ -6,7 +6,7 @@
 
 - `ADR-NNNN-<kebab-title>.md`，四位递增，不复用编号。
 - 状态取值：`Proposed` / `Accepted` / `Superseded by ADR-XXXX` / `Rejected`。
-- 每篇必含：状态、日期、决策者、背景、决策、后果（含代价）、不采用的方案。
+- 每篇必含：状态、日期、决策者、背景、决策、后果（含代价）、不采用的方案。**历史从宽（2026-12-30 说明）**：ADR-0005、0018、0021、0024～0029 早于该格式统一时点，缺「不采用的方案」一节；按 ADR 不可变原则不改正文，自 ADR-0030 起严格执行。
 
 ## 索引
 
@@ -41,7 +41,6 @@
 | [ADR-0027](ADR-0027-visibility-change-guard-and-private-scanning-gap.md) | 可见性变更为不可逆平台动作（§6 二次确认 + 24h 复核）；drift-audit 加日检把发现窗口压到 1 天；私有仓 secret scanning 不可用，明文口令保险库维持现状并如实记录补偿控制 | Accepted |
 | [ADR-0028](ADR-0028-derive-inventory-from-desired-state.md) | §4 台账改为由 `desired-state.json` 派生（`regen-inventory.py`）：两张表与标题计数生成、`naming_class`/`naming_reason` 进 JSON、`--check` 入 CI 作业并自带正反例；徽章/SVG/ARCHITECTURE 计数不生成，继续由一致性脚本校验 | Accepted |
 | [ADR-0029](ADR-0029-section4-narrative-outsourcing.md) | §4 表后 81 行变更叙事（2026-10-13～12-13）逐字迁入 `_archive/change-notes/`，§4 只留指针；不整体拆规范、不迁「已登记命名例外」取数行；如实记录未满 §18.4 的 90 天门槛 | Accepted |
-
 | [ADR-0030](ADR-0030-local-dco-commit-msg-hook.md) | DCO 本地 commit-msg 强制钩子：权威模板 + 批量安装器 + 脚手架；§17.2 追加载体说明（不追溯历史、不擅自启用 CI 自动触发） | Accepted |
 | [ADR-0031](ADR-0031-account-drift-convergence.md) | 账号级远端漂移收敛：3 个可核验上游 fork 豁免、8 仓入账（含 `demo2`→`Whale` 归并）、6 个平台作品命名例外、1 个临时仓 `pending_delete` | Accepted |
 | [ADR-0032](ADR-0032-douyin-rename-and-emotionsoda-merge.md) | 抖音四仓改 Train Case（撤销 5 个命名例外）、`soda-shop` 并入 `Douyin-InterestCard-EmotionSoda` 并置 `pending_delete`（85 仓） | Accepted |

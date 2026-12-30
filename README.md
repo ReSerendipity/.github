@@ -28,7 +28,7 @@
 
 - **单一事实来源**：治理正文只在 `governance/`，各仓不复制、只引用；适用条款由 `desired-state.json` 的 `lifecycle × delivery` 派生（§15，两轴模型，ADR-0006）。
 - **85 仓声明式分档**：74 个台账登记仓（命名例外 13 + Train Case 61，§4）+ 11 个密钥/资产备份仓（仅 §3）；`audit-drift.py` 按周检 schedule、手动触发与命中期望状态的 PR 对账期望状态与 GitHub 平台状态（Actions 默认令牌对 36 个私有仓记 `UNVERIFIABLE`，完整核对可用 owner 凭据本地跑，或配置 `GOVERNANCE_READ_PAT` 只读 Secret 后周检远程全覆盖，见 §20.4）。
-- **CI 门禁 + 周检**：本仓 `ci.yml` 六个常驻作业 + 一个手动冒烟作业（Workflow lint / DCO sign-off / self-purify 冒烟 / §4 台账 + 期望状态一致性（公开子集）/ 门禁反例测试（含台账门禁）/ §10 发布标准审计 + python-quality 底线冒烟（仅派发））；另有治理漂移审计与 OSSF Scorecard 周检——2026-10-30 定稿「远程优先、本地最少化」并成文为 §20（ADR-0010）：公开仓 Actions 走免费额度，`schedule` 与 `workflow_dispatch` 并存，本地不承载定期任务。
+- **CI 门禁 + 周检**：本仓 `ci.yml` 为 5 个 push/PR 常驻作业（Workflow lint / DCO sign-off / self-purify 冒烟 / Repository registry（含公开子集一致性，亦随 schedule 运行）/ 门禁反例测试（含台账门禁））+ 2 个按需远端作业（§10 发布标准审计：schedule / workflow_dispatch；python-quality 底线冒烟：仅 workflow_dispatch）；另有治理漂移审计与 OSSF Scorecard 周检——2026-10-30 定稿「远程优先、本地最少化」并成文为 §20（ADR-0010）：公开仓 Actions 走免费额度，`schedule` 与 `workflow_dispatch` 并存，本地不承载定期任务。
 - **家族复用工作流**：`self-purify.yml` 自 2026-10-24 起把「本地治理文档不得被 git 跟踪」设为默认阻断；`python-quality-baseline.yml` 统一覆盖率与 mypy ratchet 质量底线（Image-DuoModel、TTS-MultiModel、SeedVR2-Turbo、MiniMax-H3-Lite 试点接入；2026-10-30 起本仓 `ci.yml` 以 `fixtures/py_smoke` 样例包挂 `workflow_dispatch` 冒烟载体）。
 - **README 双版本与本地 AGENTS.md 制度**：根 `README.md` 对外（§8），`local/README.internal.md` 对内且不入库；根 `AGENTS.md` 单一本地文件（不入库、≤300 行，§7），公开契约入口是 `docs/agent-contract.md`。与账号同名的 profile 仓另按 §8.2 的简历式精简模板执行（一屏、代表项目恰好 2 个 pinned 仓库、不强制展示图与完整双语镜像）。
 - **发布/分发统一规范**：§10 覆盖 release / package / deployment，远端优先、tag 驱动、资产附 `SHA256SUMS.txt`，镜像扫描 Trivy 默认阻断。
@@ -124,7 +124,7 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 
 **查找优先级**：`仓库 .github/` → `仓库根目录` → `仓库 docs/` → 本组织默认。需要项目定制（专属许可、安全设计、模型合规条目）的仓库应自行提供同名文件覆盖默认版本。
 
-**复用工作流**：`.github/workflows/` 中的家族复用工作流由各仓通过 `workflow_call` 接入，调用方应引用已审阅的提交 SHA（如 `desired-state.json` 中登记的 `pinned_ref`），而不是会漂移的 `@main`。`self-purify.yml` 自 2026-10-24 起默认阻断「本地治理文档不得被 git 跟踪」，已登记的例外仓可显式传 `enforce_critical_checks: false`。本仓自身另有六个常驻 CI 作业 + 一个手动冒烟作业（见「核心特性」）；治理漂移审计另由独立工作流承担：已配置只读 Secret `GOVERNANCE_READ_PAT`（§20.4），周检远程覆盖全部 85 仓；未配置时默认令牌对私有仓只能记 `UNVERIFIABLE`，需本地 owner 凭据补齐。
+**复用工作流**：`.github/workflows/` 中的家族复用工作流由各仓通过 `workflow_call` 接入，调用方应引用已审阅的提交 SHA（如 `desired-state.json` 中登记的 `pinned_ref`），而不是会漂移的 `@main`。`self-purify.yml` 自 2026-10-24 起默认阻断「本地治理文档不得被 git 跟踪」，已登记的例外仓可显式传 `enforce_critical_checks: false`。本仓自身另有 5 个 push/PR 常驻 CI 作业 + 2 个按需远端作业（见「核心特性」）；治理漂移审计另由独立工作流承担：已配置只读 Secret `GOVERNANCE_READ_PAT`（§20.4），周检远程覆盖全部 85 仓；未配置时默认令牌对私有仓只能记 `UNVERIFIABLE`，需本地 owner 凭据补齐。
 
 ### 维护原则
 

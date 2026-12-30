@@ -115,6 +115,7 @@ def check_root(root: Path) -> int:
 
     invalid_fields: list[str] = []
     missing_distribution: list[str] = []
+    naming_errors: list[str] = []
     used_distributions: set[str] = set()
     used_lifecycles: set[str] = set()
     for repo in repos:
@@ -124,6 +125,16 @@ def check_root(root: Path) -> int:
         lifecycle = repo.get("lifecycle")
         delivery = repo.get("delivery")
         dist = repo.get("distribution")
+        naming_class = repo.get("naming_class")
+        naming_reason = repo.get("naming_reason")
+        if naming_class not in (None, "exception"):
+            naming_errors.append(f"{name}: naming_class={naming_class!r}")
+        if naming_class == "exception" and not (
+            isinstance(naming_reason, str) and naming_reason.strip()
+        ):
+            naming_errors.append(f"{name}: naming_class=exception 缺少 naming_reason")
+        if naming_class != "exception" and naming_reason:
+            naming_errors.append(f"{name}: 非 exception 仓不应填写 naming_reason")
         if lifecycle not in lifecycles:
             invalid_fields.append(f"{name}: lifecycle={lifecycle!r}")
         else:
@@ -149,6 +160,7 @@ def check_root(root: Path) -> int:
             and not staged_private_service
         ):
             missing_distribution.append(str(name))
+    expect(not naming_errors, "命名例外字段不合法：" + "；".join(naming_errors))
     expect(not invalid_fields, "字段引用无规则：" + "；".join(invalid_fields))
     expect(not missing_distribution, "requires_distribution 但仅 distribution=none：" + "；".join(missing_distribution))
 
