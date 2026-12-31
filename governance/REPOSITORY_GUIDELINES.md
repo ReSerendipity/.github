@@ -103,7 +103,7 @@
 | AI-Girls-Comic | private | content |
 | Android-IconAutoArrange | public | release |
 | Bilibili-Follow-Manager | private | tool |
-| BookSpine-Wall | private | tool |
+| BookSpine-Wall | public | tool |
 | Card-Studio | public | release |
 | ChatGPT-Timezone-Fix | public | tool |
 | ComfyUI-BatchPromptLoader | public | tool |
@@ -666,7 +666,7 @@ updated: YYYY-MM-DD
 10. **社区健康文件分档（2026-11-03 新增）**：
     | 文件 | 范围 | 豁免 / 位置说明 |
     |---|---|---|
-    | `SECURITY.md` | **全部公开仓** | 无豁免。已存在 `docs/SECURITY.md` 或 `.github/SECURITY.md` 视为合规，不迁 |
+    | `SECURITY.md` | **全部公开仓** | 无豁免。已存在 `docs/SECURITY.md` 或 `.github/SECURITY.md` 视为合规，不迁；仓库 Settings → Security 须开启 Private vulnerability reporting，保证报告入口可用 |
     | `CODE_OF_CONDUCT.md` | **全部公开仓** | 无豁免 |
     | `CONTRIBUTING.md` | **公开 `release` / `service` / `policy`** | 公开 `tool` / `content` 不强制（无外部贡献流） |
     | `LICENSE` | 公开仓 | §11 已登记 `.github` 与身份仓豁免 |
@@ -675,10 +675,10 @@ updated: YYYY-MM-DD
     | `.github/ISSUE_TEMPLATE` / `PULL_REQUEST_TEMPLATE.md` | 不强制 | 公开仓已覆盖过半；硬补会向 tool 仓塞模板噪音 |
 11. **AI 代码审查机器人（CodeRabbit，2026-12-31 新增，ADR-0034）**：
     - **仓内配置**：公开非归档仓必须包含 `.coderabbit.yaml`，内容从 `governance/templates/coderabbit.template.yaml` 派生（`scaffold-repo.sh --public` 自动生成）。统一口径：中文评审（`language: zh-CN`）、`enable_free_tier: true`、`reviews.profile: chill`、忽略锁文件 / 构建产物 / `CHANGELOG*.md` / `_archive/**`，并提示评审遵守本治理规范；具体以模板为准。
-    - **账号级仓库访问**：CodeRabbit GitHub App（installation `199659021`）使用 **`Only select repositories`**，名单必须等于**账号当前全部公开仓**（含 fork 与归档公开仓；2026-12-31 登记为 52 个：29 个自有活跃 + 4 个 fork + 19 个归档）。**不选 `All repositories`**——它会把全部私有仓一并纳入（私有仓审查为付费 / 试用档，当前不接入）。
+    - **账号级仓库访问**：CodeRabbit GitHub App（installation `199659021`）使用 **`Only select repositories`**，名单必须等于**账号当前全部公开仓**（含 fork 与归档公开仓；2026-12-31 初次登记 52 个，同日晚 `BookSpine-Wall` 转公开后增至 53 个：30 个自有活跃 + 4 个 fork + 19 个归档）。**不选 `All repositories`**——它会把全部私有仓一并纳入（私有仓审查为付费 / 试用档，当前不接入）。
     - **日常维护只能网页手工操作**：GitHub 不提供「只选所有公开仓」或按可见性自动同步的安装选项，个人账号凭据也不能通过 API 改安装名单（实测 `PUT /user/installations/199659021/repositories/<id>` 返回 403；`GET /user/installations` 需 GitHub App user token）。因此：公开仓新增或私有转公开后，owner 须在 `https://github.com/settings/installations/199659021` 勾选该仓并保存；仓库转私有或删除后须移除勾选（避免私有仓留在付费审查范围）。保存后页面跳转 CodeRabbit 登录回调属正常，GitHub 侧已生效。
     - **校验分工**：`audit-drift.py` 对公开非归档仓断言 `.coderabbit.yaml` 存在，缺失判 DRIFT（`§12.5 条款 11`）；账号级安装名单无法经 API 核验，靠本条流程与新建仓 / 可见性变更时的人工核对。
-    - **免费口径**：公开仓免费；CodeRabbit 免费政策或配额变化时，复查是否需调整名单与配置。
+    - **免费口径**：公开仓免费；实测（2026-12-31，`BookSpine-Wall` PR #1）免费档对 **少于 10 stars** 的仓库不发自动评审（PR 只收到 skip 说明），评论 `@coderabbitai review` 可手动触发且可正常完成评审；达到 10 stars 后恢复自动评审。CodeRabbit 免费政策或配额变化时，复查是否需调整名单与配置。
 
 **纪律**：三份模板只写真实通道与承诺（DCO、测试命令、报告入口），不复制别人的正文；`SECURITY.md` 中的漏洞报告入口必须指向本仓 `security/advisories/new`。
 
@@ -1078,7 +1078,7 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 1. **远端载体优先**：每条可执行检查必须有远端载体——PR / 推送门禁、`schedule`（公开仓走免费分钟数）、或 `workflow_dispatch` 手动，三者按 §15.2 频度择一或并存。**本地机器不得承载任何定时任务**。
 2. **天然本地载体**（允许、且只能留在本地）：`.githooks/pre-push`（私有仓无服务器侧保护的替代控制，ADR-0004）、`check-agents-md-size.sh`（AGENTS.md 不入库，CI 不可见）、`scaffold-repo.sh`（建仓动作），以及第 4 条补齐前的私有仓完整核对。
 3. **口径一致**：远端与本地跑同一脚本、同一退出码纪律（0=clean；1=gap/drift/FAIL；2=无法判定时失败关闭），不得出现「同一承诺两种判定」。
-4. **私有仓远端盲区（可选补齐）**：Actions 默认令牌对 36 个私有仓记 `UNVERIFIABLE`（§12.5 条款 6）；可配置只读 fine-grained PAT 到本仓 Secret `GOVERNANCE_READ_PAT`（权限取最小：Contents / Metadata / Administration 只读，设到期日）。`drift-audit.yml` 在 **schedule / workflow_dispatch** 使用它，**PR 触发表达式层固定回退默认令牌**——Secret 不进任何 PR 运行上下文。配置后周检即远程覆盖 85 仓，无需 owner 本机凭据；同时按「远程可见而 desired-state 无」判 DRIFT，自动发现未登记仓（公开仓无需 PAT，私有仓需 PAT）。
+4. **私有仓远端盲区（可选补齐）**：Actions 默认令牌对 35 个私有仓记 `UNVERIFIABLE`（§12.5 条款 6）；可配置只读 fine-grained PAT 到本仓 Secret `GOVERNANCE_READ_PAT`（权限取最小：Contents / Metadata / Administration 只读，设到期日）。`drift-audit.yml` 在 **schedule / workflow_dispatch** 使用它，**PR 触发表达式层固定回退默认令牌**——Secret 不进任何 PR 运行上下文。配置后周检即远程覆盖 85 仓，无需 owner 本机凭据；同时按「远程可见而 desired-state 无」判 DRIFT，自动发现未登记仓（公开仓无需 PAT，私有仓需 PAT）。
 5. **私有仓不加定时作业**：私有仓 Actions 分钟数受账号账单限制（§10.6 实测欠账），不得为其新增 `schedule`。
 
 **代价（如实写明）**：远端载体受 GitHub 可用性影响；`UNVERIFIABLE`/`PARTIAL` 不是通过——未配置 `GOVERNANCE_READ_PAT` 时，私有仓完整核对仍依赖 owner 本地凭据（第 2 条）。

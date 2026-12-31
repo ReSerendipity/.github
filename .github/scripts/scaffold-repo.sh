@@ -144,7 +144,8 @@ if [ "$VISIBILITY" = "public" ]; then
   cp "$CODERABBIT_TEMPLATE" .coderabbit.yaml
   awk '/^# 安全策略 — /{p=1} p' "$SECURITY_TEMPLATE" \
     | sed "s/<Repo-Name>/$NAME/; s/<owner>/$OWNER/; s/<repo>/$NAME/" > SECURITY.md
-  awk '/^# 行为准则 — /{p=1} p' "$COC_TEMPLATE" | sed "s/<Repo-Name>/$NAME/" > CODE_OF_CONDUCT.md
+  awk '/^# 行为准则 — /{p=1} p' "$COC_TEMPLATE" \
+    | sed "s/<Repo-Name>/$NAME/; s/<owner>/$OWNER/; s/<repo>/$NAME/" > CODE_OF_CONDUCT.md
   case "$DELIVERY" in
     release|service|policy)
       awk '/^# 贡献指南 — /{p=1} p' "$CONTRIBUTING_TEMPLATE" | sed "s/<Repo-Name>/$NAME/" > CONTRIBUTING.md ;;

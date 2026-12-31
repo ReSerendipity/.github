@@ -24,7 +24,6 @@ reviews:
     auto_incremental_review: true
     drafts: false
     ignore_title_keywords:
-      - "WIP"
       - "DO NOT MERGE"
       - "chore(release)"
       - "chore(main): release"
@@ -42,6 +41,6 @@ reviews:
     - "!**/*.min.js"
   path_instructions:
     - path: "**/*"
-      instructions: "仓库遵循 ReSerendipity/.github/governance 治理规范（README 有链接）。评审优先关注：正确性、边界条件、安全（密钥/命令注入/依赖风险）、资源泄漏、跨平台（Windows/Linux/macOS）兼容；不要求补充注释，不建议引入新的第三方依赖。"
+      instructions: "仓库遵循 ReSerendipity/.github 的治理规范（治理链接见 `docs/agent-contract.md`）。评审优先关注：正确性、边界条件、安全（密钥/命令注入/依赖风险）、资源泄漏、跨平台（Windows/Linux/macOS）兼容；不要求补充注释，不建议引入新的第三方依赖。"
 chat:
   auto_reply: true

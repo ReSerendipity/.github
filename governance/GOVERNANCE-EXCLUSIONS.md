@@ -171,12 +171,11 @@
 
 [§12.5](REPOSITORY_GUIDELINES.md#125-通用工程件覆盖2026-11-03-新增) 要求非归档、非 `backup` 仓补齐四类厂商中立工程件。下列仓按分档豁免，登记以免被误判为漏项。
 
-### 11.1 私有仓 `dependabot.yml` 豁免（15 仓）
+### 11.1 私有仓 `dependabot.yml` 豁免（14 仓）
 
 | 仓库 | 理由 | 风险（显式声明） | 解除条件 |
 |---|---|---|---|
 | `Agent-Knowledge` | 私有仓 `allow_auto_merge=false`（§19.2 平台缺口），PR 只能人工合 | **依赖漏洞无自动发现** | 升级 Pro 后 `allow_auto_merge` 可用，或改为人工季度 `pip-audit` |
-| `BookSpine-Wall` | 同上；本仓零运行时依赖（单页 HTML + 原生 JS），无依赖清单可扫 | 同上（无依赖清单，实际暴露面为零） | 同上；若引入依赖清单则改为直接配置 dependabot |
 | `Image-Scrapers` | 同上 | 同上（且该仓 `node_modules/` 已入库，见独立议题） | 同上 |
 | `MiniMax-H3-Lite-Local` | 同上；本仓为资产备份仓，无独立依赖清单 | 同上 | 同上 |
 | `SpiritPal-Local` | 同上；本仓为资产备份仓，无独立依赖清单 | 同上 | 同上 |
@@ -197,6 +196,8 @@
 > **历史修订（2026-10-24～2026-12-29，摘要）**：2026-11-07 `Unity` 移出（14→13）；2026-11-08 `dsh-superagent` 公开化移出（13→12），同日晚些时候旧仓改名为存档仓再入表（12→13）；2026-11-17 移除已删除的 `dsh-superagent-archive`、`DormitoryNotes-Godot` 随远程改名同步为 `DormitoryNotes`（原文记 16→15，中间增加项未在本摘要展开）；2026-12-05 补登 `AI-Girls-Comic` / `AI-Girls-Assets` / `Prompt-Provenance`（15→18）；2026-12-13 `DormitoryNotes` 转公开移出、补登 `AI-Girls-Anime`（18→18）；2026-12-16 补登 `SpiritPal-Local`（18→19）；2026-12-29 AIGC 审查补登 `AI-Girls-Shooter`（19→20）；同日 ADR-0031 曾把 7 个抖音 `content` 仓暂挂入本表（20→27），该 7 仓其后转公开 / 归档或合并删除，均不再属于适用范围；2026-12-29 `demo2` 随远程改名同步为 `Whale`（已自带 dependabot，不属豁免）。
 >
 > **2026-12-30 规范审查重整**：以 `desired-state.json` 与平台实测为准——移除 4 个已归档行（`MirrorDuo`、`OrbitCube`、`Object-Atlas`、`Subject-Courseware-Studio`）和 3 个已自配 dependabot 的 `Website-*` 行；补登 2 个漏报私有仓（`Image-DuoModel-Local`、`Superagent-Demo`）。本表由 20 行（与旧标题「27 仓」不符）重整为 **15 仓**（与标题一致），并由 `check-governance-consistency.sh` 校验表行数、仓存在性与适用条件。
+>
+> **2026-12-31 可见性变更**：`BookSpine-Wall` 按 §6 流程由 private 转 public，从本表移出（15→14 仓）；同时按公开仓补齐 `.github/dependabot.yml`、`.coderabbit.yaml` 等公开仓必需件。§11.2 的单文件 HTML `ARCHITECTURE.md` 豁免保留。
 
 ### 11.2 `ARCHITECTURE.md` 豁免（19 仓）
 
