@@ -48,6 +48,7 @@
 | README 图真实性 | `REPOSITORY_GUIDELINES.md` §8.1 | `readme-image-provenance.yml` | 新图换名、记录来源、不得伪造 UI |
 | 期望状态本地 wiring | `desired-state.json` + 本地 workflow/文件 | `check-desired-state.py` | 离线自检；不替代远端漂移审计 |
 | workflow 供应链 | 各仓 `.github/workflows/**`、规范 §19.4 | `check-action-pins.py`、`drift-audit.yml` | 阻断（`--fail-on-tag`）；`uses:` 钉 40 位 SHA，归档仓按 lifecycle 豁免 |
+| AI 代码审查（CodeRabbit） | 公开非归档仓 `.coderabbit.yaml`、规范 §12.5 条款 11 / ADR-0034 | `audit-drift.py` 必需文件断言；`scaffold-repo.sh --public` 生成 | 安装名单 = 全部公开仓（Only select），在 GitHub 安装设置页手选；新增公开仓 / 转私有 / 删仓时同步勾选或移除 |
 
 ## 3. 维护者索引
 

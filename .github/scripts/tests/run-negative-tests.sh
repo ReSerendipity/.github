@@ -106,14 +106,16 @@ run_case "scaffold 私有 tool 只出 editorconfig + CODEOWNERS" 0 \
     && test -f "$1/Scaffold-Private-Test/.editorconfig" \
     && test -f "$1/Scaffold-Private-Test/.github/CODEOWNERS" \
     && test ! -f "$1/Scaffold-Private-Test/.github/dependabot.yml" \
+    && test ! -f "$1/Scaffold-Private-Test/.coderabbit.yaml" \
     && test ! -f "$1/Scaffold-Private-Test/ARCHITECTURE.md"' \
   "$SCRIPTS/scaffold-repo.sh" "$TMP"
 
-run_case "scaffold 公开 release 出全四件" 0 \
+run_case "scaffold 公开 release 出全五件（含 .coderabbit.yaml）" 0 \
   bash -c 'bash "$0" Scaffold-Public-Test --public --delivery release --repos-root "$1" >/dev/null \
     && test -f "$1/Scaffold-Public-Test/.editorconfig" \
     && test -f "$1/Scaffold-Public-Test/.github/CODEOWNERS" \
     && test -f "$1/Scaffold-Public-Test/.github/dependabot.yml" \
+    && test -f "$1/Scaffold-Public-Test/.coderabbit.yaml" \
     && test -f "$1/Scaffold-Public-Test/ARCHITECTURE.md"' \
   "$SCRIPTS/scaffold-repo.sh" "$TMP"
 

@@ -14,7 +14,7 @@
 - 必需文件：全部仓库需 README.md；delivery=release 另需 CHANGELOG.md 与
   docs/release-governance.md；§12.5 通用工程件按 visibility/delivery 分档
   （非归档非 backup：`.editorconfig` + `.github/CODEOWNERS`；公开仓另需
-  `.github/dependabot.yml` + `SECURITY.md` + `CODE_OF_CONDUCT.md`
+  `.github/dependabot.yml` + `.coderabbit.yaml` + `SECURITY.md` + `CODE_OF_CONDUCT.md`
   （后两者根 / `.github/` / `docs/` 任一即可）；公开 release/service/policy 另需
   `CONTRIBUTING.md`（同样三位置任一）；
   release/service/policy 与 5 个复杂 tool 另需 `ARCHITECTURE.md`）。
@@ -68,6 +68,8 @@ RELEASE_FILES = ("CHANGELOG.md", "docs/release-governance.md")
 COMMON_FILES = (".editorconfig", ".github/CODEOWNERS")
 # §12.5 条款 10：社区健康文件按可见性 / delivery 分档。
 PUBLIC_FILES = (".github/dependabot.yml",)
+# §12.5 条款 11（2026-12-31 新增，ADR-0034）：公开非归档仓必带 CodeRabbit 配置。
+CODERABBIT_FILE = ".coderabbit.yaml"
 SECURITY_FILES = ("SECURITY.md", ".github/SECURITY.md", "docs/SECURITY.md")
 COC_FILES = ("CODE_OF_CONDUCT.md", ".github/CODE_OF_CONDUCT.md", "docs/CODE_OF_CONDUCT.md")
 CONTRIBUTING_FILES = ("CONTRIBUTING.md", ".github/CONTRIBUTING.md", "docs/CONTRIBUTING.md")
@@ -318,6 +320,7 @@ def check_repo(owner, spec, template_text):
             required += list(COMMON_FILES)
             if spec["visibility"] == "public":
                 required += list(PUBLIC_FILES)
+                required.append(CODERABBIT_FILE)  # §12.5 条款 11（ADR-0034）
                 if not any(item in paths for item in SECURITY_FILES):
                     out["drift"].append(
                         "缺少必需文件 SECURITY.md（根 / .github/ / docs/ 任一，§12.5 条款 10）")

@@ -1,7 +1,7 @@
 # 文档索引（docs/INDEX）
 
-> 最后核对：2026-12-30　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 47 篇 + `.github/` 3 篇 + `local/` 2 篇 = 61 篇；另有 `_archive/` 7 篇，`git ls-files '*.md'` 总计 68 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
+> 最后核对：2026-12-31　｜　维护：文档整理工单 WO-DOC-B01
+> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 48 篇 + `.github/` 3 篇 + `local/` 2 篇 = 62 篇；另有 `_archive/` 7 篇，`git ls-files '*.md'` 总计 69 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
 > **权威顺序**（照 [`governance/README.md`](../governance/README.md)「权威顺序」）：本仓 `governance/` 政策文档 > 各仓 `docs/` > 各仓 `README.md`；本文件只是索引，不承载政策正文。
 
 ## 状态口径
@@ -18,9 +18,9 @@
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
-| [`README.md`](../README.md) | 组织默认社区健康文件与复用工作流的说明入口 | 现行 | 2026-12-30 |
+| [`README.md`](../README.md) | 组织默认社区健康文件与复用工作流的说明入口 | 现行 | 2026-12-31 |
 | `AGENTS.md`（本地，不入库） | 本仓编码代理契约（内联契约 v2 与必读内容）；GitHub 上无此文件，本地 `Read` 使用 | 本地 | 2026-12-13 |
-| [`ARCHITECTURE.md`](../ARCHITECTURE.md) | 本仓结构说明：治理手册 / 模板 / 工作流 / 脚本的分工 | 现行 | 2026-12-30 |
+| [`ARCHITECTURE.md`](../ARCHITECTURE.md) | 本仓结构说明：治理手册 / 模板 / 工作流 / 脚本的分工 | 现行 | 2026-12-31 |
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | 贡献指南（组织级默认） | 现行 | 2026-11-10 |
 | [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) | 行为准则（组织级默认） | 现行 | 2026-11-10 |
 | [`SECURITY.md`](../SECURITY.md) | 安全策略与漏洞披露（组织级默认） | 现行 | 2026-11-10 |
@@ -31,7 +31,7 @@
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
 | [`agent-contract.md`](agent-contract.md) | Agent 契约 v2 的仓内副本，**须与 `governance/templates/agent-contract.md` 逐字节一致**（漂移审计校验） | 现行（模板副本） | 2026-11-10 |
-| [`GOVERNANCE_MAP.md`](GOVERNANCE_MAP.md) | 治理地图、维护者索引、目录职责与构建/运行/测试命令 | 现行 | 2026-11-28 |
+| [`GOVERNANCE_MAP.md`](GOVERNANCE_MAP.md) | 治理地图、维护者索引、目录职责与构建/运行/测试命令 | 现行 | 2026-12-31 |
 
 ## 三、governance/（政策单一事实来源）
 
@@ -39,11 +39,11 @@
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
-| [`README.md`](../governance/README.md) | 治理手册入口：文件分工表、权威顺序、引用方式（含 2026-10-27 允许形态）、新建仓脚手架、变更流程 | 现行 | 2026-12-30 |
-| [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§21（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述） | 现行 | 2026-12-02 |
+| [`README.md`](../governance/README.md) | 治理手册入口：文件分工表、权威顺序、引用方式（含 2026-10-27 允许形态）、新建仓脚手架、变更流程 | 现行 | 2026-12-31 |
+| [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§21（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述、AI 代码审查机器人 CodeRabbit 接入（§12.5 条款 11）） | 现行 | 2026-12-31 |
 | [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-12-30 |
 
-### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0033，编号不重用）
+### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0034，编号不重用）
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
@@ -81,6 +81,7 @@
 | [`ADR-0031-account-drift-convergence.md`](../governance/decisions/ADR-0031-account-drift-convergence.md) | 账号级远端漂移收敛：上游 fork 豁免、命名例外登记、`demo2`→`Whale` 改名归并、临时仓 `pending_delete` | 现行 | 2026-12-29 |
 | [`ADR-0032-douyin-rename-and-emotionsoda-merge.md`](../governance/decisions/ADR-0032-douyin-rename-and-emotionsoda-merge.md) | 抖音四仓改 Train Case（撤销 5 个命名例外）、`soda-shop` 并入 `Douyin-InterestCard-EmotionSoda` 并置 `pending_delete`（85 仓） | 现行 | 2026-12-29 |
 | [`ADR-0033-whale-temp-deploy-repos-pending-delete.md`](../governance/decisions/ADR-0033-whale-temp-deploy-repos-pending-delete.md) | Whale 临时部署 / 中转仓 4 个列入 `pending_delete`、清空已删 `soda-shop`（85 仓不变） | 现行 | 2026-12-30 |
+| [`ADR-0034-coderabbit-public-repo-review.md`](../governance/decisions/ADR-0034-coderabbit-public-repo-review.md) | 公开仓接入 CodeRabbit：`.coderabbit.yaml` 入 §12.5 条款 11、`audit-drift` 必需文件、安装名单 = 全部公开仓（Only select，网页手工维护） | 现行 | 2026-12-31 |
 
 ### 3.3 模板 `templates/`
 
@@ -98,6 +99,7 @@
 | [`SKILL_TEMPLATE.md`](../governance/templates/SKILL_TEMPLATE.md) | Skill 编写模板 | 模板 | 2026-11-10 |
 | [`CODEOWNERS.template`](../governance/templates/CODEOWNERS.template) | 通用 `CODEOWNERS` 模板（`* @ReSerendipity` 单一 owner，可追加例外） | 模板 | 2026-11-29 |
 | [`dependabot.template.yml`](../governance/templates/dependabot.template.yml) | 通用 Dependabot 配置模板（仅 npm 与 github-actions，窗口 weekly） | 模板 | 2026-11-29 |
+| [`coderabbit.template.yaml`](../governance/templates/coderabbit.template.yaml) | 通用 CodeRabbit 评审配置模板（公开仓 `.coderabbit.yaml`，§12.5 条款 11 / ADR-0034） | 模板 | 2026-12-31 |
 | [`editorconfig.template`](../governance/templates/editorconfig.template) | 通用 `.editorconfig` 模板（LF/CRLF 按扩展名与仓库特例） | 模板 | 2026-11-29 |
 | [`gitignore.template`](../governance/templates/gitignore.template) | 通用 `.gitignore` 模板（Python/Node + 本账号特有排除） | 模板 | 2026-11-29 |
 

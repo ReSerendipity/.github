@@ -45,6 +45,7 @@
 | [ADR-0031](ADR-0031-account-drift-convergence.md) | 账号级远端漂移收敛：3 个可核验上游 fork 豁免、8 仓入账（含 `demo2`→`Whale` 归并）、6 个平台作品命名例外、1 个临时仓 `pending_delete` | Accepted |
 | [ADR-0032](ADR-0032-douyin-rename-and-emotionsoda-merge.md) | 抖音四仓改 Train Case（撤销 5 个命名例外）、`soda-shop` 并入 `Douyin-InterestCard-EmotionSoda` 并置 `pending_delete`（85 仓） | Accepted |
 | [ADR-0033](ADR-0033-whale-temp-deploy-repos-pending-delete.md) | Whale 临时部署 / 中转仓 4 个列入 `pending_delete`、清空已删 `soda-shop`（85 仓不变） | Accepted |
+| [ADR-0034](ADR-0034-coderabbit-public-repo-review.md) | 公开仓接入 CodeRabbit：`.coderabbit.yaml` 纳入 §12.5 条款 11、`audit-drift` 必需文件、安装名单 = 全部公开仓（Only select，网页手工维护；不选 All repositories，私有仓不接入） | Accepted |
 
 ## 与规范的关系
 

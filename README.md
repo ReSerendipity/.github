@@ -37,7 +37,7 @@
 
 **① 治理架构：政策源 → 执行层 → 85 仓**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20261230-r1.svg" alt="治理架构：政策源 → 执行层 → 85 仓" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20261231-r1.svg" alt="治理架构：政策源 → 执行层 → 85 仓" width="880">
 
 三层关系：`governance/` 是政策单一事实来源；`.github/workflows` 与 `.github/scripts` 是执行层（CI 门禁、周检审计、只读校验脚本、默认健康文件）；账号下 85 个仓库按 `delivery × lifecycle` 派生适用条款，通过一行治理引用与 `docs/agent-contract.md` 接入。右侧虚线回路表示周检漂移审计把平台状态（新建/改名/删除仓库）对账回填政策源。
 
@@ -114,11 +114,11 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 | `CONTRIBUTING.md` | 贡献指南（Conventional Commits + DCO） |
 | `SECURITY.md` | 安全披露策略（默认版；各仓自带版本优先） |
 | `SUPPORT.md` | 支持渠道说明 |
-| `governance/REPOSITORY_GUIDELINES.md` | 仓库治理规范 §1–§21（命名/分支/密钥备份/两轴分档/发布分发/路径/归档/文档健康/依赖升级/CI 远程化/仓库描述等） |
+| `governance/REPOSITORY_GUIDELINES.md` | 仓库治理规范 §1–§21（命名/分支/密钥备份/两轴分档/发布分发/路径/归档/文档健康/依赖升级/CI 远程化/仓库描述/CodeRabbit 接入（§12.5 条款 11）等） |
 | `governance/GOVERNANCE-EXCLUSIONS.md` | 治理分档与例外登记（11 备份仓豁免、命名例外等） |
 | `governance/desired-state.json` | 85 仓声明式期望状态；漂移审计与一致性检查的数据源 |
-| `governance/decisions/` | ADR-0001~0033 决策记录 |
-| `governance/templates/` | 14 个模板件（含 `agent-contract.md`、`AGENTS_TEMPLATE.md` 等） |
+| `governance/decisions/` | ADR-0001~0034 决策记录 |
+| `governance/templates/` | 15 个模板件（含 `agent-contract.md`、`AGENTS_TEMPLATE.md`、`coderabbit.template.yaml` 等） |
 | `.github/ISSUE_TEMPLATE/` | 通用 Issue 表单（Bug / 功能 / 提问；各仓自带表单优先） |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | 通用 PR 检查清单 |
 
@@ -147,7 +147,7 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 - 治理正文：[`governance/REPOSITORY_GUIDELINES.md`](governance/REPOSITORY_GUIDELINES.md)（§1–§21）
 - 分档与例外：[`governance/GOVERNANCE-EXCLUSIONS.md`](governance/GOVERNANCE-EXCLUSIONS.md)
 - 期望状态：[`governance/desired-state.json`](governance/desired-state.json)（85 仓逐仓定位）
-- 决策记录：[`governance/decisions/`](governance/decisions/)（ADR-0001~0033）
+- 决策记录：[`governance/decisions/`](governance/decisions/)（ADR-0001~0034）
 - 治理手册索引：[`governance/README.md`](governance/README.md)
 - Agent 契约：[`docs/agent-contract.md`](docs/agent-contract.md)
 - 发布文档模板：[`governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md`](governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md)
@@ -190,7 +190,7 @@ This repository hosts no project code. The account is a personal account, so `pr
 
 **① Governance architecture: policy source → execution layer → 85 repos**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20261230-r1.svg" alt="Governance architecture: policy source → execution layer → 85 repos" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20261231-r1.svg" alt="Governance architecture: policy source → execution layer → 85 repos" width="880">
 
 `governance/` is the policy source of truth; `.github/workflows` and `.github/scripts` are the execution layer (CI gates, weekly audits, read-only checks, default health files); the 85 account repositories derive applicable clauses from `delivery × lifecycle` and connect through a one-line governance reference and `docs/agent-contract.md`. The dashed loop on the right shows the weekly drift audit feeding platform changes (repo created/renamed/deleted) back into the ledger.
 
@@ -266,11 +266,11 @@ When a downstream repository does not ship its own file of the same name, GitHub
 | `CONTRIBUTING.md` | Contribution guide (Conventional Commits + DCO) |
 | `SECURITY.md` | Security disclosure policy (default; repo-local version wins) |
 | `SUPPORT.md` | Support channels |
-| `governance/REPOSITORY_GUIDELINES.md` | Repository governance §1–§21 (naming/branching/secret backup/tiering/release-layout/archive/docs-health/dependency-upgrades/CI-remote-first/repo-description) |
+| `governance/REPOSITORY_GUIDELINES.md` | Repository governance §1–§21 (naming/branching/secret backup/tiering/release-layout/archive/docs-health/dependency-upgrades/CI-remote-first/repo-description/CodeRabbit access (§12.5 clause 11)) |
 | `governance/GOVERNANCE-EXCLUSIONS.md` | Tiering & exception registry (11 backup-repo exemptions, naming exceptions, etc.) |
 | `governance/desired-state.json` | Declarative desired state for 85 repos; data source for drift audit and consistency checks |
-| `governance/decisions/` | ADR-0001~0033 decision records |
-| `governance/templates/` | 14 templates including `agent-contract.md` and `AGENTS_TEMPLATE.md` |
+| `governance/decisions/` | ADR-0001~0034 decision records |
+| `governance/templates/` | 15 templates including `agent-contract.md`, `AGENTS_TEMPLATE.md` and `coderabbit.template.yaml` |
 | `.github/ISSUE_TEMPLATE/` | Generic issue forms (Bug / feature / question; repo-local forms win) |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | Generic pull request checklist |
 
@@ -299,7 +299,7 @@ When a downstream repository does not ship its own file of the same name, GitHub
 - Policy text: [`governance/REPOSITORY_GUIDELINES.md`](governance/REPOSITORY_GUIDELINES.md) (§1–§21)
 - Tiering & exceptions: [`governance/GOVERNANCE-EXCLUSIONS.md`](governance/GOVERNANCE-EXCLUSIONS.md)
 - Desired state: [`governance/desired-state.json`](governance/desired-state.json) (per-repo positioning of all 85 repos)
-- Decision records: [`governance/decisions/`](governance/decisions/) (ADR-0001~0033)
+- Decision records: [`governance/decisions/`](governance/decisions/) (ADR-0001~0034)
 - Governance handbook index: [`governance/README.md`](governance/README.md)
 - Agent contract: [`docs/agent-contract.md`](docs/agent-contract.md)
 - Release document template: [`governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md`](governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md)

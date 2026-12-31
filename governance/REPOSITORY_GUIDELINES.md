@@ -632,7 +632,7 @@ updated: YYYY-MM-DD
 
 ### 12.5 通用工程件覆盖（2026-11-03 新增）
 
-**定位**：把市面仓库普遍具备、且**厂商中立**的四类工程件收编进治理，使任何模型厂商或工具接手时不必重新摸索工程约束。厂商私有入口（`CLAUDE.md`、`GEMINI.md`、`.cursor/rules`、`.clinerules`、`.windsurf/rules`、`.github/copilot-instructions.md`、`.github/instructions/**`、`memory-bank/`）**一律不建**——引入即为每家工具维护一份副本，违反「同一事实只留一处权威来源」。
+**定位**：把市面仓库普遍具备、且**厂商中立**的五类工程件收编进治理，使任何模型厂商或工具接手时不必重新摸索工程约束。厂商私有入口（`CLAUDE.md`、`GEMINI.md`、`.cursor/rules`、`.clinerules`、`.windsurf/rules`、`.github/copilot-instructions.md`、`.github/instructions/**`、`memory-bank/`）**一律不建**——引入即为每家工具维护一份副本，违反「同一事实只留一处权威来源」。
 
 **适用范围**：非 `archived` 且非 `backup` 的仓库（按 `desired-state.json` 判定）。
 
@@ -641,11 +641,12 @@ updated: YYYY-MM-DD
 | `.editorconfig` | **全部适用仓** | 无。已有文件保持原状，不覆盖 |
 | `.github/CODEOWNERS` | **全部适用仓** | 无。已有分区清单保持原状，不简化 |
 | `.github/dependabot.yml` | **公开仓全部** | **私有仓**可豁免，须在 `GOVERNANCE-EXCLUSIONS.md` §十一 登记 |
+| `.coderabbit.yaml` | **公开非归档仓全部**（§12.5 条款 11，2026-12-31 新增） | **私有仓**（付费档，当前不接入）、**归档仓**豁免；fork 与上游仓不另设例外（登记仓以 `desired-state.json` 为准） |
 | `ARCHITECTURE.md` | `release` / `service` / `policy`，以及**有多个独立组件的 `tool`** | `content` 仓、无独立代码组件的单文件插件与小工具，须登记 |
 
 **条款**：
 
-1. **不覆盖纪律**：四件中任何已存在的文件一律保持原状。补齐只针对缺失项，避免格式化型回归。
+1. **不覆盖纪律**：五件中任何已存在的文件一律保持原状。补齐只针对缺失项，避免格式化型回归。
    - `.editorconfig` 的既有差异是真实需求（`DraftPeek` 的 Kotlin 段、`VOSR2-Flash` 的 `bat/cmd` CRLF 段），不得用统一模板抹平。
 2. **模板为唯一来源**：新增内容一律从 `governance/templates/` 派生；`scaffold-repo.sh` 建新仓时按 `--visibility` 与 `--delivery` 生成对应件。
 3. **dependabot 冷却期**：`cooldown.default-days` 不得低于 **7**。语义：新版本发布后先等若干天再生成 PR，避开「上游刚发布即升级」的投毒窗口；安全补丁类更新不受冷却影响。
@@ -672,6 +673,12 @@ updated: YYYY-MM-DD
     | `CHANGELOG.md` | `release` | §10.2 |
     | `SUPPORT.md` | 不强制 | 个人账号无支持渠道，写了也是空壳 |
     | `.github/ISSUE_TEMPLATE` / `PULL_REQUEST_TEMPLATE.md` | 不强制 | 公开仓已覆盖过半；硬补会向 tool 仓塞模板噪音 |
+11. **AI 代码审查机器人（CodeRabbit，2026-12-31 新增，ADR-0034）**：
+    - **仓内配置**：公开非归档仓必须包含 `.coderabbit.yaml`，内容从 `governance/templates/coderabbit.template.yaml` 派生（`scaffold-repo.sh --public` 自动生成）。统一口径：中文评审（`language: zh-CN`）、`enable_free_tier: true`、`reviews.profile: chill`、忽略锁文件 / 构建产物 / `CHANGELOG*.md` / `_archive/**`，并提示评审遵守本治理规范；具体以模板为准。
+    - **账号级仓库访问**：CodeRabbit GitHub App（installation `199659021`）使用 **`Only select repositories`**，名单必须等于**账号当前全部公开仓**（含 fork 与归档公开仓；2026-12-31 登记为 52 个：29 个自有活跃 + 4 个 fork + 19 个归档）。**不选 `All repositories`**——它会把全部私有仓一并纳入（私有仓审查为付费 / 试用档，当前不接入）。
+    - **日常维护只能网页手工操作**：GitHub 不提供「只选所有公开仓」或按可见性自动同步的安装选项，个人账号凭据也不能通过 API 改安装名单（实测 `PUT /user/installations/199659021/repositories/<id>` 返回 403；`GET /user/installations` 需 GitHub App user token）。因此：公开仓新增或私有转公开后，owner 须在 `https://github.com/settings/installations/199659021` 勾选该仓并保存；仓库转私有或删除后须移除勾选（避免私有仓留在付费审查范围）。保存后页面跳转 CodeRabbit 登录回调属正常，GitHub 侧已生效。
+    - **校验分工**：`audit-drift.py` 对公开非归档仓断言 `.coderabbit.yaml` 存在，缺失判 DRIFT（`§12.5 条款 11`）；账号级安装名单无法经 API 核验，靠本条流程与新建仓 / 可见性变更时的人工核对。
+    - **免费口径**：公开仓免费；CodeRabbit 免费政策或配额变化时，复查是否需调整名单与配置。
 
 **纪律**：三份模板只写真实通道与承诺（DCO、测试命令、报告入口），不复制别人的正文；`SECURITY.md` 中的漏洞报告入口必须指向本仓 `security/advisories/new`。
 

@@ -135,6 +135,36 @@ class AuditDriftTest(unittest.TestCase):
             out = audit.check_repo("o", spec_row, "# contract\n")
         self.assertTrue(any("allow_auto_merge=false" in item for item in out["drift"]))
 
+    def test_public_repo_requires_coderabbit_config(self):
+        """§12.5 条款 11（ADR-0034）：公开非归档仓缺 .coderabbit.yaml 必须判 drift。"""
+        spec_row = {
+            "name": "Repo", "visibility": "public", "delivery": "tool",
+            "lifecycle": "active", "distribution": ["none"], "risk": [],
+        }
+        facts = {
+            "name": "Repo", "id": "R_4", "private": False, "archived": False,
+            "default_branch": "main", "delete_branch_on_merge": True,
+            "allow_auto_merge": True, "permissions": {"admin": True},
+        }
+        with patch.object(audit, "gh_api", side_effect=fake_api(facts)):
+            out = audit.check_repo("o", spec_row, "# contract\n")
+        self.assertTrue(any("缺少必需文件 .coderabbit.yaml" in item for item in out["drift"]))
+
+    def test_archived_repo_exempt_from_coderabbit_config(self):
+        """归档公开仓按 §12.5 条款 11 豁免 .coderabbit.yaml。"""
+        spec_row = {
+            "name": "Repo", "visibility": "public", "delivery": "tool",
+            "lifecycle": "archived", "distribution": ["none"], "risk": [],
+        }
+        facts = {
+            "name": "Repo", "id": "R_5", "private": False, "archived": True,
+            "default_branch": "main", "delete_branch_on_merge": True,
+            "allow_auto_merge": True, "permissions": {"admin": True},
+        }
+        with patch.object(audit, "gh_api", side_effect=fake_api(facts)):
+            out = audit.check_repo("o", spec_row, "# contract\n")
+        self.assertFalse(any(".coderabbit.yaml" in item for item in out["drift"]))
+
 
 if __name__ == "__main__":
     unittest.main()

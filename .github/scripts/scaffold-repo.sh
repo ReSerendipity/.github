@@ -23,6 +23,7 @@ DCO_HOOK_TEMPLATE="$SCRIPT_DIR/templates/commit-msg"
 EDITORCONFIG_TEMPLATE="$REPO_ROOT/governance/templates/editorconfig.template"
 CODEOWNERS_TEMPLATE="$REPO_ROOT/governance/templates/CODEOWNERS.template"
 DEPENDABOT_TEMPLATE="$REPO_ROOT/governance/templates/dependabot.template.yml"
+CODERABBIT_TEMPLATE="$REPO_ROOT/governance/templates/coderabbit.template.yaml"
 GITIGNORE_TEMPLATE="$REPO_ROOT/governance/templates/gitignore.template"
 ARCH_TEMPLATE="$REPO_ROOT/governance/templates/ARCHITECTURE_TEMPLATE.md"
 SECURITY_TEMPLATE="$REPO_ROOT/governance/templates/SECURITY_TEMPLATE.md"
@@ -69,6 +70,7 @@ case "$DELIVERY" in release|service|tool|content) ;; *) err "--delivery 只支�
 [ -f "$EDITORCONFIG_TEMPLATE" ] || { err "找不到 editorconfig 模板：$EDITORCONFIG_TEMPLATE"; exit 2; }
 [ -f "$CODEOWNERS_TEMPLATE" ] || { err "找不到 CODEOWNERS 模板：$CODEOWNERS_TEMPLATE"; exit 2; }
 [ -f "$DEPENDABOT_TEMPLATE" ] || { err "找不到 dependabot 模板：$DEPENDABOT_TEMPLATE"; exit 2; }
+[ -f "$CODERABBIT_TEMPLATE" ] || { err "找不到 CodeRabbit 模板：$CODERABBIT_TEMPLATE"; exit 2; }
 [ -f "$GITIGNORE_TEMPLATE" ] || { err "找不到 gitignore 模板：$GITIGNORE_TEMPLATE"; exit 2; }
 [ -f "$ARCH_TEMPLATE" ] || { err "找不到 ARCHITECTURE 模板：$ARCH_TEMPLATE"; exit 2; }
 [ -f "$SECURITY_TEMPLATE" ] || { err "找不到 SECURITY 模板：$SECURITY_TEMPLATE"; exit 2; }
@@ -133,12 +135,13 @@ cp "$DCO_HOOK_TEMPLATE" .githooks/commit-msg
 chmod +x .githooks/pre-push .githooks/commit-msg 2>/dev/null || true
 git config core.hooksPath .githooks
 
-# §12.5 通用工程件：四件按分档生成，一律取模板正文（去掉模板头注释），不覆盖已有
+# §12.5 通用工程件：按分档生成，一律取模板正文（去掉模板头注释），不覆盖已有
 awk '/^root = true$/{p=1} p' "$EDITORCONFIG_TEMPLATE" > .editorconfig
 awk '/^# ============================================================$/{p=1} p' "$CODEOWNERS_TEMPLATE" \
   | sed "s/<Repo-Name>/$NAME/" > .github/CODEOWNERS
 if [ "$VISIBILITY" = "public" ]; then
   cp "$DEPENDABOT_TEMPLATE" .github/dependabot.yml
+  cp "$CODERABBIT_TEMPLATE" .coderabbit.yaml
   awk '/^# 安全策略 — /{p=1} p' "$SECURITY_TEMPLATE" \
     | sed "s/<Repo-Name>/$NAME/; s/<owner>/$OWNER/; s/<repo>/$NAME/" > SECURITY.md
   awk '/^# 行为准则 — /{p=1} p' "$COC_TEMPLATE" | sed "s/<Repo-Name>/$NAME/" > CODE_OF_CONDUCT.md
@@ -175,7 +178,7 @@ if [ "$CREATE_REMOTE" -eq 1 ]; then
     .githooks/pre-push .githooks/commit-msg .editorconfig .github/CODEOWNERS
     skills/README.md local/agents/GOTCHAS.md local/agents/REVISION_LOG.md
   )
-  [ "$VISIBILITY" = "public" ] && generated_paths+=(.github/dependabot.yml SECURITY.md CODE_OF_CONDUCT.md)
+  [ "$VISIBILITY" = "public" ] && generated_paths+=(.github/dependabot.yml .coderabbit.yaml SECURITY.md CODE_OF_CONDUCT.md)
   case "$DELIVERY" in release|service|policy) [ "$VISIBILITY" = "public" ] && generated_paths+=(CONTRIBUTING.md) ;; esac
   [ "$ARCHITECTURE" -eq 1 ] && generated_paths+=(ARCHITECTURE.md)
   git add -- "${generated_paths[@]}"
@@ -190,14 +193,14 @@ cat <<EOF
 脚手架已生成：$TARGET
   README.md / CHANGELOG.md / AGENTS.md / ARCHITECTURE.md / SECURITY.md / CODE_OF_CONDUCT.md / CONTRIBUTING.md
   docs/release-governance.md / docs/agent-contract.md / skills/README.md
-  .editorconfig / .github/CODEOWNERS / .github/dependabot.yml / .gitignore / .githooks/pre-push / .githooks/commit-msg
+  .editorconfig / .github/CODEOWNERS / .github/dependabot.yml / .coderabbit.yaml / .gitignore / .githooks/pre-push / .githooks/commit-msg
   core.hooksPath=.githooks（本地拦截：pre-push 保护 main、commit-msg 强制 DCO Signed-off-by；逃生阀 SKIP_GOVERNANCE_HOOKS=1）
 
   §12.5 通用工程件生成口径：
     .editorconfig        无条件
     .github/CODEOWNERS   无条件
     skills/README.md     无条件（skill 本体按需新增）
-    .github/dependabot.yml / SECURITY.md / CODE_OF_CONDUCT.md  仅 --public
+    .github/dependabot.yml / .coderabbit.yaml / SECURITY.md / CODE_OF_CONDUCT.md  仅 --public
     CONTRIBUTING.md      仅 --public 且 release|service|policy
     ARCHITECTURE.md      仅 release|service|policy 或显式 --architecture
 
@@ -210,6 +213,7 @@ cat <<EOF
   5. 治理仓改动按 §17.2：作者账号可直推，非作者走分支 + PR + DCO
   6. 平台设置两件：delete_branch_on_merge=true（全部仓，§2）；allow_auto_merge=true（公开仓，§19.2）
   7. 公开 active 仓的 ruleset 两件：governance-baseline + tag-protection-v（检查名只填实测近 60 天成功过的项，§2）
+  8. 公开仓在 CodeRabbit GitHub App 安装页「Only select repositories」勾选本仓（§12.5 条款 11 / ADR-0034；API 不能改，只能网页手选）
 EOF
 
 if [ "$CREATE_REMOTE" -eq 0 ]; then
