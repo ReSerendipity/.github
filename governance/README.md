@@ -23,6 +23,8 @@
 > **2026-12-30 审查修复批次（ADR-0033）**：4 个 Whale 临时部署 / 中转私有仓（`whale-bgm-tmp-20261229`、`whale-deploy-tmp-20261229`、`whale-deploy-v4-20261229`、`whale-deploy-20261230-askfilter`）列入 `pending_delete`（不登记、不计入 85 仓）；`soda-shop` 远端已删除（回读 404）同批清空；台账维持 **85 仓**、登记仓 **74**（例外名 13 + Train Case 61）、备份仓 11，lifecycle 与 delivery 计数均不变；owner 于 2026-12-30 网页删除这 4 仓（逐一回读 404）后，按 §12 约束 3 同批清空 `pending_delete`（名单归零）。
 >
 > **2026-12-31 可见性变更（BookSpine-Wall）**：`BookSpine-Wall` 经全历史密钥自查后由 private 转 public（§6）；台账 85 仓不变、登记仓 74 不变，公开仓 49 → **50**、私有仓 36 → **35**；§4 由 `regen-inventory.py --write` 同步，§11.1 私有 dependabot 豁免表 15 → **14 仓**并移除本仓；仓内按公开仓补齐 `.github/dependabot.yml`、`.coderabbit.yaml`、`SECURITY.md`、`CODE_OF_CONDUCT.md`、`.github/workflows/ci.yml`，并配置 `governance-baseline` / `tag-protection-v` ruleset 与 `allow_auto_merge`、开启 Private vulnerability reporting；CodeRabbit 安装名单经 Edge 手选增至 53 仓；PR #1 的 `smoke` 通过并合并（`133b539`）；CodeRabbit 首轮手动评审的 4 项发现已修（模板 `.coderabbit.yaml` 移除 `WIP` 误排除并改指 `docs/agent-contract.md`，`CODE_OF_CONDUCT` 补私密举报入口，仓库启用 Private vulnerability reporting）；`audit-drift.py --only BookSpine-Wall` PASS。
+>
+> **2026-12-31 命名规范化批次（Tauri 工具 16 后缀）**：`DocScan-Swift` → `DocScan-Flash`、`Layered-Compact` → `Layered-Pro`（按 §6 先改台账后改远程，旧名保留 GitHub 重定向）；台账仍为 **85 仓**、登记仓 **74**（例外名 13 + Train Case 61）、备份仓 11，lifecycle 与 delivery 计数不变；`check-release-standard.sh` 跳过清单与 `desired-state.json` 同步，§4 由 `regen-inventory.py --write` 校验。
 
 | 文件 | 作用 | 适用范围 |
 |---|---|---|

@@ -108,7 +108,7 @@
 | ChatGPT-Timezone-Fix | public | tool |
 | ComfyUI-BatchPromptLoader | public | tool |
 | ComfyUI-Exp | public | tool |
-| DocScan-Swift | public | tool |
+| DocScan-Flash | public | tool |
 | DormitoryNotes | public | tool |
 | Fern | public | release |
 | Free-Model-Probe | public | service |
@@ -120,7 +120,7 @@
 | Image-DuoModel-Local | private | tool |
 | Image-Scrapers | private | tool |
 | Junction-Scanner | public | tool |
-| Layered-Compact | public | tool |
+| Layered-Pro | public | tool |
 | Lineart-Painter | public | release |
 | Matting-Flash | public | tool |
 | MiniMax-H3-Lite | public | release |

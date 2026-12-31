@@ -267,9 +267,9 @@ BookSpine-Wall
 MirrorDuo
 OrbitCube
 AI-Girls-Assets
-DocScan-Swift
+DocScan-Flash
 IDPhoto-Mini
-Layered-Compact
+Layered-Pro
 Matting-Flash
 Subtitle-Flash
 TripoSR-Lite
