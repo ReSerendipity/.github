@@ -205,8 +205,9 @@ cat <<EOF
     CONTRIBUTING.md      仅 --public 且 release|service|policy
     ARCHITECTURE.md      仅 release|service|policy 或显式 --architecture
 
-还需人工完成的接入清单（脚本不自动改文档与平台设置；2026-11-17 由五处扩为七处——
-平台设置欠账曾导致 8 个新登记仓 delete_branch_on_merge=false，见对账修复批次）：
+还需人工完成的接入清单（脚本不自动改文档与平台设置；2026-11-17 由五处扩为七处，
+2027-01-01 按 §22.1 / ADR-0037 再补公开仓安全基线两条——平台设置欠账曾导致 8 个新登记仓
+delete_branch_on_merge=false，见对账修复批次）：
   1. governance/REPOSITORY_GUIDELINES.md §4 加一行（可见性 + delivery）
   2. governance/desired-state.json 的 repos 加一条（lifecycle 默认 active）
   3. governance/README.md 的计数（登记仓 +1）与根 README 索引（如涉及）
@@ -215,6 +216,11 @@ cat <<EOF
   6. 平台设置两件：delete_branch_on_merge=true（全部仓，§2）；allow_auto_merge=true（公开仓，§19.2）
   7. 公开 active 仓的 ruleset 两件：governance-baseline + tag-protection-v（检查名只填实测近 60 天成功过的项，§2）
   8. 公开仓在 CodeRabbit GitHub App 安装页「Only select repositories」勾选本仓（§12.5 条款 11 / ADR-0034；API 不能改，只能网页手选）
+  9. 公开仓安全基线（§22.1 / ADR-0037）：开启 Dependabot alerts（PUT vulnerability-alerts）、Dependabot security updates
+     （PUT automated-security-fixes）、CodeQL default setup（PATCH code-scanning/default-setup state=configured；
+     已有 workflow-based codeql.yml 的仓视为已启用）、Secret scanning + push protection（PATCH repo 的
+     security_and_analysis 两项 enabled）；并确认默认分支最小保护（non_fast_forward + deletion）
+ 10. 公开仓建仓 1 周内按 §22.1 复查上述开关与首次 CodeQL 分析状态并留痕（日期 / 仓库 / 状态 / 复查人 / 结论）
 EOF
 
 if [ "$CREATE_REMOTE" -eq 0 ]; then

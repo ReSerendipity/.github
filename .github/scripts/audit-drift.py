@@ -27,6 +27,11 @@
 - 归档状态：archived 仓 README 必须含「状态：暂时归档」声明；非归档仓不得保留该声明
   （§15.7 / §18.1）。
 - 仓库描述：非空、≤350 字符、`中文 | English` 双语格式（§21，2026-12-30 增补）。
+- 公开仓安全基线（§22.1，2027-01-01 新增，ADR-0037）：公开且非 archived、非 fork 仓断言
+  Dependabot alerts（GET vulnerability-alerts：204 开启 / 404 未开）、Dependabot security updates
+  （automated-security-fixes.enabled）、secret_scanning + push_protection（repo 元数据），
+  以及 Code scanning 启用（default setup state=configured，或文件树含
+  .github/workflows/codeql.yml 的 workflow-based 分析）；令牌读不到记 limited，不判红。
 - 复用工作流 SHA 固定：pinned_ref 为空时跳过（阶段 4 前）；非空时逐个调用点断言；
   私有仓的调用点对当前凭据不可见时记 UNVERIFIABLE（与 check_repo 同口径），公开仓读取失败仍记 fatal。
 - exceptions（rewq）：只校验 `.gitignore` 仍排除声明的 scope，不限制正常提交。
@@ -70,6 +75,11 @@ COMMON_FILES = (".editorconfig", ".github/CODEOWNERS")
 PUBLIC_FILES = (".github/dependabot.yml",)
 # §12.5 条款 11（2026-12-31 新增，ADR-0034）：公开非归档仓必带 CodeRabbit 配置。
 CODERABBIT_FILE = ".coderabbit.yaml"
+# §22.1（2027-01-01 新增，ADR-0037）：已有 workflow-based CodeQL 分析的仓等效于 Code scanning 启用。
+PUBLIC_SECURITY_WORKFLOWS = (
+    ".github/workflows/codeql.yml",
+    ".github/workflows/codeql-analysis.yml",
+)
 SECURITY_FILES = ("SECURITY.md", ".github/SECURITY.md", "docs/SECURITY.md")
 COC_FILES = ("CODE_OF_CONDUCT.md", ".github/CODE_OF_CONDUCT.md", "docs/CODE_OF_CONDUCT.md")
 CONTRIBUTING_FILES = ("CONTRIBUTING.md", ".github/CONTRIBUTING.md", "docs/CONTRIBUTING.md")
@@ -122,6 +132,8 @@ def gh_api(path):
         return None, "本机未找到 gh CLI"
     if proc.returncode != 0:
         return None, (proc.stderr or proc.stdout or "").strip()
+    if not (proc.stdout or "").strip():
+        return {}, None  # 204 No Content（如 vulnerability-alerts 开启态）
     try:
         return json.loads(proc.stdout), None
     except json.JSONDecodeError as exc:
@@ -142,6 +154,56 @@ def gh_file(owner, repo, path):
 
 def not_found(err):
     return "HTTP 404" in err or "Not Found" in err
+
+
+def check_public_security(owner, name, facts, paths):
+    """§22.1 公开仓安全基线（ADR-0037）：平台开关 + Code scanning 启用。
+
+    只对 public 且非 archived、非 fork 仓调用。返回 (drift, limited)；
+    令牌读不到 / 接口报错记 limited（不判 DRIFT），与 dboM 的降级口径一致。
+    """
+    drift = []
+    limited = []
+
+    # B1 Dependabot alerts：204 无 body（gh_api 归一为 {}）即开启；404 为未开启。
+    data, err = gh_api(f"repos/{owner}/{name}/vulnerability-alerts")
+    if data is None:
+        if not_found(err):
+            drift.append("Dependabot alerts 未开启（§22.1 B1）")
+        else:
+            limited.append(f"vulnerability-alerts 读取受限：{err}")
+
+    # B2 Dependabot security updates
+    data, err = gh_api(f"repos/{owner}/{name}/automated-security-fixes")
+    if data is None:
+        limited.append(f"automated-security-fixes 读取受限：{err}")
+    elif not data.get("enabled"):
+        drift.append("Dependabot security updates 未开启（§22.1 B2）")
+
+    # B4 Secret scanning + push protection（来自 repo 元数据）
+    analysis = facts.get("security_and_analysis")
+    if not isinstance(analysis, dict) or not analysis:
+        limited.append("security_and_analysis")
+    else:
+        if ((analysis.get("secret_scanning") or {}).get("status")) != "enabled":
+            drift.append("Secret scanning 未开启（§22.1 B4）")
+        if ((analysis.get("secret_scanning_push_protection") or {}).get("status")) != "enabled":
+            drift.append("push protection 未开启（§22.1 B4）")
+
+    # B3 Code scanning：default setup configured，或已有 workflow-based codeql 分析。
+    data, err = gh_api(f"repos/{owner}/{name}/code-scanning/default-setup")
+    if data is None:
+        limited.append(f"code-scanning/default-setup 读取受限：{err}")
+    elif data.get("state") == "configured":
+        pass
+    elif any(item in paths for item in PUBLIC_SECURITY_WORKFLOWS):
+        pass
+    else:
+        drift.append(
+            "Code scanning 未启用（§22.1 B3：default setup 非 configured 且无 workflow-based codeql.yml）"
+        )
+
+    return drift, limited
 
 
 def check_repo(owner, spec, template_text):
@@ -303,6 +365,7 @@ def check_repo(owner, spec, template_text):
     elif actual_vis == "private" and spec["lifecycle"] == "active":
         out["skipped"].append("私有仓无服务器侧保护能力（Free 计划），跳过保护项")
 
+    paths = None
     tree, terr = gh_api(f"repos/{owner}/{name}/git/trees/{branch or 'main'}?recursive=1")
     if tree is None:
         if not_found(terr) and out["drift"]:
@@ -382,6 +445,12 @@ def check_repo(owner, spec, template_text):
                     out["drift"].append("归档仓 README 缺少「状态：暂时归档」声明（§15.7）")
                 elif not want_archived and has_marker:
                     out["drift"].append("非归档仓 README 仍保留「状态：暂时归档」声明（§18.1 状态）")
+
+    # §22.1（2027-01-01 新增，ADR-0037）：公开、非归档、非 fork 仓的安全开关基线。
+    if actual_vis == "public" and not want_archived and not facts.get("fork"):
+        sec_drift, sec_limited = check_public_security(owner, name, facts, paths or set())
+        out["drift"].extend(sec_drift)
+        out["limited"].extend(sec_limited)
 
     return out
 

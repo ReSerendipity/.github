@@ -17,7 +17,7 @@
         ┌───────────────────────┼────────────────────────┐
         ▼                       ▼                        ▼
  governance/REPOSITORY_    governance/              governance/
- GUIDELINES.md（§1–§21）    GOVERNANCE-EXCLUSIONS.md  decisions/（36 份 ADR）
+ GUIDELINES.md（§1–§22）    GOVERNANCE-EXCLUSIONS.md  decisions/（37 份 ADR）
  （人读权威正文）            （例外登记）              （规则变更依据）
         │                       │                        │
         └───────────┬───────────┴────────────┬───────────┘
@@ -72,6 +72,7 @@
 |---|---|---|
 | `desired-state.json` 增删仓 | §4 台账、两份排除数组、`governance/README.md`、`GOVERNANCE-EXCLUSIONS.md` | `check-governance-consistency.sh` |
 | 规范条款 | 先提 ADR；计数类改动同步正文/README/SVG | `audit-drift.py` + 一致性脚本 |
+| 安全基线 / 月度复扫（§22） | 规范 §22、模板 `DEPENDENCY_EXEMPTION_TEMPLATE.md`、`scaffold-repo.sh` 清单、`audit-drift.py` 公开仓安全开关断言、月度复扫报告 | `check-governance-consistency.sh`、`test-audit-drift.py` |
 | 模板 | 下游仓副本（`docs/agent-contract.md`）与 `scaffold-repo.sh` | `audit-drift.py` |
 | 门禁脚本 | 反例测试夹具 | `run-negative-tests.sh` |
 | 工作流 | actionlint 与必检清单 | `ci.yml` |

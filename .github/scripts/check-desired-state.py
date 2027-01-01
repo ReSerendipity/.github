@@ -27,6 +27,7 @@ POLICY_FILES = (
     "governance/desired-state.json",
     "governance/decisions/README.md",
     "governance/templates/agent-contract.md",
+    "governance/templates/DEPENDENCY_EXEMPTION_TEMPLATE.md",
     ".github/workflows/ci.yml",
     ".github/workflows/drift-audit.yml",
     ".github/scripts/check-governance-consistency.sh",

@@ -803,9 +803,9 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 | `tool` | §1、§2、§7、§8、§9、§11、§12（含原 §13）、§14 | §3、§10 |
 | `content` | §1、§2、§7、§8、§9、§12（含原 §13） | §3、§10、§11、§14 |
 | `backup` | §3（KeyBackup 结构、允许轮换更新） | 其余全部 |
-| `policy` | §1–§21 自身维护 | §10 发布链 |
+| `policy` | §1–§22 自身维护 | §10 发布链 |
 
-> **跨 delivery 通用条款（2026-10-23）**：§17、§18 不参与本表裁剪，对全部 `delivery` 类型生效；§16 已并入 §7，按 §7 的适用范围执行；`backup` 仓仅在其 §3 允许的维护动作中适用 §7 / §17 / §18。**2026-10-30 增补：§20（CI 远程化与本地最小化）同为跨档通用条款。**
+> **跨 delivery 通用条款（2026-10-23）**：§17、§18 不参与本表裁剪，对全部 `delivery` 类型生效；§16 已并入 §7，按 §7 的适用范围执行；`backup` 仓仅在其 §3 允许的维护动作中适用 §7 / §17 / §18。**2026-10-30 增补：§20（CI 远程化与本地最小化）同为跨档通用条款。** **2027-01-01 增补：§22（安全基线与月度巡检）同为跨档通用条款；其中 §22.1 / §22.2 的强制项不适用于私有仓平台缺口与 archive / fork（见 §22.1、§22.3 口径）。**
 >
 > **2026-12-13 增补（ADR-0026）**：`service` 的私有演进期允许 `distribution=none`（尚无部署目标，不触发 §10 部署/回滚子集）；一旦转为公开仓，必须在同批次补 `pages` / `direct-ssh` 等部署目标，或改判为 `tool` / `content`。`check-desired-state.py` 按此口径放行私有 `service + none`，公开仓仍判红。
 
@@ -1112,3 +1112,79 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 - `Android 原生代码与文本编辑器，提供终端、Markdown 预览与语法高亮。 | A native Android code and text editor with a terminal, Markdown preview, and syntax highlighting.`
 
 ---
+
+## 22. 安全基线与月度巡检（2027-01-01 新增，ADR-0037）
+
+**定位**：把 2027-01-01 92 仓整改沉淀为长期机制——公开仓安全开关与默认分支底线（§22.1）、无修复版本依赖告警的豁免通道（§22.2）、按 20 列口径的月度全仓复扫（§22.3）。本节为跨 `delivery` 通用条款（§15.3）。
+
+### 22.1 新仓安全基线（公开仓）
+
+**适用范围**：新建的**公开**仓库（`visibility=public`、非 fork、非 archived）；由私有转公开的仓在转公开当日按 §6 可见性复核同批执行；`archived`、公开 fork、`delivery=backup` 不适用。**私有仓**在 GitHub Free 套餐下 Dependabot alerts / Dependabot security updates / Code scanning default setup / Secret scanning 与 push protection 均不可用，属平台能力缺口（ADR-0004 / ADR-0027），**不列入强制项**：不尝试开启、不计覆盖缺口；补偿控制为各仓本地 `.githooks/pre-push` 与人工季度依赖审计（§12.5 条款 4），升级 Pro 后按本节补齐。
+
+**基线项（B1–B5 必须全部满足，B6 为建仓后复查）**：
+
+| 项 | 要求 | 动作 / 核验（`{owner}` = ReSerendipity，`{repo}` = 仓名） |
+|---|---|---|
+| B1 | Dependabot alerts 开启 | `PUT /repos/{owner}/{repo}/vulnerability-alerts` → 204；`GET .../vulnerability-alerts` → 204（未开 404） |
+| B2 | Dependabot security updates 开启 | `PUT .../automated-security-fixes` → 204；`GET .../automated-security-fixes` → `enabled: true`，`security_and_analysis.dependabot_security_updates.status = enabled` |
+| B3 | Code scanning 默认配置（CodeQL default setup）开启 | `PATCH .../code-scanning/default-setup`，`state=configured`、`query_suite=default` → 202；`GET .../code-scanning/default-setup` → `state=configured`；首次分析 `completed/success`。已用 `.github/workflows/codeql.yml` 的 workflow-based 分析视为已启用，不强行改 default setup |
+| B4 | Secret scanning + push protection 开启 | `PATCH /repos/{owner}/{repo}` 的 `security_and_analysis.secret_scanning.status` 与 `secret_scanning_push_protection.status` 均置 `enabled`（200）；`secret-scanning/alerts?state=open` 可读且为 0 |
+| B5 | 默认分支最小保护 | 默认分支 `main` 禁止 force push（`non_fast_forward`）+ 禁止删除（`deletion`）；`branches/main` 的 `protected=true` 或生效规则含这两项。这只是最低线：公开 `active` 仓仍须按 §2 配齐 `governance-baseline` + `tag-protection-v`，`maintenance` 仓按 §15.2 |
+| B6 | 建仓后 1 周内复查 | 建仓（或转公开）起 7 个自然日内重跑 B1–B5 与首次 CodeQL 分析状态并留痕（日期 / 仓库 / 各项状态 / 复查人 / 结论）；任一项不符当日补开、再等 1 周复查 |
+
+- `.github/dependabot.yml`（§12.5 条款 3，公开仓必须）只配置 version updates 的生态与排期，**不等于** B1–B4 的开关已开启；文件层与平台层两层都要到位。
+- 首次开启 Code scanning 可能产生一批告警，属需分诊的信号，不得以关闭 CodeQL 规避（按告警等级处置或按 §22.2 豁免）。
+- 执行载体：`scaffold-repo.sh` 人工接入清单打印本节条目与命令；`audit-drift.py` 对 `public && !archived && !fork` 仓断言 B1 / B2 / B4 与 Code scanning 启用（`default-setup.state == "configured"` 或文件树存在 `.github/workflows/codeql.yml`）；令牌读不到的项记 `limited` / `unverified`，不判 DRIFT。本项无按仓豁免；未来确需例外先落 ADR 再在 `GOVERNANCE-EXCLUSIONS.md` 登记。
+
+### 22.2 依赖豁免 SOP（无修复版本）
+
+**适用条件（须同时满足）**：① 告警来自 Dependabot alerts（Code scanning 告警不适用，按分诊口径处理）；② 当前**没有可用的修复版本**——`first_patched_version` 为 `null`（OSV / GitHub Advisory 无 `fixed` 事件，`last_affected` = 当前版本，上游最新仍是该版本），或修复版不在本仓可安装的制品渠道（附实测日期与证据）；③ 已完成**可达性分析**并写进 Issue。
+
+**不适用**：有可用修复版本的告警（走升级 PR、§19.1 整组迁移或「不合不等」）；只有 `[依赖阻塞]` 跟踪 Issue、未建豁免 Issue 且未 dismiss 的情形（**不算豁免**）。
+
+**标题与正文（固定格式）**：
+
+- 标题：`[依赖豁免] <包> <版本> <CVE>（无修复版本，复审截止 YYYY-MM-DD）`；确需注明平台限定时可写「无 <平台> 修复版本」（先例 VOSR2-Flash #25），无 CVE 用 GHSA ID；一个 Issue 对应一个「包@版本 × CVE」。
+- 正文三段：`## 豁免对象`（包 / 版本、全部 manifest、CVE / GHSA、严重级与告警号、修复版本状态）／`## 可达性`（仓内检索命令与命中数、调用路径、触发前提、结论与残余风险）／`## 处置`（dismiss 告警号、`--ignore-vuln` 位置、复审截止、解除条件）。模板见 `governance/templates/DEPENDENCY_EXEMPTION_TEMPLATE.md`。
+
+**流程**：
+
+1. 取证：`GET repos/{owner}/{repo}/dependabot/alerts/{number}` 记录 `ghsa_id`、`cve_id`、`package`、`manifest_path`、`first_patched_version`、`severity`；用 OSV / 上游发布渠道核对「无可用修复版本」。
+2. 可达性：仓内 `git grep` 受影响符号 / 输入类型；回答是否调用、运行期 / 测试 / 构建期、触发前提是否成立、是否进入分发产物；结论须有检索记录（如 pillow → `ImageMath` 0 命中；glib → Linux GTK 传递依赖、Windows 产物不含）。
+3. 建 Issue：按模板创建并保持 OPEN；**不要**在 release CHANGELOG / PR 正文写 `closes #<本 Issue>`（会随发布合并自动关闭，先例 Image-DuoModel #200）。
+4. 门禁豁免：仓内有 `dependency-audit` 或任意 pip-audit workflow 的，在**每条**会扫到该包的命令加 `--ignore-vuln <CVE>`（旧配置用 GHSA ID 时一并保留）；其余公告仍拦截。无此类 workflow 的不新建，在 Issue「处置」注明。
+5. 告警 dismiss：对每条该包告警 `PATCH repos/{owner}/{repo}/dependabot/alerts/{number}`，`state=dismissed`、`dismissed_reason=tolerable_risk`，`dismissed_comment` 必须含 `见 #<Issue>`、包 / 版本 / CVE 与复审截止日；多 manifest 逐条 dismiss，引用同一 Issue。
+6. 复审与注销：**默认复审截止 3 个月**（按创建日对齐到第 3 个月月末，2027-01-01 → 2027-03-31；上游有明确时间点取更早者）；到期前由月度复扫标出，无修复版本须凭**新证据**在 Issue 评论续期并同步标题日期（无新证据不得续期，交 owner 裁决）；上游发布可安装的修复版本后**立即升级**、移除 `--ignore-vuln`、在 Issue 评论注销并关闭。
+
+### 22.3 月度全仓复扫 SOP
+
+**目标与频率**：每月一次（至少每季度一次，建议每月 1 日或当月首个工作日前后 3 日内，UTC+8）以与 2027-01-01 基线相同的 **20 列**口径复扫全部仓库，输出 CSV + 对比报告。**只读**：不修代码、不合并 / 关闭 PR、不 dismiss 告警、不改任何设置；不引入本地定时任务（§20）。
+
+**口径（20 列，列序逐字一致，CSV 为 UTF-8 带 BOM）**：
+
+`Repository, Visibility, Archived, Fork, DefaultBranch, OpenIssues, ClosedIssues, OpenPRs, ClosedPRs, MergedPRs, Branches, ProtectedBranches, Tags, LatestTag, DependabotOpen, DependabotStatus, CodeScanningOpen, CodeScanningStatus, SecretScanningOpen, SecretScanningStatus`
+
+**四分类（与 2027-01-01 基线一致，不漂移）**：公开自建活跃（`Archived=False & Fork=False & Visibility=public`，31 仓）／公开 fork（4）／归档（24 = 公开 19 + 私有 5）／私有活跃-免费套餐受限（33）。新增 / 删除 / 改名 / 分类漂移须单列说明。
+
+**步骤**：`gh auth status` 确认 ReSerendipity → `gh repo list ReSerendipity --limit 1000 --json nameWithOwner,isFork,isArchived,visibility,defaultBranchRef` 取全集并逐名比对 → GraphQL 每仓 `issues(states: OPEN/CLOSED)` 与 `pullRequests(states: OPEN/CLOSED/MERGED)` totalCount → `gh pr list --state open` 拆 `app/dependabot` / 机器 / 人类 → `gh api --paginate --slurp "repos/<repo>/branches?per_page=100"` 与 `tags` → 三类 alerts：Dependabot `.../dependabot/alerts?state=open&per_page=100`（**不传 `page` 参数**，会 400；用 `--paginate` 走 Link 头）、Code scanning `.../code-scanning/alerts?state=open&per_page=100`（严重级取 `rule.security_severity_level`）、Secret scanning `.../secret-scanning/alerts?state=open&per_page=100`；状态记 `ok` / `disabled` / `permission` / `error`（`error` 按未达标 / 待复核，不得当通过）→ 核对 `[依赖豁免]` Issue 与 dismiss / `--ignore-vuln` / 是否过期 → 写 CSV 并回读校验 → 写对比报告（头部 + 关键指标对比 + 阈值逐项结果 + 遗留清单 + 方法与异常说明）。
+
+**必须盯的阈值（T1–T7）**：
+
+| 项 | 阈值 / 判定 |
+|---|---|
+| T1 | 公开活跃仓 Dependabot / Code scanning / Secret scanning 启用率各 **= 100%**（三项状态均为 `ok`） |
+| T2 | Dependabot open critical + high **= 0**，或每条都有未过期的 `[依赖豁免]` Issue（告警 dismissed → tolerable_risk 且 comment 引用）或 owner 书面风险接受记录；`[依赖阻塞]` 不算豁免 |
+| T3 | Code scanning open critical + high **= 0**，或每条有 dismiss 依据（误报 / 不可达 / 测试用等 + comment）或登记的风险接受 |
+| T4 | 开放 Dependabot PR **= 0**；非机器 PR（release-please / 人类）逐条列示；归档仓只读遗留 PR 单列 |
+| T5 | fork / 归档 / 私有仓按口径单列，**不计缺口**（私有仓三开关 `disabled` 为 Free 套餐已知限制） |
+| T6 | 公开活跃分支数不异常增长：总数 ≤ 上期 + 期内新增公开活跃仓数，或增量逐条可解释（开放 PR head / 已批准保留 / 新仓默认分支）；受保护分支不得减少 |
+| T7 | （补充观察项）Secret scanning open = 0；`[依赖豁免]` 未过期且与告警状态一致；Tag 无未经确认的删除 |
+
+**结论判定**：T1–T6 全过且 T7 无异常 = 通过；安全类核心 T1–T4 全过但存在已知限制 / 外部漂移需说明 = 部分通过；T1 有缺口、T2 / T3 有未豁免的 critical / high、T4 有 Dependabot open PR、存在过期豁免或 `error` 未复核 = **未通过**。
+
+**输出与归档**：现行输出为执行机 `整改执行记录\月度复扫\<YYYY-MM>\复扫-<YYYYMMDD>.csv` + `月度复扫报告-<YYYYMMDD>.md`；治理仓归档路径（`_archive/audits/<YYYY-MM>/repo-rescan-<YYYYMMDD>.md` + `_archive/INDEX.md` 登记，§18.4）待后续 ADR / owner 确认。**负责人**：账号所有者 owner（Doro / ReSerendipity）为最终负责人，可派单 agent 执行；**升级路径**：未达标逐项列遗留清单 → 交 owner 3 个工作日内决定派单修复 / 建或续豁免 / 书面风险接受 / 已知例外；critical / high 无豁免或 Secret scanning open > 0 当次即报 owner、7 个自然日内给处置记录；同一项连续两期未闭环且无风险接受 → 升级为账号级治理阻断项交 owner 裁决；fork 上游变化、归档只读 PR、私有套餐限制单列说明不升级。**自动化评估**：把月度复扫接入治理仓定时 workflow（如 `drift-audit.yml` 月检档或新 workflow）仅列为后续评估项，须另立 ADR 并先解决跨仓告警读取权限（默认 `GITHUB_TOKEN` 不可跨仓读告警；`GOVERNANCE_READ_PAT` 是否可读需实测）与报告落盘。
+
+---
+
+*本节 2027-01-01 由 ADR-0037 引入；与 §19 / §20 的既有条款并行适用，不替代 §19.1 的升级处置矩阵与 §20 的远端载体原则。*
+
