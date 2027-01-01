@@ -40,12 +40,17 @@ def rules(*types, checks=()):
     return out
 
 
-def fake_api(facts, rs_name="custom-name", baseline_rules=None, tag_rules=None):
+def fake_api(facts, rs_name="custom-name", baseline_rules=None, tag_rules=None,
+             files=None, vuln=None, asf=None, default_setup=None):
     baseline_rules = baseline_rules or rules(
         "deletion", "non_fast_forward", "pull_request",
         "required_status_checks", checks=("ci",),
     )
     tag_rules = tag_rules or rules("deletion", "non_fast_forward", "update")
+    files = files or FILES
+    vuln_result = ({}, None) if vuln is None else vuln
+    asf_result = ({"enabled": True, "paused": False}, None) if asf is None else asf
+    setup_result = ({"state": "configured"}, None) if default_setup is None else default_setup
 
     def _api(path):
         if path.endswith("/branches/main"):
@@ -59,8 +64,14 @@ def fake_api(facts, rs_name="custom-name", baseline_rules=None, tag_rules=None):
             return {"target": "branch", "rules": baseline_rules}, None
         if path.endswith("/rulesets/2"):
             return {"target": "tag", "rules": tag_rules}, None
+        if path.endswith("/vulnerability-alerts"):
+            return vuln_result
+        if path.endswith("/automated-security-fixes"):
+            return asf_result
+        if path.endswith("/code-scanning/default-setup"):
+            return setup_result
         if "/git/trees/" in path:
-            return FILES, None
+            return files, None
         if path.endswith("/contents/README.md"):
             return {"content": README}, None
         if path.startswith("repos/o/"):
@@ -68,6 +79,32 @@ def fake_api(facts, rs_name="custom-name", baseline_rules=None, tag_rules=None):
         return None, "HTTP 404"
 
     return _api
+
+
+def public_spec(name="Repo", lifecycle="active"):
+    return {
+        "name": name, "visibility": "public", "delivery": "tool",
+        "lifecycle": lifecycle, "distribution": ["none"], "risk": [],
+    }
+
+
+def public_facts(name="Repo", **overrides):
+    facts = {
+        "name": name, "id": "R_sec", "private": False, "archived": False, "fork": False,
+        "default_branch": "main", "delete_branch_on_merge": True,
+        "allow_auto_merge": True, "permissions": {"admin": True},
+        "security_and_analysis": {
+            "secret_scanning": {"status": "enabled"},
+            "secret_scanning_push_protection": {"status": "enabled"},
+            "dependabot_security_updates": {"status": "enabled"},
+        },
+    }
+    facts.update(overrides)
+    return facts
+
+
+def security_drift(out):
+    return [item for item in out["drift"] if "§22.1" in item]
 
 
 class AuditDriftTest(unittest.TestCase):
@@ -164,6 +201,93 @@ class AuditDriftTest(unittest.TestCase):
         with patch.object(audit, "gh_api", side_effect=fake_api(facts)):
             out = audit.check_repo("o", spec_row, "# contract\n")
         self.assertFalse(any(".coderabbit.yaml" in item for item in out["drift"]))
+
+
+    def test_public_security_baseline_pass(self):
+        """§22.1：公开非归档非 fork 仓开关全开时不得报 §22.1 漂移。"""
+        with patch.object(audit, "gh_api", side_effect=fake_api(public_facts())):
+            out = audit.check_repo("o", public_spec(), "# contract\n")
+        self.assertEqual(security_drift(out), [])
+
+    def test_public_security_baseline_flags_disabled_switches(self):
+        """§22.1 B1/B2/B3/B4：未开启的开关必须判 drift。"""
+        facts = public_facts(security_and_analysis={
+            "secret_scanning": {"status": "disabled"},
+            "secret_scanning_push_protection": {"status": "disabled"},
+            "dependabot_security_updates": {"status": "disabled"},
+        })
+        api = fake_api(
+            facts,
+            vuln=(None, "gh: Vulnerability alerts are disabled. (HTTP 404)"),
+            asf=({"enabled": False, "paused": False}, None),
+            default_setup=({"state": "not-configured"}, None),
+        )
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec(), "# contract\n")
+        text = "\n".join(security_drift(out))
+        self.assertIn("§22.1 B1", text)
+        self.assertIn("§22.1 B2", text)
+        self.assertIn("§22.1 B3", text)
+        self.assertIn("Secret scanning 未开启（§22.1 B4）", text)
+        self.assertIn("push protection 未开启（§22.1 B4）", text)
+
+    def test_public_security_baseline_accepts_workflow_codeql(self):
+        """§22.1 B3：default setup 非 configured 但有 codeql.yml 的 workflow-based 分析应视为启用。"""
+        files = {"tree": [
+            {"path": "README.md"}, {"path": ".editorconfig"},
+            {"path": ".github/workflows/codeql.yml"},
+        ]}
+        api = fake_api(public_facts(), files=files, default_setup=({"state": "not-configured"}, None))
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec(), "# contract\n")
+        self.assertNotIn("§22.1 B3", "\n".join(security_drift(out)))
+
+    def test_public_security_baseline_limited_when_unreadable(self):
+        """令牌读不到安全接口 / security_and_analysis 时记 limited，不判 drift。"""
+        facts = public_facts()
+        del facts["security_and_analysis"]
+        api = fake_api(
+            facts,
+            vuln=(None, "gh: Resource not accessible by integration (HTTP 403)"),
+            asf=(None, "gh: Resource not accessible by integration (HTTP 403)"),
+            default_setup=(None, "gh: Resource not accessible by integration (HTTP 403)"),
+        )
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec(), "# contract\n")
+        self.assertEqual(security_drift(out), [])
+        limited = "\n".join(out["limited"])
+        self.assertIn("vulnerability-alerts 读取受限", limited)
+        self.assertIn("automated-security-fixes 读取受限", limited)
+        self.assertIn("code-scanning/default-setup 读取受限", limited)
+        self.assertIn("security_and_analysis", limited)
+
+    def test_public_security_baseline_skips_archived_fork_private(self):
+        """§22.1 不适用于 archived / fork / private 仓。"""
+        archived = public_facts("Repo", archived=True)
+        api = fake_api(archived, vuln=(None, "HTTP 404"), asf=({"enabled": False}, None),
+                       default_setup=({"state": "not-configured"}, None))
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec("Repo", lifecycle="archived"), "# contract\n")
+        self.assertEqual(security_drift(out), [])
+        self.assertFalse(any("§22.1" in item for item in out["limited"]))
+
+        fork_facts = public_facts("Repo", fork=True)
+        api = fake_api(fork_facts, vuln=(None, "HTTP 404"), asf=({"enabled": False}, None),
+                       default_setup=({"state": "not-configured"}, None))
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec(), "# contract\n")
+        self.assertEqual(security_drift(out), [])
+        self.assertFalse(any("§22.1" in item for item in out["limited"]))
+
+        private_spec = dict(public_spec(), visibility="private")
+        private_facts = public_facts("Repo", id="R_priv", permissions={"admin": True})
+        private_facts["private"] = True
+        api = fake_api(private_facts, vuln=(None, "HTTP 404"), asf=({"enabled": False}, None),
+                       default_setup=({"state": "not-configured"}, None))
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", private_spec, "# contract\n")
+        self.assertEqual(security_drift(out), [])
+        self.assertFalse(any("§22.1" in item for item in out["limited"]))
 
 
 if __name__ == "__main__":
