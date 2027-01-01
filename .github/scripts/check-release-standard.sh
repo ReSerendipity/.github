@@ -254,7 +254,6 @@ SeedVR2-Lite-KeyBackup
 SpiritPal-KeyBackup
 SpiritPal-Local
 Subject-Courseware-Studio
-Superagent-Demo
 TTS-MultiModel-KeyBackup
 Unfading-Wall
 VOSR2-Lite-KeyBackup
@@ -283,12 +282,15 @@ Daily-Fortune-Kit
 Emotion-Special-Benchmark
 Nuonuo-Pinch
 Zheguang-Isle
-Tengwangge-Code2Video"
+Tengwangge-Code2Video
+Comfy-Cli-Plus"
 
-  # 待删除仓（ADR-0033 / §12）：当前为空。Whale 4 个临时部署 / 中转仓经 owner 2026-12-30 网页删除
+  # 待删除仓（ADR-0024 / §12）：2027-01-01 登记 3 个 Whale 临时发布中转私有仓（待 owner 确认删除）。历史：Whale 4 个临时部署 / 中转仓经 owner 2026-12-30 网页删除
   # （逐一回读 404），与 soda-shop（ADR-0032）同批按 §12 约束 3 清空。
   # 与 desired-state.pending_delete 及 check-repo-registry.sh 的 PENDING_DELETE 逐名一致。
-  PENDING_DELETE=""
+  PENDING_DELETE="whale-rel-20261231
+whale-rel-20261231-flip
+whale-rel-20261231-landscape"
 
   # 多仓模式：只扫含 .git 的一级子目录。跳过项**逐条显式列出**，不静默吞。
   SKIPPED=()

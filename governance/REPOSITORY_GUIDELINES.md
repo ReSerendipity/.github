@@ -140,7 +140,6 @@
 | SeedVR2-Turbo | public | release |
 | Subject-Courseware-Studio | public | content |
 | Subtitle-Flash | public | tool |
-| Superagent-Demo | private | tool |
 | TripoSR-Lite | public | tool |
 | TTS-MultiModel | public | release |
 | Unfading-Wall | public | service |
@@ -159,6 +158,7 @@
 | Emotion-Special-Benchmark | public | content |
 | Nuonuo-Pinch | public | content |
 | Zheguang-Isle | public | content |
+| Comfy-Cli-Plus | public | tool |
 
 > 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、Whale、Eirlys、TraeXmasTree
 
