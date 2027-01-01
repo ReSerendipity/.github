@@ -7,7 +7,7 @@
 ```text
 .
 ├── governance/                  # 政策单一事实来源
-│   ├── REPOSITORY_GUIDELINES.md # 人读规范 §1–§21
+│   ├── REPOSITORY_GUIDELINES.md # 人读规范 §1–§22
 │   ├── GOVERNANCE-EXCLUSIONS.md # 分档、例外与豁免登记
 │   ├── desired-state.json       # 机器可读期望状态与复用工作流调用点
 │   ├── decisions/               # ADR：决策理由与历史
@@ -49,6 +49,7 @@
 | 期望状态本地 wiring | `desired-state.json` + 本地 workflow/文件 | `check-desired-state.py` | 离线自检；不替代远端漂移审计 |
 | workflow 供应链 | 各仓 `.github/workflows/**`、规范 §19.4 | `check-action-pins.py`、`drift-audit.yml` | 阻断（`--fail-on-tag`）；`uses:` 钉 40 位 SHA，归档仓按 lifecycle 豁免 |
 | AI 代码审查（CodeRabbit） | 公开非归档仓 `.coderabbit.yaml`、规范 §12.5 条款 11 / ADR-0034 | `audit-drift.py` 必需文件断言；`scaffold-repo.sh --public` 生成 | 安装名单 = 全部公开仓（Only select），在 GitHub 安装设置页手选；新增公开仓 / 转私有 / 删仓时同步勾选或移除 |
+| 公开仓安全基线 / 月度复扫 | 规范 §22（§22.1–§22.3，ADR-0037）、`governance/templates/DEPENDENCY_EXEMPTION_TEMPLATE.md` | `audit-drift.py`（公开仓安全开关断言）、`scaffold-repo.sh` 人工接入清单、月度复扫 SOP | 新公开仓按 §22.1 建仓并 1 周内复查；每月按 §22.3 出 20 列 CSV + 对比报告 |
 
 ## 3. 维护者索引
 
@@ -59,7 +60,8 @@
 | 修改门禁脚本 | 脚本与对应规范章节 | 正反例测试、退出码口径、调用 workflow | `run-negative-tests.sh` 或对应测试 |
 | 修改 reusable workflow | workflow 头部维护约定 | `desired-state.json` 的调用点与 pin、试点仓 | actionlint + 手动冒烟 |
 | 更新 Agent 契约 | 模板与 `docs/agent-contract.md` | 两份逐字节同步 | `check-desired-state.py`、`audit-drift.py` |
-| 新建仓库 | `scaffold-repo.sh` 用法 | 生成骨架、定位登记、平台设置、本地台账 | 脚手架反例 + 登记差集 |
+| 新建仓库 | `scaffold-repo.sh` 用法 | 生成骨架、定位登记、平台设置、本地台账；公开仓按 §22.1 开安全开关并 1 周内复查 | 脚手架反例 + 登记差集 |
+| 执行月度复扫 / 处置依赖豁免 | 规范 §22.2 / §22.3、`DEPENDENCY_EXEMPTION_TEMPLATE.md` | 20 列 CSV + 对比报告（阈值 T1–T7）；豁免 Issue 按模板建、`tolerable_risk` 引用、到期复审 | `audit-drift.py`、阈值逐项证据、遗留清单交 owner 升级 |
 | 处理安全风险 | `SECURITY.md`、workflow permissions/token | 最小权限、完整 SHA、secret 扫描 | gitleaks、Scorecard、drift audit |
 | 更新公开文档 | `docs/INDEX.md`、根 README | 索引、链接、计数、图片来源 | 本地链接检查、README 图审计 |
 
