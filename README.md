@@ -49,9 +49,9 @@
 
 **③ 85 仓治理分档矩阵：lifecycle × delivery**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20261230-r1.svg" alt="85 仓治理分档矩阵：lifecycle × delivery" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20270101-r1.svg" alt="85 仓治理分档矩阵：lifecycle × delivery" width="880">
 
-lifecycle（active 39 / maintenance 22 / archived 24）决定变更许可与审计频率；delivery（policy 1 / release 12 / library 1 / service 11 / tool 33 / content 16 / backup 11）决定适用条款。逐仓定位以 `governance/desired-state.json` 为唯一事实来源。
+lifecycle（active 40 / maintenance 21 / archived 24）决定变更许可与审计频率；delivery（policy 1 / release 12 / library 1 / service 11 / tool 33 / content 16 / backup 11）决定适用条款。逐仓定位以 `governance/desired-state.json` 为唯一事实来源。
 
 ### 快速开始（使用与校验）
 
@@ -202,9 +202,9 @@ Per `REPOSITORY_GUIDELINES.md` §17: four pre-work checks before any task (fetch
 
 **③ 85-repo tiering matrix: lifecycle × delivery**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20261230-r1.svg" alt="85-repo tiering matrix: lifecycle × delivery" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-3-20270101-r1.svg" alt="85-repo tiering matrix: lifecycle × delivery" width="880">
 
-Lifecycle (active 39 / maintenance 22 / archived 24) decides change permission and audit cadence; delivery (policy 1 / release 12 / library 1 / service 11 / tool 33 / content 16 / backup 11) decides which clauses apply. Per-repo positioning is authoritative only in `governance/desired-state.json`.
+Lifecycle (active 40 / maintenance 21 / archived 24) decides change permission and audit cadence; delivery (policy 1 / release 12 / library 1 / service 11 / tool 33 / content 16 / backup 11) decides which clauses apply. Per-repo positioning is authoritative only in `governance/desired-state.json`.
 
 ### Quick Start (usage & verification)
 

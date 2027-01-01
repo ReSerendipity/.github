@@ -161,6 +161,8 @@
 
 > 已登记命名例外（品牌与待改名债务，不参与 §1 命名校验）：rewq、Code-Time-Machine-1024、dsh-superagent、Saltline-plus、winlator-app、Whale、Eirlys、TraeXmasTree
 
+> 2027-01-01 变更（**AI-Girls-Comic lifecycle 恢复 active**）：2026-12-27 `f5bafd7` 已产出 EP02 MVP 页面、封面与 `gen_cover.py`，按 §15.2 判据属新功能提交，`maintenance` 不再成立；`desired-state.json` 将其由 `maintenance` 恢复为 `active`（private / content / none 不变），矩阵图换版 `readme-govgithub-3-20270101-r1.svg`，根 README 中英计数同步为 active 40 / maintenance 21 / archived 24；台账 85 仓与 delivery 计数不变。
+
 > **变更留痕（2026-12-14 迁移）**：2026-10-13～2026-12-13 的逐条登账 / 改名 / 移出台账 / 豁免轮次叙事已迁出本节，原文见 [`_archive/change-notes/2026-12-section4-naming-changes.md`](../_archive/change-notes/2026-12-section4-naming-changes.md)。本节只保留现行表格、命名豁免声明与生成面（`regen-inventory.py`）。历史取数口径（`/users/<owner>/repos` 只返回公开仓）与各轮豁免语义随原文归档；现行豁免语义以 `GOVERNANCE-EXCLUSIONS.md` 为准。
 
 ## 5. 变更流程
@@ -817,7 +819,7 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 
 ### 15.5 风险标签与例外
 
-- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-MultiModel`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`、`Fern`（2026-12-29 登记：release 签名 `keystore/fern-release.jks` + `keystore.properties` 仅本地保存、全历史未入库，`.gitignore` 已排除；备份见 §3 `Fern-KeyBackup`）；`VOSR2-Flash`（2026-11-18 审查批次补登记，此前 `risk=[]` 属定位漂移；2026-11-22 取证修订：`desktop/tauri.key`（rsign 加密私钥）仅本地保存，全历史未入库——`.gitignore:87 desktop/tauri.key*` 全程排除；`desktop/tauri.key.pub` 曾短暂跟踪（24c213b 加入），2026-11-22（469fc52）已取消跟踪、本地亦无此文件；updater 签名路线整体退役（`.gitignore:85-87` 注释为证），现行签名密钥经 `secrets.FAMILY_RELEASE_SSH_KEY_B64` 注入、用后删除；私钥备份在 `VOSR2-Lite-KeyBackup`（§3）。标签仍成立的理由：签名密钥一旦泄露即可伪造安装包更新）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
+- `signing-key`：签名私钥不得入库；备份按 §3。当前登记：`DraftPeek`、`Image-DuoModel`、`SeedVR2-Turbo`、`TTS-MultiModel`、`SpiritPal`、`Android-IconAutoArrange`、`MiniMax-H3-Lite`、`Fern`（2026-12-29 登记：release 签名 `keystore/fern-release.jks` + `keystore.properties` 仅本地保存、全历史未入库，`.gitignore` 已排除；备份见 §3 `Fern-KeyBackup`）；`VOSR2-Flash`（2026-11-18 审查批次补登记，此前 `risk=[]` 属定位漂移；2026-11-22 取证修订：`desktop/tauri.key`（rsign 加密私钥）仅本地保存，全历史未入库——`.gitignore:87 desktop/tauri.key*` 全程排除；`desktop/tauri.key.pub` 曾短暂跟踪（24c213b 加入），2026-11-22（469fc52）已取消跟踪、本地亦无此文件；updater 签名路线整体退役（`.gitignore:85-87` 注释为证），现行签名密钥经 `secrets.FAMILY_RELEASE_SSH_KEY_B64` 注入、用后删除；**2027-01-01 复核更正**：`VOSR2-Lite-KeyBackup` 仅存已退役的 rsign 私钥加密备份（`VOSR2-Lite-release-signing-20261030.enc.7z`，minisign key id `4C937FD836C95882`），现行 `family-release-2026` SSH 私钥（公钥内嵌于 `desktop/src-tauri/src/updater.rs`）的加密备份**未见**，且 `VOSR2-Flash` 仓库当前 Actions secrets 为空（该 secret 未配置）——私钥归属、备份补存与 secret 配置待 owner 补齐（补齐前下一版 `desktop-installer.yml` 会在签名步骤失败关闭）。标签仍成立的理由：签名密钥一旦泄露即可伪造安装包更新）；`MiniMax-H3-Lite` 的清单签名私钥已于 2026-10-29 轮换，old/new 两组密钥加密备份在 `MiniMax-H3-Lite-KeyBackup`（7z AES-256），`MiniMax-H3-Lite-Local` 不再保存明文私钥。
 - `credentials`：仓库内含服务器/账号凭据相关内容（当前仅 `rewq`）；硬约束是 `.gitignore`
   排除 `ssh-backup/` 与私钥，不限制正常提交。
 - 命名例外（品牌 / 系统保留名 / 已登记债务）见 §4；任何新增例外须先落 ADR，再改 §4。

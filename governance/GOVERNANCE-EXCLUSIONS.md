@@ -288,3 +288,13 @@
 
 **约束**：本清单与 13.1 的 1 个不可核验 fork、`EXCLUDED_FROM_REGISTRY` 的 11 个备份仓分离计数；不得把本类仓计入 §四 的 85 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
 
+
+## 十四、私有仓公开前必须脱敏（2027-01-01）
+
+以下 `private` 仓的运维叙事与 fail2ban 配置包含服务器公网 IP、ECS 实例 ID、安全组 ID 等敏感字面量。按 §15.2、§6 与审计建议，private 期间保留可追溯原文；**转 public 前必须完成专项脱敏复核**，不得直接改可见性。
+
+**2027-01-01 整改进展**：B1 的 P1-1～P1-5 已完成并本地验证（部署/运维脚本默认主机改为读取本地 ignored 的 `local/deploy.env`，ECS 实例 ID、安全组 ID、Edge 路径改为环境变量或占位符）；`local/agents/GOTCHAS.md` 与 `REVISION_LOG.md` 已按 ≤128 KB 拆分为 2026 分片加活跃入口。上表剩余保留项仍须在转 public 前按 P1-6 方案 A、P1-7 专项处理。
+
+| 仓名 | private 期间保留项 | 转 public 前必须处理 |
+|---|---|---|
+| `rewq` | `docs/TODO.md`、`docs/云端与网站两轮审查-2026-11-22.md`、`docs/安全审查与加固-2026-12-18.md`、`docs/被攻击应急手册.md`、`_archive/` 与 `README.md` 中的服务器 IP / 实例 ID / 安全组叙事；`ops/fail2ban/jail.d/rewq*.local` 的 `ignoreip` 及 `ops/tests/test_fail2ban_admin.py`、`ops/verify-server-parity.sh` 的对应校验；`local/agents/GOTCHAS.md` 及 2026 分片的历史证据 | 统一替换为 `<服务器IP>` / `<实例ID>` / `<安全组ID>` / `__REWQ_PUBLIC_IP__` 占位并更新 fail2ban 渲染脚本与测试（B1 报告 P1-6 方案 A、P1-7）；复核 `git grep -nE '([0-9]{1,3}\.){3}[0-9]{1,3}|i-[a-z0-9]{8,}|sg-[a-z0-9]{8,}' -- ':!site'` 仅剩环回/示例段；事实迁至私有 `local/服务器信息备忘.md` | 
