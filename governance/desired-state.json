@@ -49,6 +49,7 @@
     { "name": "DraftPeek", "naming_class": "exception", "naming_reason": "品牌连写（§1）", "visibility": "public", "delivery": "release", "distribution": ["github-release"], "lifecycle": "active", "risk": ["signing-key"], "backup": "github-only" },
     { "name": "DraftPeek-KeyBackup", "visibility": "private", "delivery": "backup", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "key-only" },
     { "name": "dsh-superagent", "naming_class": "exception", "naming_reason": "上游生态名（与 `deepseek-ai/dsh-superagent-prototype` 对齐，ADR-0017）", "visibility": "public", "delivery": "tool", "distribution": ["npm"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "dsh-superagent-Local", "naming_class": "exception", "naming_reason": "上游生态名派生（继承 `dsh-superagent`，ADR-0017 / ADR-0035）", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "github-only", "tracked_agents_allow": ["overlay/AGENTS.md", "overlay/local/"] },
     { "name": "Fern", "visibility": "public", "delivery": "release", "distribution": ["github-release"], "lifecycle": "active", "risk": ["signing-key"], "backup": "github-only" },
     { "name": "Fern-KeyBackup", "visibility": "private", "delivery": "backup", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "key-only" },
     { "name": "Free-Model-Probe", "visibility": "public", "delivery": "service", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" },

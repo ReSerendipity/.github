@@ -7,7 +7,7 @@
 #   3. check-repo-registry.sh 的 EXCLUDED_FROM_REGISTRY：集合 == desired-state 的 backup 仓集合，
 #      项数 == 文档声明 == desired-state 的 backup 仓数（11）
 #   4. check-release-standard.sh 的 EXCLUDED_FROM_RELEASE_STANDARD：集合 == desired-state 的非 release 仓集合
-#   5. governance/README.md 的「74 个登记仓」+「11 个备份仓」== desired-state 总数 85
+#   5. governance/README.md 的「75 个登记仓」+「11 个备份仓」== desired-state 总数 86
 #   6. 根 README / 规范正文 / 分档矩阵 SVG 的硬编码计数与 desired-state 一致（中英 + 图文）
 #   7. 展示面反漂移：根 README 徽章 == 总数；ADR 区间 == 最大 ADR 编号且每篇 ADR 在两处索引有行；
 #      docs/INDEX.md 篇数 == git ls-files 实际篇数；docs/assets 无未被引用的孤儿 readme-govgithub 图；
@@ -19,7 +19,7 @@
 # 只读：仅向 GitHub 发 GET，不产生任何远端写入。
 # 用法：bash .github/scripts/check-governance-consistency.sh [--public-only]
 #   --public-only：只校验与公开仓有关的差集；Actions 默认 GITHUB_TOKEN 看不到
-#   其他私有仓，CI 用此模式；完整 85 仓校验需本地 owner 凭据或已配置的 GOVERNANCE_READ_PAT（远程周检）。
+#   其他私有仓，CI 用此模式；完整 86 仓校验需本地 owner 凭据或已配置的 GOVERNANCE_READ_PAT（远程周检）。
 # 退出码：0=clean；1=gap；2=无法判定（依赖/取数/文档结构失败）。
 set -uo pipefail
 
