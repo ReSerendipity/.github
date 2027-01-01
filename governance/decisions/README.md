@@ -48,6 +48,7 @@
 | [ADR-0034](ADR-0034-coderabbit-public-repo-review.md) | 公开仓接入 CodeRabbit：`.coderabbit.yaml` 纳入 §12.5 条款 11、`audit-drift` 必需文件、安装名单 = 全部公开仓（Only select，网页手工维护；不选 All repositories，私有仓不接入） | Accepted |
 | [ADR-0035](ADR-0035-dsh-superagent-local-companion.md) | 新登记 `dsh-superagent-Local`（`dsh-superagent` 私有本地资产备份仓）：例外名继承 ADR-0017、`overlay/AGENTS.md` + `overlay/local/` 入库例外、§11.2 豁免、台账 85 → 86 仓 | Accepted |
 | [ADR-0036](ADR-0036-account-registry-drift-convergence.md) | 账号登记漂移收敛：`Superagent-Demo` 404 退出、`Comfy-Cli-Plus` 入账（public/tool/active）、3 个 Whale 临时中转仓列 `pending_delete`；总数维持 86 仓 | Accepted |
+| [ADR-0037](ADR-0037-security-baseline-exemption-and-monthly-rescan.md) | 安全整改固化：公开仓安全基线（§22.1）、依赖豁免 SOP（§22.2，新增模板 `DEPENDENCY_EXEMPTION_TEMPLATE.md`）、月度全仓复扫 SOP（§22.3）；`scaffold-repo.sh` / `audit-drift.py` 同步 | Accepted |
 
 ## 与规范的关系
 
