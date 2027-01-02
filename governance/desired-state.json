@@ -106,6 +106,7 @@
     { "name": "IDPhoto-Mini", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "DocScan-Flash", "visibility": "public", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "Whale", "naming_class": "exception", "naming_reason": "品牌名（单词无分隔，§1 例外）；原名 demo2，2026-12 远程改名（ADR-0031）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
+    { "name": "Whale-Relay", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "github-only" },
     { "name": "Eirlys", "naming_class": "exception", "naming_reason": "品牌名（单词无分隔，§1 例外）；原名 whalemate，2026-12 远程改名", "visibility": "private", "delivery": "tool", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "AI-Girls-Assets", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
     { "name": "AI-Girls-Shooter", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "active", "risk": [], "backup": "github-only" },
@@ -118,11 +119,7 @@
     { "name": "Zheguang-Isle", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" },
     { "name": "Tengwangge-Code2Video", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" }
   ],
-  "pending_delete": [
-    "whale-rel-20261231",
-    "whale-rel-20261231-flip",
-    "whale-rel-20261231-landscape"
-  ],
+  "pending_delete": [],
   "exceptions": {
     "rewq": { "rule": "no-private-key-upload", "scope": "ssh-backup/" }
   },

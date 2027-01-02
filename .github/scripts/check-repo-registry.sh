@@ -52,7 +52,7 @@ REMOTE_PUBLIC=$(awk -F'\t' '$2=="false"{print $1}' "$REMOTE_TSV" | sort)
 REMOTE_ALL=$(cut -f1 "$REMOTE_TSV" | sort)
 
 # 「备份仓豁免」声明（2026-10-22 起）：11 个 delivery=backup 的密钥/资产备份仓不进 §4 台账，
-# 也不参与差集 B/C 与 §1 命名校验；其余 74 仓全部登记。豁免语义见 ADR-0006 与 §15。
+# 也不参与差集 B/C 与 §1 命名校验；其余 75 仓全部登记。豁免语义见 ADR-0006 与 §15。
 # 维护要求：本清单与 §4、§15、GOVERNANCE-EXCLUSIONS.md、check-release-standard.sh 同步修改。
 EXCLUDED_FROM_REGISTRY="DraftPeek-KeyBackup
 Fern-KeyBackup
@@ -81,13 +81,10 @@ ComfyUI_frontend
 Kerosene"
 is_upstream_fork() { printf '%s\n' "$EXCLUDED_UPSTREAM_FORK" | grep -qx "$1"; }
 
-# 待删除仓（ADR-0024 / §12）：2027-01-01 登记 3 个 Whale 临时发布中转私有仓（待 owner 确认删除）；此前 4 个临时仓已于 2026-12-30 删除清空。历史：Whale 部署期间创建的 4 个一次性 private 部署 / 中转仓
-# （whale-bgm-tmp-20261229 / whale-deploy-tmp-20261229 / whale-deploy-v4-20261229 / whale-deploy-20261230-askfilter）
-# 经 owner 2026-12-30 网页删除、逐一回读 404 后，与 soda-shop（ADR-0032）同批按 §12 约束 3 从三处清空。
+# 待删除仓（ADR-0024 / §12）：当前为空。3 个 Whale 临时发布中转私有仓（whale-rel-20261231 / -flip / -landscape）经 owner 2027-01-02 网页删除、
+# 回读 404 后，按 §12 约束 3 同批清空（ADR-0038）。历史：Whale 4 个临时部署 / 中转仓经 owner 2026-12-30 网页删除（逐一回读 404）清空（ADR-0033）。
 # 必须与 desired-state.json 的 pending_delete 完全一致（check-governance-consistency.sh 交叉校验）。
-PENDING_DELETE="whale-rel-20261231
-whale-rel-20261231-flip
-whale-rel-20261231-landscape"
+PENDING_DELETE=""
 PENDING_N=$(printf '%s\n' "$PENDING_DELETE" | grep -c . || true)
 is_pending() { printf '%s\n' "$PENDING_DELETE" | grep -qx "$1"; }
 

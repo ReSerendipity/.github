@@ -1,7 +1,7 @@
 # 文档索引（docs/INDEX）
 
-> 最后核对：2027-01-01　｜　维护：文档整理工单 WO-DOC-B01
-> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 52 篇 + `.github/` 3 篇 + `local/` 2 篇 = 66 篇；另有 `_archive/` 7 篇，`git ls-files '*.md'` 总计 73 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
+> 最后核对：2027-01-02　｜　维护：文档整理工单 WO-DOC-B01
+> 本文件是 `.github` 仓 Markdown 的机器可读总索引：本次变更纳入后，仓根 6 篇 + `docs/` 3 篇 + `governance/` 53 篇 + `.github/` 3 篇 + `local/` 2 篇 = 67 篇；另有 `_archive/` 7 篇，`git ls-files '*.md'` 总计 74 篇。本地 `AGENTS.md` 与 `local/README.internal.md` 不入库；`local/` 仅两份台账按 ADR-0019 入库。
 > **权威顺序**（照 [`governance/README.md`](../governance/README.md)「权威顺序」）：本仓 `governance/` 政策文档 > 各仓 `docs/` > 各仓 `README.md`；本文件只是索引，不承载政策正文。
 
 ## 状态口径
@@ -43,7 +43,7 @@
 | [`REPOSITORY_GUIDELINES.md`](../governance/REPOSITORY_GUIDELINES.md) | 治理规范 §1–§22（命名与目录、分支、密钥备份、变更流程、本地 `AGENTS.md`、README 双版本与展示图真实性、§8.2 profile 仓简历式精简模板（2 个 pinned 代表项目）、发布分发、许可证、结构与路径、治理分档、Markdown 文档健康、依赖升级、CI 远程化、仓库描述、安全基线与月度巡检（§22，ADR-0037：新仓安全基线、依赖豁免 SOP、月度复扫 SOP）、AI 代码审查机器人 CodeRabbit 接入（§12.5 条款 11）） | 现行 | 2027-01-01 |
 | [`GOVERNANCE-EXCLUSIONS.md`](../governance/GOVERNANCE-EXCLUSIONS.md) | 治理分档与例外记录：现行口径、备份仓与命名/发布载体对照、§六–§十 例外；四轮豁免历史原文已归档（`_archive/exclusions/2026-10-four-rounds-legacy.md`） | 现行 | 2026-12-30 |
 
-### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0037，编号不重用）
+### 3.2 决策记录 `decisions/`（ADR-0001 ~ ADR-0038，编号不重用）
 
 | 文档 | 用途 | 状态 | 核对日期 |
 |---|---|---|---|
@@ -85,6 +85,7 @@
 | [`ADR-0035-dsh-superagent-local-companion.md`](../governance/decisions/ADR-0035-dsh-superagent-local-companion.md) | 新登记 `dsh-superagent-Local` 私有本地资产备份仓：例外名继承 `dsh-superagent`（ADR-0017）、`tracked_agents_allow`、§11.2 豁免 | 现行 | 2027-01-01 |
 | [`ADR-0036-account-registry-drift-convergence.md`](../governance/decisions/ADR-0036-account-registry-drift-convergence.md) | 账号登记漂移收敛：`Superagent-Demo` 404 退出、`Comfy-Cli-Plus` 入账、3 个 Whale 临时中转仓列 `pending_delete`（86 仓不变） | 现行 | 2027-01-01 |
 | [`ADR-0037-security-baseline-exemption-and-monthly-rescan.md`](../governance/decisions/ADR-0037-security-baseline-exemption-and-monthly-rescan.md) | 安全整改固化：公开仓新仓安全基线（§22.1）、依赖豁免 SOP（§22.2，新增模板 `DEPENDENCY_EXEMPTION_TEMPLATE.md`）、月度全仓复扫 SOP（§22.3） | 现行 | 2027-01-01 |
+| [`ADR-0038-whale-relay-fixed-relay-repo.md`](../governance/decisions/ADR-0038-whale-relay-fixed-relay-repo.md) | 固定 Whale 发布中转仓 `Whale-Relay` 入账（private / tool / maintenance）；清空已删除 6 个 `whale-rel-*` 临时仓的 `pending_delete`（87 仓） | 现行 | 2027-01-02 |
 
 ### 3.3 模板 `templates/`
 
@@ -107,7 +108,7 @@
 | [`editorconfig.template`](../governance/templates/editorconfig.template) | 通用 `.editorconfig` 模板（LF/CRLF 按扩展名与仓库特例） | 模板 | 2026-11-29 |
 | [`gitignore.template`](../governance/templates/gitignore.template) | 通用 `.gitignore` 模板（Python/Node + 本账号特有排除） | 模板 | 2026-11-29 |
 
-> `governance/desired-state.json` 为**声明式期望状态**（86 仓两轴定位 + 复用工作流调用点，漂移审计数据源），非 Markdown，不在本索引正文；口径说明见 [`governance/README.md`](../governance/README.md)。
+> `governance/desired-state.json` 为**声明式期望状态**（87 仓两轴定位 + 复用工作流调用点，漂移审计数据源），非 Markdown，不在本索引正文；口径说明见 [`governance/README.md`](../governance/README.md)。
 
 ## 四、.github/（平台配置文件）
 

@@ -49,6 +49,7 @@
 | [ADR-0035](ADR-0035-dsh-superagent-local-companion.md) | 新登记 `dsh-superagent-Local`（`dsh-superagent` 私有本地资产备份仓）：例外名继承 ADR-0017、`overlay/AGENTS.md` + `overlay/local/` 入库例外、§11.2 豁免、台账 85 → 86 仓 | Accepted |
 | [ADR-0036](ADR-0036-account-registry-drift-convergence.md) | 账号登记漂移收敛：`Superagent-Demo` 404 退出、`Comfy-Cli-Plus` 入账（public/tool/active）、3 个 Whale 临时中转仓列 `pending_delete`；总数维持 86 仓 | Accepted |
 | [ADR-0037](ADR-0037-security-baseline-exemption-and-monthly-rescan.md) | 安全整改固化：公开仓安全基线（§22.1）、依赖豁免 SOP（§22.2，新增模板 `DEPENDENCY_EXEMPTION_TEMPLATE.md`）、月度全仓复扫 SOP（§22.3）；`scaffold-repo.sh` / `audit-drift.py` 同步 | Accepted |
+| [ADR-0038](ADR-0038-whale-relay-fixed-relay-repo.md) | 固定 Whale 发布中转仓 `Whale-Relay` 入账（private / tool / maintenance）：用户删除全部 6 个一次性 `whale-rel-*` 临时仓（回读 404）并清空 `pending_delete`；后续发布复用同一中转仓，不再新建；台账 86 → 87 仓 | Accepted |
 
 ## 与规范的关系
 
