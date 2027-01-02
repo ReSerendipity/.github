@@ -51,6 +51,7 @@
 | [ADR-0037](ADR-0037-security-baseline-exemption-and-monthly-rescan.md) | 安全整改固化：公开仓安全基线（§22.1）、依赖豁免 SOP（§22.2，新增模板 `DEPENDENCY_EXEMPTION_TEMPLATE.md`）、月度全仓复扫 SOP（§22.3）；`scaffold-repo.sh` / `audit-drift.py` 同步 | Accepted |
 | [ADR-0038](ADR-0038-whale-relay-fixed-relay-repo.md) | 固定 Whale 发布中转仓 `Whale-Relay` 入账（private / tool / maintenance）：用户删除全部 6 个一次性 `whale-rel-*` 临时仓（回读 404）并清空 `pending_delete`；后续发布复用同一中转仓，不再新建；台账 86 → 87 仓 | Accepted |
 | [ADR-0039](ADR-0039-commit-identity-email-guard.md) | 提交身份邮箱门禁：`commit-msg` 白名单（`user.email` / `GIT_AUTHOR_EMAIL` / `GIT_COMMITTER_EMAIL`）、`pre-push` 待推送提交扫描、`audit-drift.py` 最新 5 提交远端兜底；§17.2 增载体说明；`install-dco-hook.sh` 加 `--with-pre-push` | Accepted |
+| [ADR-0040](ADR-0040-snow-lantern-registration.md) | 登记投稿作品仓 `snow-lantern`（private / content / maintenance；命名例外：作品代号全小写连字符）；同批补齐 `.editorconfig` / `.github/CODEOWNERS`、双语描述与 `delete_branch_on_merge`；§11.1 / §11.2 豁免；台账 87 → 88 仓 | Accepted |
 
 ## 与规范的关系
 

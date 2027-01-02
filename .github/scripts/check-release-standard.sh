@@ -208,7 +208,7 @@ if [ -n "$ROOT" ]; then
 else
   # 排除清单（2026-10-22 两轴模型）：§10 只覆盖 delivery=release 的 12 个仓，
   # 其中归档仓按 §15.2 跳过常规审计（Android-IconAutoArrange），实扫 11 个；
-  # 其余 75 个仓按 delivery 派生条款，不参与发布规范审计（ADR-0006）。
+  # 其余 76 个仓按 delivery 派生条款，不参与发布规范审计（ADR-0006）。
   # 改清单须五处同步（§15、§4、check-repo-registry.sh、本声明、GOVERNANCE-EXCLUSIONS.md）。
   EXCLUDED_FROM_RELEASE_STANDARD=".github
 Agent-Knowledge
@@ -284,7 +284,8 @@ Nuonuo-Pinch
 Zheguang-Isle
 Tengwangge-Code2Video
 Comfy-Cli-Plus
-Whale-Relay"
+Whale-Relay
+snow-lantern"
 
   # 待删除仓（ADR-0024 / §12）：当前为空。3 个 Whale 临时发布中转私有仓经 owner 2027-01-02 网页删除、回读 404 后，
   # 按 §12 约束 3 同批清空（ADR-0038）。历史：Whale 4 个临时部署 / 中转仓经 owner 2026-12-30 网页删除（逐一回读 404）清空。

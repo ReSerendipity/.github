@@ -7,7 +7,7 @@
 > **同步规则（改一处即改五处）**：
 > 1. 规范仓 `REPOSITORY_GUIDELINES.md` 的 §15 与 §4
 > 2. 校验脚本 `check-repo-registry.sh` 的 `EXCLUDED_FROM_REGISTRY`（11 项备份仓）
-> 3. 校验脚本 `check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD`（75 项非 release 仓，87 − 12）
+> 3. 校验脚本 `check-release-standard.sh` 的 `EXCLUDED_FROM_RELEASE_STANDARD`（76 项非 release 仓，88 − 12）
 > 4. `governance/README.md` 与根 `README.md` 的索引
 > 5. 本文件
 
@@ -18,7 +18,7 @@
 **本文件自 2026-10-22 起是「治理分档与例外记录」，不再是「整部规范不适用」的白名单。** 现行规则：
 
 1. **`delivery=backup` 的 11 个仓**（密钥 / 资产备份仓）整部规范不适用，只按 §3 的 `<项目名>-KeyBackup` 结构、`SHA256SUMS.txt` 与轮换更新要求管理；不进 §4 台账，不参与 §1 命名与 §10 审计。**2026-11-03 补登记**：`KeyBackup-Passwords`（账号级口令保险库，名字不取 `<项目名>-KeyBackup` 形态，命名例外见 ADR-0016；内含明文口令台账，风险口径同下表「口令入库例外」）。现行 11 仓清单以 `desired-state.json` 为准。**2026-12-13 复核**：该仓为 private，GitHub 的 secret scanning / push protection 对私有仓不可用（实测 PATCH 返回 422 `Secret scanning is not available for this repository`），故这一类**只有账号控制**（强密码 + 2FA + 最小 scope 令牌）而无平台层兜底；补偿控制见同条 §3 的「可见性变更二次确认」条款。
-2. **其余 76 个仓**按 §15 的 `delivery × lifecycle` 派生适用条款；`lifecycle` 只决定变更许可与审计频率，不改变条款范围。
+2. **其余 77 个仓**按 §15 的 `delivery × lifecycle` 派生适用条款；`lifecycle` 只决定变更许可与审计频率，不改变条款范围。
 3. **命名例外**（品牌 / 系统保留名 / 上游生态名 / 已登记债务）见 §4「例外名」表；新增例外须先落 ADR。
 4. **`rewq` 的硬约束收窄**：`.gitignore` 必须排除 `ssh-backup/`、`.ssh/` 与 `*.pem` / `*.key` 等私钥；正常提交与推送不受限制（§15.5）。
 
@@ -42,26 +42,26 @@
 
 | 脚本 | 清单名 | 项数 | 覆盖维度 |
 |---|---|---|---|
-| `check-repo-registry.sh` | `EXCLUDED_FROM_REGISTRY` | **11** | 差集 B/C 只看备份仓与 3 个上游 fork；其余 76 仓全部参与 §1 命名校验 |
-| `check-release-standard.sh` | `EXCLUDED_FROM_RELEASE_STANDARD` | **75** | §10 收敛审计只覆盖 12 个 `release` 仓（87 − 12 = 75） |
+| `check-repo-registry.sh` | `EXCLUDED_FROM_REGISTRY` | **11** | 差集 B/C 只看备份仓与 3 个上游 fork；其余 77 仓全部参与 §1 命名校验 |
+| `check-release-standard.sh` | `EXCLUDED_FROM_RELEASE_STANDARD` | **76** | §10 收敛审计只覆盖 12 个 `release` 仓（88 − 12 = 76） |
 
 > 如某备份仓**转为公开**，仍需保留在 `EXCLUDED_FROM_REGISTRY`（否则差集 B/C 报红）——脚本注释已写明。
 
 ---
 
-## 四、账号仓总览（2027-01-02 复核，共 87 个）
+## 四、账号仓总览（2027-01-02 复核，共 88 个）
 
 | 分组 | 数量 | 说明 |
 |---|---|---|
-| **§4 登记（含规范仓）** | 76 | 按 §15 派生适用条款；命名例外见 §4 |
+| **§4 登记（含规范仓）** | 77 | 按 §15 派生适用条款；命名例外见 §4 |
 | **备份仓** | 11 | `delivery=backup`，只按 §3 管理，不进 §4 |
-| 合计 | 87 | 台账口径 87 个；2026-12-16 增补批次登记 `SpiritPal-Local`（private / tool / maintenance，SpiritPal 私有资产备份仓），2026-12-29 补登记 `Fern`（public / release / active / github-release / `signing-key`，Android 端侧 AI 工具箱），2026-12-29 AIGC 审查批次补登记 `AI-Girls-Shooter`（private / content / active），2026-12-29 补登记 `Fern-KeyBackup`（private / backup / maintenance，Fern 签名材料加密备份仓，§3 / ADR-0016），2026-12-29 账号级漂移收敛批次登记 `Fake-AI-Prank`、`Whale`（原 `demo2` 改名归并）与 7 个私有项目仓，§12 曾声明 `whale-index-tmp-20261227` 待删除并于 2026-12-29 owner 确认删仓后同批清空，3 个上游 fork 按 §十三.2 豁免；2026-12-29 归档批次补登记 `Tengwangge-Code2Video`（public / content / archived），并将 `Scan-Memories`、`Subject-Courseware-Studio`、`Object-Atlas`、`OrbitCube`、`TraeXmasTree` 转公开并暂时归档；同日第二批将 `Douyin-InterestCard-EmotionSoda`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle` 转公开并暂时归档；同日命名规范化与工程整合批次将 `soda-shop` 并入 `Douyin-InterestCard-EmotionSoda`（列入 `pending_delete`），并将 `Zheguang-Isle`、`Daily-Fortune-Kit`、`Nuonuo-Pinch`、`Emotion-Special-Benchmark` 登记为 Train Case（撤销对应命名例外），台账 86 → 85 仓；2026-12-30 审查修复批次将 4 个 Whale 临时部署 / 中转仓列入 §12 `pending_delete`，同日 owner 网页删除（回读 404）后同批清空；2027-01-01 登记批次新增 `dsh-superagent-Local`（private / tool / maintenance / `none` / `github-only`，`dsh-superagent` 的私有本地资产备份仓，ADR-0035），台账 85 → 86 仓、登记仓 74 → 75（例外名 13 → 14 + Train Case 61），§11.1 14 → 15、§11.2 19 → 20，**零差额**；2027-01-01 账号登记漂移收敛：`Superagent-Demo` 远端 404 移出，新增 `Comfy-Cli-Plus`（public / tool / active / none / github-only），3 个 Whale 临时发布中转仓（`whale-rel-20261231`、`whale-rel-20261231-flip`、`whale-rel-20261231-landscape`）列入 §12 `pending_delete`；台账维持 86 仓、登记仓 75（例外名 14 + Train Case 61），public 50→51 / private 36→35，lifecycle active 40→41 / maintenance 22→21 / archived 24，delivery tool 计数不变，§11.1 15→14、§11.2 20→19，**零差额**；2027-01-02 固定中转仓与临时仓清理批次：owner 删除 6 个 `whale-rel-*` 临时中转仓（逐一回读 404）并清空 `pending_delete` 3 项，新增固定中转仓 `Whale-Relay`（private / tool / maintenance / `none` / `github-only`，ADR-0038）；台账 86 → **87 仓**、登记仓 75 → **76**（例外名 14 + Train Case **62**）、private 35 → **36**、maintenance 21 → **22**、tool 34 → **35**、§11.1 14 → **15**、§11.2 19 → **20**、`EXCLUDED_FROM_RELEASE_STANDARD` 74 → **75**，**零差额** |
+| 合计 | 88 | 台账口径 88 个；2026-12-16 增补批次登记 `SpiritPal-Local`（private / tool / maintenance，SpiritPal 私有资产备份仓），2026-12-29 补登记 `Fern`（public / release / active / github-release / `signing-key`，Android 端侧 AI 工具箱），2026-12-29 AIGC 审查批次补登记 `AI-Girls-Shooter`（private / content / active），2026-12-29 补登记 `Fern-KeyBackup`（private / backup / maintenance，Fern 签名材料加密备份仓，§3 / ADR-0016），2026-12-29 账号级漂移收敛批次登记 `Fake-AI-Prank`、`Whale`（原 `demo2` 改名归并）与 7 个私有项目仓，§12 曾声明 `whale-index-tmp-20261227` 待删除并于 2026-12-29 owner 确认删仓后同批清空，3 个上游 fork 按 §十三.2 豁免；2026-12-29 归档批次补登记 `Tengwangge-Code2Video`（public / content / archived），并将 `Scan-Memories`、`Subject-Courseware-Studio`、`Object-Atlas`、`OrbitCube`、`TraeXmasTree` 转公开并暂时归档；同日第二批将 `Douyin-InterestCard-EmotionSoda`、`dailyFortuneKit`、`emotionSpecialBenchmark`、`nuonuoPinch`、`soda-shop`、`zheguang-isle` 转公开并暂时归档；同日命名规范化与工程整合批次将 `soda-shop` 并入 `Douyin-InterestCard-EmotionSoda`（列入 `pending_delete`），并将 `Zheguang-Isle`、`Daily-Fortune-Kit`、`Nuonuo-Pinch`、`Emotion-Special-Benchmark` 登记为 Train Case（撤销对应命名例外），台账 86 → 85 仓；2026-12-30 审查修复批次将 4 个 Whale 临时部署 / 中转仓列入 §12 `pending_delete`，同日 owner 网页删除（回读 404）后同批清空；2027-01-01 登记批次新增 `dsh-superagent-Local`（private / tool / maintenance / `none` / `github-only`，`dsh-superagent` 的私有本地资产备份仓，ADR-0035），台账 85 → 86 仓、登记仓 74 → 75（例外名 13 → 14 + Train Case 61），§11.1 14 → 15、§11.2 19 → 20，**零差额**；2027-01-01 账号登记漂移收敛：`Superagent-Demo` 远端 404 移出，新增 `Comfy-Cli-Plus`（public / tool / active / none / github-only），3 个 Whale 临时发布中转仓（`whale-rel-20261231`、`whale-rel-20261231-flip`、`whale-rel-20261231-landscape`）列入 §12 `pending_delete`；台账维持 86 仓、登记仓 75（例外名 14 + Train Case 61），public 50→51 / private 36→35，lifecycle active 40→41 / maintenance 22→21 / archived 24，delivery tool 计数不变，§11.1 15→14、§11.2 20→19，**零差额**；2027-01-02 固定中转仓与临时仓清理批次：owner 删除 6 个 `whale-rel-*` 临时中转仓（逐一回读 404）并清空 `pending_delete` 3 项，新增固定中转仓 `Whale-Relay`（private / tool / maintenance / `none` / `github-only`，ADR-0038）；台账 86 → **87 仓**、登记仓 75 → **76**（例外名 14 + Train Case **62**）、private 35 → **36**、maintenance 21 → **22**、tool 34 → **35**、§11.1 14 → **15**、§11.2 19 → **20**、`EXCLUDED_FROM_RELEASE_STANDARD` 74 → **75**，**零差额**；2027-01-02 snow-lantern 投稿作品登记批次：新增投稿作品仓 `snow-lantern`（private / content / maintenance / none / github-only，命名例外：作品代号全小写连字符 snow-lantern，ADR-0040）；台账 87 → **88 仓**、登记仓 76 → **77**（例外名 14 → **15** + Train Case 62 不变）、private 36 → **37**、maintenance 22 → **23**、content 16 → **17**、§11.1 15 → **16**、§11.2 20 → **21**、`EXCLUDED_FROM_RELEASE_STANDARD` 75 → **76**，**零差额** |
 
 > **2026-11-07 删除留痕**：`Offer-Landing-Kit`（public / service / archived）与 `Unity`（private / tool / maintenance）在 owner 凭据下 `GET /repos/ReSerendipity/<name>` 均返回 404（无改名跳转），判定为远程已不存在，从 `desired-state.json` 与 §4 台账移除；若后续确认是改名或转移，按 §6 改名流程重新入账。
 
 ### §4 台账现状（2027-01-02 复核）
 
-- 台账登记 **76 条**（例外名 14 + Train Case 62），覆盖全部非 `backup` 仓。
+- 台账登记 **77 条**（例外名 15 + Train Case 62），覆盖全部非 `backup` 仓。
 - 台账之外的备份仓 **11 个**，全部在 `EXCLUDED_FROM_REGISTRY` 显式声明。
 - 合并前 `check-repo-registry.sh` 与 `check-governance-consistency.sh` 必须 `rc=0`。
 
@@ -172,7 +172,7 @@
 
 [§12.5](REPOSITORY_GUIDELINES.md#125-通用工程件覆盖2026-11-03-新增) 要求非归档、非 `backup` 仓补齐四类厂商中立工程件。下列仓按分档豁免，登记以免被误判为漏项。
 
-### 11.1 私有仓 `dependabot.yml` 豁免（15 仓）
+### 11.1 私有仓 `dependabot.yml` 豁免（16 仓）
 
 | 仓库 | 理由 | 风险（显式声明） | 解除条件 |
 |---|---|---|---|
@@ -191,6 +191,7 @@
 | `Prompt-Provenance` | 私有仓；当前无已声明的包/依赖清单，核心脚本使用 Node/Python 标准库，媒体校验依赖外部工具 | **无自动依赖发现** | 人工季度复核，或引入清单后直接配置 dependabot |
 | `Image-DuoModel-Local` | 私有仓；`Image-DuoModel` 的本地资产备份仓（overlay / 合并脚本），无 package.json / pyproject.toml 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
 | `Whale-Relay` | 私有仓；Whale 发布固定中转仓，仅 README 与治理工程件，无 package.json / pyproject.toml 等依赖清单 | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
+| `snow-lantern` | 私有仓；TRAE 社区圣诞投稿互动作品，无 package.json / pyproject.toml / requirements 等依赖清单（`tools/*.mjs` 直接驱动本机 Edge headless CDP） | **无自动依赖发现** | 引入依赖清单后直接配置 dependabot，或改为人工季度审计 |
 
 > **这不是「不需要」，是「放弃自动依赖发现」。** 豁免仓不得因此被视为已满足依赖安全；季度人工审计是本条的替代控制。
 > `Website-Genshin-Impact`、`Website-Honkai-Star-Rail`、`Website-Zenless-Zone-Zero`、`Website-Wuthering-Waves` 虽为私有仓但均已自配 `.github/dependabot.yml`，不在此表（2026-12-30 复核）。
@@ -206,8 +207,10 @@
 > **2027-01-01 账号登记漂移收敛**：Superagent-Demo 远端 404 已从 desired-state 移出，同步从本表移除（15 → **14 仓**）。
 >
 > **2027-01-02 固定中转仓登记**：补登 `Whale-Relay`（private；Whale 发布固定中转仓，仅 README，无依赖清单），本表 14 → **15 仓**。
+>
+> **2027-01-02 投稿作品仓登记**：补登 `snow-lantern`（private；TRAE 社区投稿作品，无依赖清单），本表 15 → **16 仓**。
 
-### 11.2 `ARCHITECTURE.md` 豁免（20 仓）
+### 11.2 `ARCHITECTURE.md` 豁免（21 仓）
 
 | 仓库 | delivery | 理由 | 解除条件 |
 |---|---|---|---|
@@ -231,6 +234,7 @@
 | `winlator-app` | tool | 上游 Winlator Android 应用源码镜像（单 app 模块），非本账号多组件自研工程 | 出现多模块或自研扩展时 |
 | `Fake-AI-Prank` | tool | 单进程本地整蛊工具（`server/` 托管 `public/` 静态页与预写数据），无独立多组件 | 拆出多组件时 |
 | `Whale-Relay` | tool | 固定发布中转仓，仅 README 与治理工程件，无独立代码组件 | 出现可执行组件时 |
+| `snow-lantern` | content | TRAE 社区投稿互动作品（`dist/index.html` 单文件 + 源码 / 测试 / 投稿物料），无分层可独立部署组件，按 §12.5 条款 5 的 `content` 档豁免 | 出现独立可部署组件（后端服务、独立 CLI/插件、需分别发版的分包）时 |
 
 > 其余 `tool` 仓（`GameShell`、`Image-Scrapers`、`ComfyUI-Exp`、`Website-Site-Toolchain`）跟踪文件均 >100 且多组件，须写 `ARCHITECTURE.md` 且均已落地；`OrbitCube` 已于 2026-12-29 归档，不再要求。（2026-11-07：原列出的 `Unity` 已随 §四 删除留痕移出台账，从本句移除。）
 >
@@ -243,6 +247,8 @@
 > **2027-01-01 账号登记漂移收敛**：Superagent-Demo 远端 404 已从 desired-state 移出，同步从本表移除（20 → **19 仓**）。
 >
 > **2027-01-02 固定中转仓登记**：补登 `Whale-Relay`（tool），本表 19 → **20 仓**。
+>
+> **2027-01-02 投稿作品仓登记**：补登记 `snow-lantern`（content），本表 20 → **21 仓**。
 
 ### 11.3 不建、不迁（口径固化）
 
@@ -305,7 +311,7 @@
 | `ComfyUI_frontend` | `Comfy-Org/ComfyUI_frontend` | 不登记；`EXCLUDED_UPSTREAM_FORK` 显式豁免（含下划线命名，§1 不适用外部 fork） |
 | `Kerosene` | `ACDevkit/Kerosene` | 不登记；`EXCLUDED_UPSTREAM_FORK` 显式豁免 |
 
-**约束**：本清单与 13.1 的 1 个不可核验 fork、`EXCLUDED_FROM_REGISTRY` 的 11 个备份仓分离计数；不得把本类仓计入 §四 的 86 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
+**约束**：本清单与 13.1 的 1 个不可核验 fork、`EXCLUDED_FROM_REGISTRY` 的 11 个备份仓分离计数；不得把本类仓计入 §四 的 88 仓总览，也不得用本豁免掩盖自有仓的登记缺口。
 
 
 ## 十四、私有仓公开前必须脱敏（2027-01-01）

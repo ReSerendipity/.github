@@ -117,7 +117,8 @@
     { "name": "Emotion-Special-Benchmark", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" },
     { "name": "Nuonuo-Pinch", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" },
     { "name": "Zheguang-Isle", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" },
-    { "name": "Tengwangge-Code2Video", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" }
+    { "name": "Tengwangge-Code2Video", "visibility": "public", "delivery": "content", "distribution": ["none"], "lifecycle": "archived", "risk": [], "backup": "github-only" },
+    { "name": "snow-lantern", "naming_class": "exception", "naming_reason": "作品代号全小写连字符（《雪夜掌灯人》/ snow-lantern，§1 例外）", "visibility": "private", "delivery": "content", "distribution": ["none"], "lifecycle": "maintenance", "risk": [], "backup": "github-only" }
   ],
   "pending_delete": [],
   "exceptions": {
