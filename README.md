@@ -37,7 +37,7 @@
 
 **① 治理架构：政策源 → 执行层 → 87 仓**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20270102-r1.svg" alt="治理架构：政策源 → 执行层 → 87 仓" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20270102-r2.svg" alt="治理架构：政策源 → 执行层 → 87 仓" width="880">
 
 三层关系：`governance/` 是政策单一事实来源；`.github/workflows` 与 `.github/scripts` 是执行层（CI 门禁、周检审计、只读校验脚本、默认健康文件）；账号下 87 个仓库按 `delivery × lifecycle` 派生适用条款，通过一行治理引用与 `docs/agent-contract.md` 接入。右侧虚线回路表示周检漂移审计把平台状态（新建/改名/删除仓库）对账回填政策源。
 
@@ -80,8 +80,8 @@ lifecycle（active 41 / maintenance 22 / archived 24）决定变更许可与审�
 
 - 本仓 CI 运行于 `ubuntu-24.04` runner；工作流与脚本均按 Linux 路径编写。
 - 校验脚本只依赖 Bash / Python 3 标准库 + `gh` CLI；全部只发 GitHub `GET` 请求。
-- 本地 `pre-push` 钩子模板（`.github/scripts/templates/pre-push`）为 POSIX sh 实现，可挂入任意 git 仓库；提供 `SKIP_GOVERNANCE_HOOKS=1` 逃生阀。
-- 本地 `commit-msg` 钩子模板（`.github/scripts/templates/commit-msg`）强制 DCO `Signed-off-by`（跳过自动 merge 提交；`install-dco-hook.sh` 可批量装入既有仓；逃生阀同上）。
+- 本地 `pre-push` 钩子模板（`.github/scripts/templates/pre-push`）为 POSIX sh 实现，可挂入任意 git 仓库：保护 `main` 不被删除 / 非快进，并扫描待推送提交拦截疑似串号 / 自拟身份邮箱（ADR-0039）；提供 `SKIP_GOVERNANCE_HOOKS=1` 逃生阀。
+- 本地 `commit-msg` 钩子模板（`.github/scripts/templates/commit-msg`）强制 DCO `Signed-off-by` 与提交身份邮箱白名单（仅本人 noreply；跳过自动 merge 提交；`install-dco-hook.sh` 可批量装入既有仓，`--with-pre-push` 同时接管 `pre-push`；逃生阀同上）。
 - 文档与脚本统一 LF、UTF-8；中文与英文并存，无 BOM。
 
 ### 使用示例
@@ -117,7 +117,7 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 | `governance/REPOSITORY_GUIDELINES.md` | 仓库治理规范 §1–§22（命名/分支/密钥备份/两轴分档/发布分发/路径/归档/文档健康/依赖升级/CI 远程化/仓库描述/CodeRabbit 接入（§12.5 条款 11）/安全基线与月度巡检（§22，ADR-0037）等） |
 | `governance/GOVERNANCE-EXCLUSIONS.md` | 治理分档与例外登记（11 备份仓豁免、命名例外等） |
 | `governance/desired-state.json` | 87 仓声明式期望状态；漂移审计与一致性检查的数据源 |
-| `governance/decisions/` | ADR-0001~0038 决策记录 |
+| `governance/decisions/` | ADR-0001~0039 决策记录 |
 | `governance/templates/` | 16 个模板件（含 `agent-contract.md`、`AGENTS_TEMPLATE.md`、`coderabbit.template.yaml`、`DEPENDENCY_EXEMPTION_TEMPLATE.md` 等） |
 | `.github/ISSUE_TEMPLATE/` | 通用 Issue 表单（Bug / 功能 / 提问；各仓自带表单优先） |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | 通用 PR 检查清单 |
@@ -147,7 +147,7 @@ bash .github/scripts/check-agents-md-size.sh --root <仓库目录>
 - 治理正文：[`governance/REPOSITORY_GUIDELINES.md`](governance/REPOSITORY_GUIDELINES.md)（§1–§22）
 - 分档与例外：[`governance/GOVERNANCE-EXCLUSIONS.md`](governance/GOVERNANCE-EXCLUSIONS.md)
 - 期望状态：[`governance/desired-state.json`](governance/desired-state.json)（87 仓逐仓定位）
-- 决策记录：[`governance/decisions/`](governance/decisions/)（ADR-0001~0038）
+- 决策记录：[`governance/decisions/`](governance/decisions/)（ADR-0001~0039）
 - 治理手册索引：[`governance/README.md`](governance/README.md)
 - Agent 契约：[`docs/agent-contract.md`](docs/agent-contract.md)
 - 发布文档模板：[`governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md`](governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md)
@@ -190,7 +190,7 @@ This repository hosts no project code. The account is a personal account, so `pr
 
 **① Governance architecture: policy source → execution layer → 87 repos**
 
-<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20270102-r1.svg" alt="Governance architecture: policy source → execution layer → 87 repos" width="880">
+<img src="https://gcore.jsdelivr.net/gh/ReSerendipity/.github@main/docs/assets/readme-govgithub-1-20270102-r2.svg" alt="Governance architecture: policy source → execution layer → 87 repos" width="880">
 
 `governance/` is the policy source of truth; `.github/workflows` and `.github/scripts` are the execution layer (CI gates, weekly audits, read-only checks, default health files); the 87 account repositories derive applicable clauses from `delivery × lifecycle` and connect through a one-line governance reference and `docs/agent-contract.md`. The dashed loop on the right shows the weekly drift audit feeding platform changes (repo created/renamed/deleted) back into the ledger.
 
@@ -232,8 +232,8 @@ Lifecycle (active 41 / maintenance 22 / archived 24) decides change permission a
 
 - CI runs on `ubuntu-24.04` runners; workflows and scripts follow Linux paths.
 - Gate scripts depend only on Bash / Python 3 stdlib + `gh` CLI and issue GitHub `GET` requests only.
-- The local `pre-push` hook template (`.github/scripts/templates/pre-push`) is a POSIX sh implementation for any git repo, with a `SKIP_GOVERNANCE_HOOKS=1` escape hatch.
-- The local `commit-msg` hook template (`.github/scripts/templates/commit-msg`) enforces DCO `Signed-off-by` locally (auto-generated merge commits excluded; `install-dco-hook.sh` installs it into existing repos; same escape hatch).
+- The local `pre-push` hook template (`.github/scripts/templates/pre-push`) is a POSIX sh implementation for any git repo: protects `main` from deletion / non-fast-forward and scans outgoing commits to reject suspicious or self-made identity emails (ADR-0039), with a `SKIP_GOVERNANCE_HOOKS=1` escape hatch.
+- The local `commit-msg` hook template (`.github/scripts/templates/commit-msg`) enforces DCO `Signed-off-by` and an identity-email allowlist (own noreply only; auto-generated merge commits excluded; `install-dco-hook.sh` installs it into existing repos and `--with-pre-push` also installs `pre-push`; same escape hatch).
 - Documents and scripts use LF, UTF-8, no BOM; Chinese and English coexist.
 
 ### Usage Examples
@@ -269,7 +269,7 @@ When a downstream repository does not ship its own file of the same name, GitHub
 | `governance/REPOSITORY_GUIDELINES.md` | Repository governance §1–§22 (naming/branching/secret backup/tiering/release-layout/archive/docs-health/dependency-upgrades/CI-remote-first/repo-description/CodeRabbit access (§12.5 clause 11)/security baseline & monthly rescan (§22, ADR-0037)) |
 | `governance/GOVERNANCE-EXCLUSIONS.md` | Tiering & exception registry (11 backup-repo exemptions, naming exceptions, etc.) |
 | `governance/desired-state.json` | Declarative desired state for 87 repos; data source for drift audit and consistency checks |
-| `governance/decisions/` | ADR-0001~0038 decision records |
+| `governance/decisions/` | ADR-0001~0039 decision records |
 | `governance/templates/` | 16 templates including `agent-contract.md`, `AGENTS_TEMPLATE.md`, `coderabbit.template.yaml` and `DEPENDENCY_EXEMPTION_TEMPLATE.md` |
 | `.github/ISSUE_TEMPLATE/` | Generic issue forms (Bug / feature / question; repo-local forms win) |
 | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) | Generic pull request checklist |
@@ -299,7 +299,7 @@ When a downstream repository does not ship its own file of the same name, GitHub
 - Policy text: [`governance/REPOSITORY_GUIDELINES.md`](governance/REPOSITORY_GUIDELINES.md) (§1–§22)
 - Tiering & exceptions: [`governance/GOVERNANCE-EXCLUSIONS.md`](governance/GOVERNANCE-EXCLUSIONS.md)
 - Desired state: [`governance/desired-state.json`](governance/desired-state.json) (per-repo positioning of all 87 repos)
-- Decision records: [`governance/decisions/`](governance/decisions/) (ADR-0001~0038)
+- Decision records: [`governance/decisions/`](governance/decisions/) (ADR-0001~0039)
 - Governance handbook index: [`governance/README.md`](governance/README.md)
 - Agent contract: [`docs/agent-contract.md`](docs/agent-contract.md)
 - Release document template: [`governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md`](governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md)

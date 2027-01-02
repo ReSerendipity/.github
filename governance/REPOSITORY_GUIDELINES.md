@@ -891,7 +891,8 @@ active 与 maintenance 的**适用条款完全相同**，差别只有变更许�
 
 - 用 `git add -- <显式路径>`，禁止 `git add -A` / `git add .`；提交前 `git diff --cached` 核对。
 - 按逻辑单元分批：代码、测试、文档、治理台账各自成批；每批可独立回滚、独立说明。
-- 每批一个 Conventional Commits 主题，正文写「为什么」；必须 `git commit -s`，身份用 noreply；本地 `commit-msg` 钩子（`.github/scripts/templates/commit-msg`）拒绝缺 `Signed-off-by` 的提交，逃生阀 `SKIP_GOVERNANCE_HOOKS=1` 仅供授权排障。- 不把无关改动混进同一批；不改写已推送的提交；不 force push。
+- 每批一个 Conventional Commits 主题，正文写「为什么」；必须 `git commit -s`，身份用 noreply；本地 `commit-msg` 钩子（`.github/scripts/templates/commit-msg`）拒绝缺 `Signed-off-by` 的提交，逃生阀 `SKIP_GOVERNANCE_HOOKS=1` 仅供授权排障。
+- **提交身份邮箱门禁（2027-01-02 新增，ADR-0039）**：身份邮箱只允许本人 noreply——`259081123+ReSerendipity@users.noreply.github.com`（旧式 `ReSerendipity@users.noreply.github.com` 兼容）；**禁止自拟 `<任意名>@users.noreply.github.com`**（旧式格式会归属同名 GitHub 账号）与 `*.local` / `@local` 自拟邮箱。`commit-msg` 钩子同时校验 `user.email` 与 `GIT_AUTHOR_EMAIL` / `GIT_COMMITTER_EMAIL`；`pre-push` 钩子扫描待推送提交，拦截非本人的旧式 noreply 与自拟邮箱（带 `+<id>` 的现代 noreply 与普通邮箱放行）；`audit-drift.py` 对非归档、非 fork 仓默认分支最近 5 个提交做远端兜底，命中判 DRIFT。存量仓用 `install-dco-hook.sh [--with-pre-push]` 刷新钩子。- 不把无关改动混进同一批；不改写已推送的提交；不 force push。
 - 每批提交前跑该批相关的最小检查；全部批次完成后再跑一次全量检查。
 - 推送前确认目标分支与远端一致；按以下策略选择直推或 PR：
   - **作者账号 + 未检测到多 agent + 本地预检全绿 + 该仓 `enforce_admins=false`（或未受保护）**：默认直推当前分支，包括 `main`；直推仍须 DCO、`pre-push`、CI 盯终态，GitHub 若记为 bypass 需如实留痕。

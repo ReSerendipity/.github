@@ -195,7 +195,7 @@ cat <<EOF
   README.md / CHANGELOG.md / AGENTS.md / ARCHITECTURE.md / SECURITY.md / CODE_OF_CONDUCT.md / CONTRIBUTING.md
   docs/release-governance.md / docs/agent-contract.md / skills/README.md
   .editorconfig / .github/CODEOWNERS / .github/dependabot.yml / .coderabbit.yaml / .gitignore / .githooks/pre-push / .githooks/commit-msg
-  core.hooksPath=.githooks（本地拦截：pre-push 保护 main、commit-msg 强制 DCO Signed-off-by；逃生阀 SKIP_GOVERNANCE_HOOKS=1）
+  core.hooksPath=.githooks（本地拦截：pre-push 保护 main + 扫描待推送提交身份邮箱、commit-msg 强制 DCO Signed-off-by 与身份邮箱白名单，ADR-0039；逃生阀 SKIP_GOVERNANCE_HOOKS=1）
 
   §12.5 通用工程件生成口径：
     .editorconfig        无条件

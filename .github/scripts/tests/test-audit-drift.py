@@ -23,6 +23,16 @@ spec.loader.exec_module(audit)
 
 README = base64.b64encode(b"# repo\n").decode()
 FILES = {"tree": [{"path": "README.md"}, {"path": ".editorconfig"}]}
+OWN_EMAIL = "259081123+ReSerendipity@users.noreply.github.com"
+DEFAULT_COMMITS = [
+    {
+        "sha": "a" * 40,
+        "commit": {
+            "author": {"name": "Doro", "email": OWN_EMAIL},
+            "committer": {"name": "Doro", "email": OWN_EMAIL},
+        },
+    }
+]
 
 
 def rules(*types, checks=()):
@@ -41,7 +51,7 @@ def rules(*types, checks=()):
 
 
 def fake_api(facts, rs_name="custom-name", baseline_rules=None, tag_rules=None,
-             files=None, vuln=None, asf=None, default_setup=None):
+             files=None, vuln=None, asf=None, default_setup=None, commits=None):
     baseline_rules = baseline_rules or rules(
         "deletion", "non_fast_forward", "pull_request",
         "required_status_checks", checks=("ci",),
@@ -51,10 +61,13 @@ def fake_api(facts, rs_name="custom-name", baseline_rules=None, tag_rules=None,
     vuln_result = ({}, None) if vuln is None else vuln
     asf_result = ({"enabled": True, "paused": False}, None) if asf is None else asf
     setup_result = ({"state": "configured"}, None) if default_setup is None else default_setup
+    commits_result = (DEFAULT_COMMITS, None) if commits is None else commits
 
     def _api(path):
         if path.endswith("/branches/main"):
             return {"protected": True}, None
+        if "/commits?per_page=" in path:
+            return commits_result
         if path.endswith("/rulesets"):
             return [
                 {"id": 1, "name": rs_name, "target": "branch"},
@@ -288,6 +301,88 @@ class AuditDriftTest(unittest.TestCase):
             out = audit.check_repo("o", private_spec, "# contract\n")
         self.assertEqual(security_drift(out), [])
         self.assertFalse(any("§22.1" in item for item in out["limited"]))
+
+    def test_identity_email_helper(self):
+        """ADR-0039：可疑身份邮箱判定（旧式 noreply 串号 / .local 自拟 / 现代 noreply 放行）。"""
+        for bad in (
+            "doro@users.noreply.github.com",
+            "bot@users.noreply.github.com",
+            "zwork@local",
+            "dev@tts-multimodel.local",
+        ):
+            self.assertTrue(audit.suspicious_identity_email(bad), bad)
+        for ok in (
+            OWN_EMAIL,
+            "259081123+reserendipity@users.noreply.github.com",
+            "ReSerendipity@users.noreply.github.com",
+            "12345+someone@users.noreply.github.com",
+            "noreply@github.com",
+            "zengyangc@outlook.com",
+            "",
+        ):
+            self.assertFalse(audit.suspicious_identity_email(ok), ok)
+
+    def test_latest_commit_suspicious_email_reports_drift(self):
+        """ADR-0039：默认分支最新提交的 author/committer 命中可疑邮箱必须判 drift。"""
+        bad_commits = [
+            {
+                "sha": "b" * 40,
+                "commit": {
+                    "author": {"name": "Doro", "email": "doro@users.noreply.github.com"},
+                    "committer": {"name": "Doro", "email": "doro@users.noreply.github.com"},
+                },
+            }
+        ]
+        api = fake_api(public_facts(), commits=(bad_commits, None))
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec(), "# contract\n")
+        self.assertTrue(any("ADR-0039" in item for item in out["drift"]))
+        self.assertTrue(any("doro@users.noreply.github.com" in item for item in out["drift"]))
+
+    def test_latest_commit_own_email_passes(self):
+        """ADR-0039：本人 noreply 与带 +id 的上游 noreply 不得误报。"""
+        commits = [
+            {
+                "sha": "c" * 40,
+                "commit": {
+                    "author": {"name": "Doro", "email": OWN_EMAIL},
+                    "committer": {"name": "Doro", "email": OWN_EMAIL},
+                },
+            },
+            {
+                "sha": "d" * 40,
+                "commit": {
+                    "author": {"name": "Upstream", "email": "12345+upstream@users.noreply.github.com"},
+                    "committer": {"name": "GitHub", "email": "noreply@github.com"},
+                },
+            },
+        ]
+        api = fake_api(public_facts(), commits=(commits, None))
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec(), "# contract\n")
+        self.assertFalse(any("ADR-0039" in item for item in out["drift"]))
+
+    def test_latest_commit_identity_skipped_for_fork_and_archived(self):
+        """ADR-0039：fork 与 archived 仓跳过最新提交身份邮箱检查。"""
+        bad_commits = [
+            {
+                "sha": "e" * 40,
+                "commit": {
+                    "author": {"email": "bot@users.noreply.github.com"},
+                    "committer": {"email": "bot@users.noreply.github.com"},
+                },
+            }
+        ]
+        fork_facts = public_facts("Repo", fork=True)
+        api = fake_api(fork_facts, commits=(bad_commits, None))
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec(), "# contract\n")
+        self.assertFalse(any("ADR-0039" in item for item in out["drift"]))
+        archived_facts = public_facts("Repo", archived=True)
+        api = fake_api(archived_facts, commits=(bad_commits, None))
+        with patch.object(audit, "gh_api", side_effect=api):
+            out = audit.check_repo("o", public_spec("Repo", lifecycle="archived"), "# contract\n")
+        self.assertFalse(any("ADR-0039" in item for item in out["drift"]))
 
 
 if __name__ == "__main__":

@@ -1,15 +1,50 @@
 #!/bin/sh
-# 本地 commit-msg：强制 DCO（每个 commit 必须含 Signed-off-by 尾注）。
+# 本地 commit-msg：强制 DCO（每个 commit 必须含 Signed-off-by 尾注）+ 提交身份邮箱白名单（ADR-0039）。
 # 权威模板：ReSerendipity/.github/.github/scripts/templates/commit-msg
 # 与 .github/scripts/check-signoff.sh 同一判定口径；CI 复用见 .github/workflows/dco-signoff.yml。
+# 身份门禁（2027-01-02 新增，ADR-0039）：user.email（及 GIT_AUTHOR_EMAIL / GIT_COMMITTER_EMAIL）
+# 仅允许本人 noreply；禁止自拟 <任意名>@users.noreply.github.com（旧式地址会归属同名 GitHub 账号）。
 # 逃生阀：SKIP_GOVERNANCE_HOOKS=1 git commit ...（仅限授权排障，禁止常规绕过）
-# fail-closed：拿不到提交信息文件时不放行。
+# fail-closed：拿不到提交信息文件或未配置 user.email 时不放行。
 set -eu
 
 if [ "${SKIP_GOVERNANCE_HOOKS:-0}" = "1" ]; then
-  echo "commit-msg: SKIP_GOVERNANCE_HOOKS=1，跳过 DCO 检查" >&2
+  echo "commit-msg: SKIP_GOVERNANCE_HOOKS=1，跳过 DCO 与身份邮箱检查" >&2
   exit 0
 fi
+
+# ── 身份邮箱白名单（ADR-0039）────────────────────────────────────
+ALLOWED_EMAILS="259081123+ReSerendipity@users.noreply.github.com ReSerendipity@users.noreply.github.com"
+
+is_allowed_email() {
+  _email=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
+  for _ok in $ALLOWED_EMAILS; do
+    _ok=$(printf '%s' "$_ok" | tr '[:upper:]' '[:lower:]')
+    if [ "$_email" = "$_ok" ]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+CONFIG_EMAIL=$(git config user.email 2>/dev/null || true)
+if [ -z "$CONFIG_EMAIL" ]; then
+  echo "commit-msg: 未配置 user.email，拒绝提交（ADR-0039）" >&2
+  echo "commit-msg: 请执行 git config user.email 259081123+ReSerendipity@users.noreply.github.com" >&2
+  exit 1
+fi
+if ! is_allowed_email "$CONFIG_EMAIL"; then
+  echo "commit-msg: user.email=$CONFIG_EMAIL 不在身份白名单（ADR-0039）" >&2
+  echo "commit-msg: 请执行 git config user.email 259081123+ReSerendipity@users.noreply.github.com" >&2
+  echo "commit-msg: 禁止自拟 <任意名>@users.noreply.github.com（旧式 noreply 会归属同名账号）" >&2
+  exit 1
+fi
+for _env_email in "${GIT_AUTHOR_EMAIL:-}" "${GIT_COMMITTER_EMAIL:-}"; do
+  if [ -n "$_env_email" ] && ! is_allowed_email "$_env_email"; then
+    echo "commit-msg: 环境变量 GIT_AUTHOR_EMAIL/GIT_COMMITTER_EMAIL=$_env_email 不在身份白名单（ADR-0039）" >&2
+    exit 1
+  fi
+done
 
 MSG_FILE=${1:-}
 if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ] || [ ! -r "$MSG_FILE" ]; then
@@ -19,6 +54,7 @@ fi
 
 # git merge 自动生成的合并提交不带贡献者 Signed-off-by，不计入 DCO 检查；
 # 与 check-signoff.sh 的 --no-merges 口径一致（区间内逐笔贡献提交仍照常检查）。
+# 注意：身份邮箱校验在上一段已完成，merge 提交不豁免身份校验。
 MERGE_HEAD=$(git rev-parse -q --git-path MERGE_HEAD 2>/dev/null || true)
 if [ -n "$MERGE_HEAD" ] && [ -f "$MERGE_HEAD" ]; then
   exit 0

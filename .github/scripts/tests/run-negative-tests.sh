@@ -207,6 +207,71 @@ mkdir -p "$TMP/not-a-git"
 run_case "agent-session 非 git 目录" 2 \
   bash "$SCRIPTS/check-agent-session.sh" --root "$TMP/not-a-git" --no-remote
 
+# ── 提交身份邮箱门禁（ADR-0039）：commit-msg 白名单 + pre-push 扫描 ──
+ID_REPO="$TMP/identity-hook"
+git init -q -b main "$ID_REPO"
+git -C "$ID_REPO" config user.name "Gate Test"
+git -C "$ID_REPO" config user.email "259081123+ReSerendipity@users.noreply.github.com"
+printf 'a\n' > "$ID_REPO/a.txt"
+git -C "$ID_REPO" add a.txt
+git -C "$ID_REPO" commit -q -m "base" -m "Signed-off-by: Gate Test <gate-test@example.com>"
+ID_BASE=$(git -C "$ID_REPO" rev-parse HEAD)
+printf 'signed change\n\nSigned-off-by: Gate Test <gate-test@example.com>\n' > "$TMP/msg-signed.txt"
+printf 'unsigned change\n' > "$TMP/msg-unsigned.txt"
+
+run_case "commit-msg 身份+签名正例" 0 \
+  bash -c 'cd "$1" && bash "$2" "$3"' _ "$ID_REPO" "$SCRIPTS/templates/commit-msg" "$TMP/msg-signed.txt"
+
+run_case "commit-msg 缺 Signed-off-by" 1 \
+  bash -c 'cd "$1" && bash "$2" "$3"' _ "$ID_REPO" "$SCRIPTS/templates/commit-msg" "$TMP/msg-unsigned.txt"
+
+git -C "$ID_REPO" config user.email "doro@users.noreply.github.com"
+run_case "commit-msg 拒绝串号 noreply" 1 \
+  bash -c 'cd "$1" && bash "$2" "$3"' _ "$ID_REPO" "$SCRIPTS/templates/commit-msg" "$TMP/msg-signed.txt"
+
+run_case "commit-msg 逃生阀" 0 \
+  bash -c 'cd "$1" && SKIP_GOVERNANCE_HOOKS=1 bash "$2" "$3"' _ "$ID_REPO" "$SCRIPTS/templates/commit-msg" "$TMP/msg-signed.txt"
+
+git -C "$ID_REPO" config user.email "259081123+ReSerendipity@users.noreply.github.com"
+run_case "commit-msg 拒绝环境变量绕过" 1 \
+  bash -c 'cd "$1" && GIT_AUTHOR_EMAIL=doro@users.noreply.github.com bash "$2" "$3"' _ "$ID_REPO" "$SCRIPTS/templates/commit-msg" "$TMP/msg-signed.txt"
+
+git -C "$ID_REPO" commit -q --allow-empty -m "good commit" -m "Signed-off-by: Gate Test <gate-test@example.com>"
+ID_GOOD=$(git -C "$ID_REPO" rev-parse HEAD)
+git -C "$ID_REPO" commit -q --allow-empty -m "bad commit" -m "Signed-off-by: Gate Test <gate-test@example.com>" \
+  --author "Doro <doro@users.noreply.github.com>"
+ID_BAD=$(git -C "$ID_REPO" rev-parse HEAD)
+
+run_case "pre-push 合法提交放行" 0 \
+  bash -c 'cd "$1" && printf "refs/heads/main %s refs/heads/main %s\n" "$2" "$3" | bash "$4"' \
+  _ "$ID_REPO" "$ID_GOOD" "$ID_BASE" "$SCRIPTS/templates/pre-push"
+
+run_case "pre-push 拦截旧式 noreply 串号" 1 \
+  bash -c 'cd "$1" && printf "refs/heads/main %s refs/heads/main %s\n" "$2" "$3" | bash "$4"' \
+  _ "$ID_REPO" "$ID_BAD" "$ID_GOOD" "$SCRIPTS/templates/pre-push"
+
+run_case "pre-push 逃生阀" 0 \
+  bash -c 'cd "$1" && printf "refs/heads/main %s refs/heads/main %s\n" "$2" "$3" | SKIP_GOVERNANCE_HOOKS=1 bash "$4"' \
+  _ "$ID_REPO" "$ID_BAD" "$ID_GOOD" "$SCRIPTS/templates/pre-push"
+
+git -C "$ID_REPO" commit -q --allow-empty -m "upstream style" -m "Signed-off-by: Up <u@example.com>" \
+  --author "Upstream <12345+upstream@users.noreply.github.com>"
+ID_UP=$(git -C "$ID_REPO" rev-parse HEAD)
+run_case "pre-push 放行带 +id 的上游 noreply" 0 \
+  bash -c 'cd "$1" && printf "refs/heads/main %s refs/heads/main %s\n" "$2" "$3" | bash "$4"' \
+  _ "$ID_REPO" "$ID_UP" "$ID_BAD" "$SCRIPTS/templates/pre-push"
+
+GIT_AUTHOR_EMAIL="zwork@local" GIT_AUTHOR_NAME="zwork" GIT_COMMITTER_EMAIL="zwork@local" GIT_COMMITTER_NAME="zwork" \
+  git -C "$ID_REPO" commit -q --allow-empty -m "local email" -m "Signed-off-by: Gate Test <gate-test@example.com>"
+ID_LOCAL=$(git -C "$ID_REPO" rev-parse HEAD)
+run_case "pre-push 拦截 .local 自拟邮箱" 1 \
+  bash -c 'cd "$1" && printf "refs/heads/main %s refs/heads/main %s\n" "$2" "$3" | bash "$4"' \
+  _ "$ID_REPO" "$ID_LOCAL" "$ID_UP" "$SCRIPTS/templates/pre-push"
+
+run_case "pre-push 禁止 main 非快进" 1 \
+  bash -c 'cd "$1" && printf "refs/heads/main %s refs/heads/main %s\n" "$2" "$3" | bash "$4"' \
+  _ "$ID_REPO" "$ID_BASE" "$ID_UP" "$SCRIPTS/templates/pre-push"
+
 # ── 门禁自身：参数失败关闭 / self-purify 两处规则同步 ─────────────
 run_case "consistency 未知参数退 2" 2 bash "$SCRIPTS/check-governance-consistency.sh" --bogus
 run_case "audit-drift 未知仓退 2" 2 python3 "$SCRIPTS/audit-drift.py" --only Not-A-Repo

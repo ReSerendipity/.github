@@ -32,6 +32,10 @@
   （automated-security-fixes.enabled）、secret_scanning + push_protection（repo 元数据），
   以及 Code scanning 启用（default setup state=configured，或文件树含
   .github/workflows/codeql.yml 的 workflow-based 分析）；令牌读不到记 limited，不判红。
+- 提交身份邮箱（§17.2，2027-01-02 新增，ADR-0039）：非 archived、非 fork 仓读取默认分支最新 5 个提交，
+  author/committer 邮箱命中「旧式无数字 ID 的 <名>@users.noreply.github.com 且非本人」或
+  「*.local / @local 自拟邮箱」即判 DRIFT；带 +<id> 的现代 noreply 与普通邮箱放行。
+  读取失败记 unverified（不判红）。
 - 复用工作流 SHA 固定：pinned_ref 为空时跳过（阶段 4 前）；非空时逐个调用点断言；
   私有仓的调用点对当前凭据不可见时记 UNVERIFIABLE（与 check_repo 同口径），公开仓读取失败仍记 fatal。
 - exceptions（rewq）：只校验 `.gitignore` 仍排除声明的 scope，不限制正常提交。
@@ -91,6 +95,12 @@ ARCH_COMPLEX_TOOLS = (
     "OrbitCube",
     "Website-Site-Toolchain",
 )
+# §17.2 / ADR-0039（2027-01-02 新增）：提交身份邮箱允许清单（仅本人 noreply，含旧式兼容）。
+IDENTITY_ALLOWED_EMAILS = {
+    "259081123+reserendipity@users.noreply.github.com",
+    "reserendipity@users.noreply.github.com",
+}
+IDENTITY_COMMITS_SAMPLE = 5
 RULESET_RULES = {
     "governance-baseline": ("branch", ("deletion", "non_fast_forward", "pull_request", "required_status_checks")),
     "tag-protection-v": ("tag", ("deletion", "non_fast_forward", "update")),
@@ -154,6 +164,55 @@ def gh_file(owner, repo, path):
 
 def not_found(err):
     return "HTTP 404" in err or "Not Found" in err
+
+
+def suspicious_identity_email(email):
+    """ADR-0039：判断提交邮箱是否疑似串号 / 自拟身份。
+
+    - 旧式无数字 ID 的 <name>@users.noreply.github.com 会归属同名 GitHub 账号：仅放行
+      本人旧式地址，其余视为串号风险；
+    - *.local / @local 为自拟本地身份（不归属任何账号），同样判可疑；
+    - 带 +<id> 的现代 noreply 与普通邮箱属正常上游 / 贡献者身份，不拦截。
+    """
+    value = (email or "").strip().lower()
+    if not value:
+        return False
+    if value.endswith("@users.noreply.github.com"):
+        local = value.split("@", 1)[0]
+        if "+" in local:
+            return False
+        return value not in IDENTITY_ALLOWED_EMAILS
+    if value.endswith(".local") or value.endswith("@local"):
+        return True
+    return False
+
+
+def check_commit_identity(owner, name):
+    """ADR-0039 远端兜底：默认分支最新 5 个提交的 author/committer 邮箱校验。
+
+    返回 (drift_list, error)；读取失败返回 (None, err)，由调用方记 unverified。
+    """
+    data, err = gh_api(
+        f"repos/{owner}/{name}/commits?per_page={IDENTITY_COMMITS_SAMPLE}"
+    )
+    if data is None:
+        return None, err
+    drift = []
+    if not isinstance(data, list):
+        return drift, None
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        sha = str(item.get("sha", ""))[:10]
+        commit = item.get("commit") or {}
+        for role in ("author", "committer"):
+            ident = commit.get(role) or {}
+            email = ident.get("email")
+            if suspicious_identity_email(email):
+                drift.append(
+                    f"提交 {sha} 的 {role} 邮箱疑似串号 / 自拟身份：{email}（ADR-0039）"
+                )
+    return drift, None
 
 
 def check_public_security(owner, name, facts, paths):
@@ -451,6 +510,14 @@ def check_repo(owner, spec, template_text):
         sec_drift, sec_limited = check_public_security(owner, name, facts, paths or set())
         out["drift"].extend(sec_drift)
         out["limited"].extend(sec_limited)
+
+    # §17.2 / ADR-0039（2027-01-02 新增）：非归档、非 fork 仓最新提交的身份邮箱兜底。
+    if not want_archived and not facts.get("fork"):
+        ident_drift, ident_err = check_commit_identity(owner, name)
+        if ident_drift is None:
+            out["unverified"].append(f"提交身份邮箱读取失败：{ident_err}")
+        else:
+            out["drift"].extend(ident_drift)
 
     return out
 

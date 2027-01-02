@@ -44,6 +44,7 @@
 | 新仓骨架 | `governance/templates/*` | `scaffold-repo.sh` | 生成后人工补定位、台账与平台设置 |
 | 社区健康文件 | 根 `SECURITY.md` / `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` / `SUPPORT.md` | GitHub 组织默认回退、`audit-drift.py` | 只在真实通道与承诺变化时更新 |
 | 提交签名 | `CONTRIBUTING.md`、`check-signoff.sh` | `ci.yml`、`dco-signoff.yml` | 每个新提交带 `Signed-off-by` |
+| 提交身份邮箱门禁 | 规范 §17.2（ADR-0039）、`.github/scripts/templates/commit-msg` / `pre-push` | `commit-msg` 白名单、`pre-push` 待推送提交扫描、`audit-drift.py` 最新 5 提交兜底、`install-dco-hook.sh [--with-pre-push]` | 身份只用本人 noreply（`259081123+ReSerendipity@users.noreply.github.com` 或旧式 `ReSerendipity@users.noreply.github.com`），禁止自拟旧式 noreply 与 `*.local`；逃生阀 `SKIP_GOVERNANCE_HOOKS=1` |
 | 工作流质量 | `.github/workflows/*.yml` | `ci.yml` 的 actionlint/YAML、反例测试 | 改 workflow 必须跑静态与语义检查 |
 | README 图真实性 | `REPOSITORY_GUIDELINES.md` §8.1 | `readme-image-provenance.yml` | 新图换名、记录来源、不得伪造 UI |
 | 期望状态本地 wiring | `desired-state.json` + 本地 workflow/文件 | `check-desired-state.py` | 离线自检；不替代远端漂移审计 |
